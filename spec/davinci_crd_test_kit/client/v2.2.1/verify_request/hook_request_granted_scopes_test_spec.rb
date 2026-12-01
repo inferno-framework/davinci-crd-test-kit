@@ -201,12 +201,56 @@ RSpec.describe DaVinciCRDTestKit::V221::HookRequestGrantedScopesTest do
       expect(result_messages.map(&:message)).to include(include('SMART v1 `read` scope used'))
     end
 
-    it 'fails when granted scopes use an unrecognized access level' do
+    it 'does not count a scope with an unrecognized access level as a resource scope' do
       scope = "#{resource_scopes(us_core_3_resources - ['Patient'])} user/Patient.view"
       create_hook_request(scope:)
       result = run(test)
       expect(result.result).to eq('fail')
-      expect(result_messages.map(&:message)).to include(match(%r{unrecognized access level.*user/Patient\.view}))
+      expect(result_messages.map(&:message))
+        .to include(include('missing the following requested resource types: Patient'))
+    end
+
+    it 'does not count a scope with interactions out of cruds order as a resource scope' do
+      scope = "#{resource_scopes(us_core_3_resources - ['Patient'])} user/Patient.sr"
+      create_hook_request(scope:)
+      result = run(test)
+      expect(result.result).to eq('fail')
+      expect(result_messages.map(&:message))
+        .to include(include('missing the following requested resource types: Patient'))
+    end
+
+    it 'does not count a scope with a slash in the resource type as a resource scope' do
+      create_hook_request(scope: "#{resource_scopes(us_core_3_resources)} user/Claim/Patient.rs")
+      result = run(test)
+      expect(result.result).to eq('pass')
+    end
+
+    it 'passes when RelatedPerson, which is not a US Core 3.1.1 type, is also granted' do
+      create_hook_request(scope: resource_scopes(us_core_3_resources + ['RelatedPerson']))
+      result = run(test)
+      expect(result.result).to eq('pass')
+    end
+
+    it 'fails when an order type selected as supported is not granted' do
+      create_hook_request(scope: resource_scopes(us_core_3_resources))
+      result = run(test, order_types_supported: ['DeviceRequest', 'ServiceRequest'].to_json)
+      expect(result.result).to eq('fail')
+      order_message = result_messages.map(&:message).find { |m| m.include?('do not provide read access') }
+      expect(order_message)
+        .to include('"Order types supported by the CRD client" input: DeviceRequest, ServiceRequest.')
+    end
+
+    it 'passes when every order type is selected as supported and granted' do
+      order_types = DaVinciCRDTestKit::ProfilesAndResourceTypes::ORDER_RESOURCE_TYPES
+      create_hook_request(scope: resource_scopes((us_core_3_resources + order_types).uniq))
+      result = run(test, order_types_supported: order_types.to_json)
+      expect(result.result).to eq('pass')
+    end
+
+    it 'passes without order type scopes when no order type is selected as supported' do
+      create_hook_request(scope: resource_scopes(us_core_3_resources))
+      result = run(test, order_types_supported: [].to_json)
+      expect(result.result).to eq('pass')
     end
 
     it 'fails when granted scopes mix user and patient levels' do
@@ -253,11 +297,17 @@ RSpec.describe DaVinciCRDTestKit::V221::HookRequestGrantedScopesTest do
       expect(result_messages.map(&:message)).to include(include('missing the following requested resource types'))
     end
 
-    ['Appointment', 'CommunicationRequest', 'DeviceRequest', 'NutritionOrder', 'VisionPrescription'].each do |type|
-      it "passes when the CRD request type #{type} is also granted" do
-        create_hook_request(scope: resource_scopes(us_core_6_7_resources + [type]))
-        result = run(test)
-        expect(result.result).to eq('pass')
+    {
+      'CRD request type' => ['Appointment', 'CommunicationRequest', 'DeviceRequest', 'NutritionOrder',
+                             'VisionPrescription'],
+      'must support reference target type' => ['Endpoint', 'HealthcareService', 'ImmunizationRecommendation']
+    }.each do |kind, types|
+      types.each do |type|
+        it "passes when the #{kind} #{type} is also granted" do
+          create_hook_request(scope: resource_scopes(us_core_6_7_resources + [type]))
+          result = run(test)
+          expect(result.result).to eq('pass')
+        end
       end
     end
 
@@ -265,6 +315,45 @@ RSpec.describe DaVinciCRDTestKit::V221::HookRequestGrantedScopesTest do
       create_hook_request(scope: "#{resource_scopes(us_core_6_7_resources)} user/DeviceRequest.r")
       result = run(test)
       expect(result.result).to eq('pass')
+    end
+
+    it 'passes when an order type selected as supported is granted only read access' do
+      create_hook_request(scope: "#{resource_scopes(us_core_6_7_resources)} user/DeviceRequest.r")
+      result = run(test, order_types_supported: ['DeviceRequest'].to_json)
+      expect(result.result).to eq('pass')
+    end
+
+    it 'fails when an order type selected as supported is granted search but not read access' do
+      create_hook_request(scope: "#{resource_scopes(us_core_6_7_resources)} user/DeviceRequest.s")
+      result = run(test, order_types_supported: ['DeviceRequest'].to_json)
+      expect(result.result).to eq('fail')
+      expect(result_messages.map(&:message)).to include(match(/do not provide read access.*input: DeviceRequest\./))
+    end
+
+    it 'fails when an order type selected as supported is only granted through a granular scope' do
+      create_hook_request(scope: "#{resource_scopes(us_core_6_7_resources)} user/DeviceRequest.rs?status=active")
+      result = run(test, order_types_supported: ['DeviceRequest'].to_json)
+      expect(result.result).to eq('fail')
+      expect(result_messages.map(&:message)).to include(match(/do not provide read access.*input: DeviceRequest\./))
+    end
+
+    it 'requires read and search for a selected order type that is also a US Core type' do
+      scope = "#{resource_scopes(us_core_6_7_resources - ['ServiceRequest'])} user/ServiceRequest.r"
+      create_hook_request(scope:)
+      result = run(test, order_types_supported: ['ServiceRequest'].to_json)
+      expect(result.result).to eq('fail')
+      messages = result_messages.map(&:message)
+      expect(messages).to include(match(/do not provide both read and search access.*ServiceRequest/))
+      expect(messages).to_not include(include('do not provide read access'))
+    end
+
+    it 'does not report missing order types when a wildcard resource scope is granted' do
+      create_hook_request(scope: 'user/*.rs')
+      result = run(test, order_types_supported: ['DeviceRequest'].to_json)
+      expect(result.result).to eq('fail')
+      messages = result_messages.map(&:message)
+      expect(messages).to include(include('wildcard'))
+      expect(messages).to_not include(include('do not provide read access'))
     end
 
     it 'fails when a resource type that is neither US Core nor a CRD request type is granted' do

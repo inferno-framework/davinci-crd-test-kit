@@ -69,6 +69,9 @@ Once you have that information, follow these steps:
    **CRD JWT Issuer** input, which will be used by Inferno to identify
    CDS Hook invocation requests coming from the client under test, is strictly required
    to run the tests. However, the tests will not fully pass without all the inputs.
+   In the **Order types supported by the CRD client** input, leave selected only the order types
+   that the tested client supports: Inferno expects the access token provided in hook requests to
+   grant at least read access to each of them (see [Access Token Scopes](Client-Details#access-token-scopes)).
 1. Click the "SUBMIT" button to verify the registration details. You can continue even if the
    tests fail, e.g., because no JWKS was provided.
 1. Select the sub-group under "1.2 Hooks" that corresponds to a hook implemented by the

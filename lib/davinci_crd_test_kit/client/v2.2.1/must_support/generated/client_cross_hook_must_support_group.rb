@@ -1,3 +1,4 @@
+require_relative '../../../client_input_helper'
 require_relative '../../cross_hook/client_card_must_support_coverage_information_test'
 require_relative '../../cross_hook/client_order_types_signed_test'
 require_relative 'appointment_must_support_test'
@@ -81,18 +82,7 @@ module DaVinciCRDTestKit
         'Encounter' => [ENCOUNTER_START_TAG, ENCOUNTER_DISCHARGE_TAG]
       }.freeze
 
-      input :order_types_supported,
-            title: 'Order types supported by the CRD client',
-            description: %(
-              Select the resource types that the CRD client supports placing orders for.
-              Inferno will expect those order types to be demonstrated within hook requests.
-              By unchecking a resource type, the tester attests that the CRD client does
-              not support placing orders for the kind of request represented by that FHIR resource type.
-            ),
-            type: 'checkbox',
-            default: ORDER_TYPE_OPTIONS.map { |option| option[:value] },
-            optional: true,
-            options: { list_options: ORDER_TYPE_OPTIONS }
+      input :order_types_supported, **ClientInputHelper.order_types_supported_input
       input :supporting_types_supported,
             title: 'Supporting resource types populated by the CRD client',
             description: %(

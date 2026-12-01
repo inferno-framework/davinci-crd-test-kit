@@ -1,4 +1,5 @@
 require_relative '../../multi_request_message_helper'
+require_relative '../../client_input_helper'
 require_relative '../../crd_client_options'
 require_relative '../../tagged_request_load_helper'
 
@@ -15,20 +16,27 @@ module DaVinciCRDTestKit
         that CRD clients limit the scopes provided in their access token as narrowly as feasible to the
         data the CRD server identifies as necessary for its decision support. To evaluate the CRD client's
         conformance to the CRD specification, Inferno's simulated CRD server needs read and search access
-        to all resource types profiled in the selected version of the US Core IG, and it may also read
-        the request resources (orders and appointments) that the CRD client sends in hook requests.
+        to all resource types profiled in the selected version of the US Core IG and read access to the
+        order types that the CRD client supports. It may also read other resources that the CRD client
+        references in hook requests.
         While in a real exchange scenario, an organization operating CRD clients might well reject such
         a set of scopes as too large, for the purposes of testing, the CRD client must grant these scopes
         in order for Inferno to verify its conformance. See the
         [CRD Test Kit wiki](#{CRDClientOptions::ACCESS_TOKEN_SCOPES_WIKI_URL})
-        for the full list of scopes.
+        for how to decide which scopes to grant.
 
         During this test, Inferno verifies that the `fhirAuthorization.scope` field of each hook request:
         - grants read and search access, either as `rs` or as separate `r` and `s` scopes, to every
           resource type profiled in the selected version of the US Core IG.
-        - grants access to no other resource types, except the types that Inferno's Coverage Information
-          responses can target (#{CardsIdentification::COVERAGE_INFO_EXPECTED_RESOURCE_TYPES.join(', ')})
-          and, when US Core 3.1.1 is selected, Coverage, which the CRD client may but need not include.
+        - grants at least read access to every order type selected in the
+          "#{ClientInputHelper::ORDER_TYPES_SUPPORTED_TITLE}" input.
+        - grants access to no other resource types, except the following, which the CRD client may
+          but need not include:
+          - the request types that Inferno's Coverage Information responses can target
+            (#{CardsIdentification::COVERAGE_INFO_EXPECTED_RESOURCE_TYPES.join(', ')}).
+          - the types referenced from must support elements
+            (#{CRDClientOptions::MUST_SUPPORT_REFERENCE_RESOURCE_TYPES.join(', ')}).
+          - Coverage, when US Core 3.1.1 is selected.
         - grants no create, update or delete access.
         - does not use wildcard (`*`) resource scopes.
         - uses either user scopes or patient scopes, but not both.
@@ -41,7 +49,16 @@ module DaVinciCRDTestKit
 
       verifies_requirements 'hl7.fhir.us.davinci-crd_2.2.1@found-21'
 
-      RESOURCE_SCOPE_REGEX = %r{\A(?<level>[^/\s]+)/(?<resource_type>[^.\s]+)\.(?<access>[^?\s]+)(?<query>\?\S*)?\z}
+      input :order_types_supported, **ClientInputHelper.order_types_supported_input(locked: true)
+
+      # A SMART resource scope: `level/ResourceType.access`, optionally followed by search parameters.
+      # SMART v2 interactions must be in `cruds` order.
+      RESOURCE_SCOPE_REGEX = %r{
+        \A(?<level>[^/\s]+)
+        /(?<resource_type>\*|[A-Z][A-Za-z]*)
+        \.(?<access>(?=[cruds])c?r?u?d?s?|read|write|\*)
+        (?<query>\?\S*)?\z
+      }x
       READ_AND_SEARCH = ['r', 's'].freeze
       WRITE_PERMISSIONS = ['c', 'u', 'd'].freeze
       SMART_V1_PERMISSIONS = {
@@ -77,6 +94,12 @@ module DaVinciCRDTestKit
 
       def optional_scope_resources
         CRDClientOptions.optional_scope_resource_types(suite_options[:us_core_version])
+      end
+
+      # The order types the tester declared support for, other than those that are US Core types in the
+      # selected version, which must be granted both read and search like every US Core type.
+      def required_order_scope_resources
+        CRDClientOptions.required_order_scope_resource_types(order_types_supported) - requested_scope_resources
       end
 
       # A nil parsed body means the body was not valid JSON (already reported), unless it was the JSON null.
@@ -142,12 +165,9 @@ module DaVinciCRDTestKit
         }
       end
 
-      # Returns the SMART v2 permission letters the access part of a scope grants, or nil if unrecognized.
+      # Returns the SMART v2 permission letters the access part of a scope grants.
       def scope_permissions(access)
-        return SMART_V1_PERMISSIONS[access] if SMART_V1_PERMISSIONS.key?(access)
-        return access.chars.uniq if access.match?(/\A[cruds]+\z/)
-
-        nil
+        SMART_V1_PERMISSIONS[access] || access.chars
       end
 
       def scope_list(scopes)
@@ -155,10 +175,7 @@ module DaVinciCRDTestKit
       end
 
       def check_granted_access(resource_scopes, request_index)
-        unrecognized_scopes = resource_scopes.select { |scope| scope[:permissions].nil? }
-        add_scopes_error('Granted scopes include an unrecognized access level', unrecognized_scopes, request_index)
-
-        write_scopes = resource_scopes.select { |scope| scope[:permissions]&.intersect?(WRITE_PERMISSIONS) }
+        write_scopes = resource_scopes.select { |scope| scope[:permissions].intersect?(WRITE_PERMISSIONS) }
         add_scopes_error('Granted scopes include create, update, or delete access, which was not requested',
                          write_scopes, request_index)
 
@@ -182,6 +199,7 @@ module DaVinciCRDTestKit
         else
           check_missing_resources(type_scopes, request_index)
           check_read_and_search(type_scopes, request_index)
+          check_order_type_read(type_scopes, request_index)
         end
         check_extra_resources(type_scopes, request_index)
       end
@@ -213,11 +231,29 @@ module DaVinciCRDTestKit
                                      "requested resource types: #{partial_resources.join(', ')}.", request_index)
       end
 
+      def check_order_type_read(type_scopes, request_index)
+        permissions_by_type = permissions_by_resource_type(type_scopes)
+        unreadable_resources = required_order_scope_resources.reject do |resource_type|
+          permissions_by_type[resource_type]&.include?('r')
+        end
+        return unless unreadable_resources.present?
+
+        add_request_message('error', 'Granted scopes do not provide read access to the following order types ' \
+                                     "selected in the \"#{order_types_supported_title}\" input: " \
+                                     "#{unreadable_resources.join(', ')}.", request_index)
+      end
+
+      # Read from this test's input so that the message matches the title a suite importing the test
+      # displays.
+      def order_types_supported_title
+        self.class.config.inputs[:order_types_supported]&.title || ClientInputHelper::ORDER_TYPES_SUPPORTED_TITLE
+      end
+
       # Permissions granted for each resource type by scopes that are not restricted by search parameters.
       def permissions_by_resource_type(type_scopes)
         type_scopes.reject { |scope| scope[:granular] }
           .group_by { |scope| scope[:resource_type] }
-          .transform_values { |scopes| scopes.flat_map { |scope| scope[:permissions].to_a } }
+          .transform_values { |scopes| scopes.flat_map { |scope| scope[:permissions] } }
       end
 
       def check_extra_resources(type_scopes, request_index)

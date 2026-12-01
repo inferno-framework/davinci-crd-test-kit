@@ -56,6 +56,29 @@ RSpec.describe DaVinciCRDTestKit::V221::CRDClientServiceRegistrationAttestation,
     expect(results_repo.find(result.id).result).to eq('wait')
   end
 
+  describe 'the access scope lines of the wait dialog' do
+    def wait_message(inputs = {})
+      result = run(test, { cds_jwt_iss: example_client_url }.merge(inputs))
+      results_repo.find(result.id).result_message
+    end
+
+    it 'lists the order types selected as supported as needing at least read access' do
+      message = wait_message(order_types_supported: ['DeviceRequest', 'NutritionOrder'].to_json)
+
+      expect(message).to include('at least read access for the order types that the CRD client supports ' \
+                                 '(`DeviceRequest`, `NutritionOrder`)')
+      expect(message).to match(/may also be granted.*`Appointment`, `CommunicationRequest`, `ServiceRequest`/m)
+      expect(message).to_not match(/may also be granted[^)]*`DeviceRequest`/m)
+    end
+
+    it 'leaves out the order types sentence when no order type is selected as supported' do
+      message = wait_message(order_types_supported: [].to_json)
+
+      expect(message).to_not include('at least read access')
+      expect(message).to match(/may also be granted.*`DeviceRequest`.*`Endpoint`/m)
+    end
+  end
+
   it 'does not tag hook requests received during registration' do
     result = run_attestation
 
