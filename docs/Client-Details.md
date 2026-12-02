@@ -389,8 +389,8 @@ Decide which scopes to grant as follows:
 | | Resource types | Access |
 | --- | --- | --- |
 | Baseline: required | Every resource type profiled in the selected US Core version (listed below) | Read and search |
-| Supported order types: required | Each order type selected in the "Order types supported by the CRD client" input when running the "Registration" group: CommunicationRequest, DeviceRequest, MedicationRequest, NutritionOrder, ServiceRequest and VisionPrescription | At least read |
-| Other request types: allowed, may be needed to pass other tests | The other request types that Inferno's Coverage Information responses can target: Appointment, Encounter and the order types that are not selected. To pass other tests, Inferno will need read access to all request resource types that the CRD client will submit to Inferno. | Read and search |
+| Supported order types: required | Each order type selected in the "Order types supported by the CRD client" input when running the "Registration" group, unless it is a baseline type, which needs read and search: CommunicationRequest, DeviceRequest, MedicationRequest, NutritionOrder, ServiceRequest and VisionPrescription | At least read |
+| Other request types: allowed, may be needed to pass other tests | The other request types that Inferno's Coverage Information responses can target, where they are not baseline types: Appointment and the order types that are not selected. To pass other tests, Inferno will need read access to all request resource types that the CRD client will submit to Inferno. | Read and search |
 | Additional types: allowed, may be needed to pass other tests | The types referenced from must support reference elements that the CRD client supports: Endpoint, HealthcareService, ImmunizationRecommendation and RelatedPerson | Read and search |
 | Coverage with US Core 3.1.1: allowed, not required | Coverage, which is not a US Core 3.1.1 resource type | Read and search |
 

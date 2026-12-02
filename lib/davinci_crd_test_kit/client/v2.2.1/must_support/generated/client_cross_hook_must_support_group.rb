@@ -53,15 +53,6 @@ module DaVinciCRDTestKit
 
       input_order :order_types_supported, :supporting_types_supported
 
-      ORDER_TYPE_OPTIONS = [
-        { label: 'CommunicationRequest', value: 'CommunicationRequest' },
-        { label: 'DeviceRequest', value: 'DeviceRequest' },
-        { label: 'MedicationRequest', value: 'MedicationRequest' },
-        { label: 'NutritionOrder', value: 'NutritionOrder' },
-        { label: 'ServiceRequest', value: 'ServiceRequest' },
-        { label: 'VisionPrescription', value: 'VisionPrescription' }
-      ].freeze
-
       # Patient and Coverage are required of every CRD client, so they are not listed here.
       SUPPORTING_TYPE_OPTIONS = [
         { label: 'Appointment', value: 'Appointment' },

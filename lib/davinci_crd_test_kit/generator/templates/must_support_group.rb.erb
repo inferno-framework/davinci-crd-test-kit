@@ -28,10 +28,6 @@ module DaVinciCRDTestKit
 
       input_order :order_types_supported, :supporting_types_supported
 
-      ORDER_TYPE_OPTIONS = [
-<%= order_type_options.map { |type| "        { label: '#{type}', value: '#{type}' }" }.join(",\n") %>
-      ].freeze
-
       # Patient and Coverage are required of every CRD client, so they are not listed here.
       SUPPORTING_TYPE_OPTIONS = [
 <%= supporting_type_options.map { |type| "        { label: '#{type}', value: '#{type}' }" }.join(",\n") %>

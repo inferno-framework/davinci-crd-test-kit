@@ -58,6 +58,17 @@ RSpec.describe DaVinciCRDTestKit::V221::HookRequestGrantedScopesTest do
                 ])
   end
 
+  it 'declares the order types input as locked, so it is set by re-running registration' do
+    expect(described_class.config.input(:order_types_supported).locked).to be(true)
+  end
+
+  it 'offers every order type in the order types input and selects them all by default' do
+    input = described_class.config.input(:order_types_supported)
+    order_types = DaVinciCRDTestKit::ProfilesAndResourceTypes::ORDER_RESOURCE_TYPES
+    expect(input.default).to eq(order_types)
+    expect(input.options[:list_options].map { |option| option[:value] }).to eq(order_types)
+  end
+
   it 'skips when no hook requests have been received' do
     result = run(test)
     expect(result.result).to eq('skip')
@@ -335,6 +346,33 @@ RSpec.describe DaVinciCRDTestKit::V221::HookRequestGrantedScopesTest do
       result = run(test, order_types_supported: ['DeviceRequest'].to_json)
       expect(result.result).to eq('fail')
       expect(result_messages.map(&:message)).to include(match(/do not provide read access.*input: DeviceRequest\./))
+    end
+
+    it 'notes the search parameter restriction when an order type is only granted through a granular scope' do
+      create_hook_request(scope: "#{resource_scopes(us_core_6_7_resources)} user/DeviceRequest.rs?status=active")
+      run(test, order_types_supported: ['DeviceRequest'].to_json)
+      order_message = result_messages.map(&:message).find { |m| m.include?('do not provide read access') }
+      expect(order_message).to include('Scopes restricted by search parameters were granted for DeviceRequest')
+    end
+
+    it 'passes with a warning when an order type selected as supported is granted a SMART v1 read scope' do
+      create_hook_request(scope: "#{resource_scopes(us_core_6_7_resources)} user/DeviceRequest.read")
+      result = run(test, order_types_supported: ['DeviceRequest'].to_json)
+      expect(result.result).to eq('pass')
+      expect(result_messages.map(&:type)).to include('warning')
+    end
+
+    it 'names the order types input by the title of the suite that imports the test' do
+      imported_test = Class.new(described_class) do
+        config(options: { hook_name: 'appointment-book', crd_interaction_group: 'appointment-book' },
+               inputs: { order_types_supported: { title: 'Order types supported by the Health IT Module' } })
+      end
+      create_hook_request(scope: resource_scopes(us_core_6_7_resources))
+      run(imported_test, order_types_supported: ['DeviceRequest'].to_json)
+      messages = results_repo.current_results_for_test_session_and_runnables(test_session.id, [imported_test])
+        .first.messages.map(&:message)
+      expect(messages)
+        .to include(include('"Order types supported by the Health IT Module" input: DeviceRequest.'))
     end
 
     it 'requires read and search for a selected order type that is also a US Core type' do

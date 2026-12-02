@@ -30,8 +30,8 @@ module DaVinciCRDTestKit
           resource type profiled in the selected version of the US Core IG.
         - grants at least read access to every order type selected in the
           "#{ClientInputHelper::ORDER_TYPES_SUPPORTED_TITLE}" input.
-        - grants access to no other resource types, except the following, which the CRD client may
-          but need not include:
+        - grants access to no other resource types, except that the CRD client may also grant access to
+          the following when they are not already required above:
           - the request types that Inferno's Coverage Information responses can target
             (#{CardsIdentification::COVERAGE_INFO_EXPECTED_RESOURCE_TYPES.join(', ')}).
           - the types referenced from must support elements
@@ -99,7 +99,7 @@ module DaVinciCRDTestKit
       # The order types the tester declared support for, other than those that are US Core types in the
       # selected version, which must be granted both read and search like every US Core type.
       def required_order_scope_resources
-        CRDClientOptions.required_order_scope_resource_types(order_types_supported) - requested_scope_resources
+        CRDClientOptions.required_order_scope_resource_types(order_types_supported, suite_options[:us_core_version])
       end
 
       # A nil parsed body means the body was not valid JSON (already reported), unless it was the JSON null.
@@ -210,14 +210,17 @@ module DaVinciCRDTestKit
         return unless missing_resources.present?
 
         message = 'Granted scopes missing the following requested resource types: ' \
-                  "#{missing_resources.join(', ')}."
-        granular_only_resources = missing_resources & type_scopes.map { |scope| scope[:resource_type] }
-        if granular_only_resources.present?
-          message += ' Scopes restricted by search parameters were granted for ' \
-                     "#{granular_only_resources.join(', ')}, but they do not grant access to all resources " \
-                     'of the type.'
-        end
+                  "#{missing_resources.join(', ')}.#{granular_only_note(missing_resources, type_scopes)}"
         add_request_message('error', message, request_index)
+      end
+
+      # Explains why types granted only through scopes restricted by search parameters are reported.
+      def granular_only_note(resource_types, type_scopes)
+        granular_only_resources = resource_types & type_scopes.map { |scope| scope[:resource_type] }
+        return '' unless granular_only_resources.present?
+
+        ' Scopes restricted by search parameters were granted for ' \
+          "#{granular_only_resources.join(', ')}, but they do not grant access to all resources of the type."
       end
 
       def check_read_and_search(type_scopes, request_index)
@@ -240,7 +243,8 @@ module DaVinciCRDTestKit
 
         add_request_message('error', 'Granted scopes do not provide read access to the following order types ' \
                                      "selected in the \"#{order_types_supported_title}\" input: " \
-                                     "#{unreadable_resources.join(', ')}.", request_index)
+                                     "#{unreadable_resources.join(', ')}." \
+                                     "#{granular_only_note(unreadable_resources, type_scopes)}", request_index)
       end
 
       # Read from this test's input so that the message matches the title a suite importing the test

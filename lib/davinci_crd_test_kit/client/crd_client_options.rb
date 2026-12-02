@@ -54,9 +54,11 @@ module DaVinciCRDTestKit
 
     # Order types the CRD client must grant at least read access to in the hook request access token:
     # those the tester declared support for, which Inferno reads when they are the target of a Coverage
-    # Information response.
-    def self.required_order_scope_resource_types(order_types_supported)
-      ProfilesAndResourceTypes::ORDER_RESOURCE_TYPES & Array(order_types_supported)
+    # Information response. Order types that are US Core types are left out, since read and search
+    # access to them is already required.
+    def self.required_order_scope_resource_types(order_types_supported, us_core_version)
+      (ProfilesAndResourceTypes::ORDER_RESOURCE_TYPES & Array(order_types_supported)) -
+        us_core_resource_types(us_core_version)
     end
 
     # Resource types that the CRD client may grant access to in the hook request access token beyond

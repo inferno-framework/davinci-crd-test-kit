@@ -80,7 +80,7 @@ module DaVinciCRDTestKit
       end
 
       def required_order_resource_types
-        CRDClientOptions.required_order_scope_resource_types(order_types_supported)
+        CRDClientOptions.required_order_scope_resource_types(order_types_supported, suite_options[:us_core_version])
       end
 
       def optional_resource_types
@@ -91,7 +91,7 @@ module DaVinciCRDTestKit
       def order_types_access_message
         return '' if required_order_resource_types.blank?
 
-        ', as well as at least read access for the order types that the CRD client supports ' \
+        ', as well as at least read access for the other order types that the CRD client supports ' \
           "(`#{required_order_resource_types.join('`, `')}`)"
       end
 
