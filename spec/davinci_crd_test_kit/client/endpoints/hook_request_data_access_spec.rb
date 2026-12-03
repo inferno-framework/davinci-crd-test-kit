@@ -4,6 +4,9 @@ require_relative 'hook_request_data_fixtures'
 RSpec.describe DaVinciCRDTestKit::HookRequestDataAccess do
   include_context 'with hook request data fixtures'
 
+  # A read made without the access token still asks for JSON.
+  let(:tokenless_headers) { { 'Accept' => 'application/fhir+json' } }
+
   describe 'when fetching coverage resources' do
     it 'queries if no prefetch data present' do
       allow(module_instance).to receive(:request_body).and_return(order_sign_request)
@@ -101,7 +104,8 @@ RSpec.describe DaVinciCRDTestKit::HookRequestDataAccess do
 
       expect(read).to have_been_made.once
       expect(module_instance).to have_received(:persist_query_request)
-        .with(anything, anything, url: 'https://elsewhere.example/r4/Organization/other', request_headers: {})
+        .with(anything, anything, url: 'https://elsewhere.example/r4/Organization/other',
+                                  request_headers: tokenless_headers)
     end
 
     it 'reads a reference to the request fhirServer written in an equivalent form with the access token' do
@@ -119,7 +123,7 @@ RSpec.describe DaVinciCRDTestKit::HookRequestDataAccess do
 
       expect(module_instance.fetch_reference(reference)).to be_nil
       expect(module_instance).to have_received(:persist_query_request)
-        .with(have_attributes(status: nil), anything, url: reference, request_headers: {})
+        .with(have_attributes(status: nil), anything, url: reference, request_headers: tokenless_headers)
     end
 
     it 'records a reference that is not a valid url without raising' do
@@ -127,7 +131,7 @@ RSpec.describe DaVinciCRDTestKit::HookRequestDataAccess do
 
       expect(module_instance.fetch_reference(reference)).to be_nil
       expect(module_instance).to have_received(:persist_query_request)
-        .with(have_attributes(status: nil), anything, url: reference, request_headers: {})
+        .with(have_attributes(status: nil), anything, url: reference, request_headers: tokenless_headers)
     end
   end
 

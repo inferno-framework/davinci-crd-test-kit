@@ -12,6 +12,11 @@ module DaVinciCRDTestKit
     # hold the response indefinitely.
     FHIR_SERVER_TIMEOUT_SECONDS = 10
 
+    # These reads do not go through Inferno's FHIR client, which asks for JSON on behalf of every
+    # other request Inferno makes, so they ask for it themselves. Without it a server is free to
+    # answer with XML, which the parsing below would report as malformed JSON.
+    FHIR_JSON_CONTENT_TYPE = 'application/fhir+json'.freeze
+
     # Runs a step that reads data only so that later tests can check it. Such a step must not cost
     # the CRD client its hook response, so an unexpected error is logged rather than raised, and the
     # tests that rely on the step report what it did not record. Those reports would read as the CRD
@@ -64,7 +69,7 @@ module DaVinciCRDTestKit
 
       persist_query_request(response, fetch_tags(additional_tag, with_token: !external),
                             url: requested_url(reference, connection),
-                            request_headers: external ? {} : data_request_headers)
+                            request_headers: external ? external_request_headers : data_request_headers)
       return nil unless response.status.to_s.starts_with?('2')
 
       begin
@@ -124,15 +129,21 @@ module DaVinciCRDTestKit
 
     def external_connection
       @external_connection ||=
-        Faraday.new(request: { open_timeout: FHIR_SERVER_TIMEOUT_SECONDS, timeout: FHIR_SERVER_TIMEOUT_SECONDS }) do |f|
+        Faraday.new(request: { open_timeout: FHIR_SERVER_TIMEOUT_SECONDS, timeout: FHIR_SERVER_TIMEOUT_SECONDS },
+                    headers: external_request_headers) do |f|
           f.request :url_encoded
           f.use FaradayMiddleware::FollowRedirects
         end
     end
 
+    def external_request_headers
+      { 'Accept' => FHIR_JSON_CONTENT_TYPE }
+    end
+
     def data_request_headers
       @data_request_headers ||=
-        { 'Authorization' => "Bearer #{request_body['fhirAuthorization']['access_token']}" }
+        { 'Accept' => FHIR_JSON_CONTENT_TYPE,
+          'Authorization' => "Bearer #{request_body['fhirAuthorization']['access_token']}" }
     end
 
     def execute_request(query, connection: fhir_server_connection)
