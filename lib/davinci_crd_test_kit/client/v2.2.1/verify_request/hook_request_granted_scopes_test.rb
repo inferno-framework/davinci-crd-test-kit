@@ -216,7 +216,8 @@ module DaVinciCRDTestKit
 
       # Explains why types granted only through scopes restricted by search parameters are reported.
       def granular_only_note(resource_types, type_scopes)
-        granular_only_resources = resource_types & type_scopes.map { |scope| scope[:resource_type] }
+        granular_resources = type_scopes.select { |scope| scope[:granular] }.map { |scope| scope[:resource_type] }
+        granular_only_resources = resource_types & granular_resources
         return '' unless granular_only_resources.present?
 
         ' Scopes restricted by search parameters were granted for ' \

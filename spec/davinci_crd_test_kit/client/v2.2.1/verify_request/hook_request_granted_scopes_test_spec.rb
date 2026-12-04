@@ -355,6 +355,13 @@ RSpec.describe DaVinciCRDTestKit::V221::HookRequestGrantedScopesTest do
       expect(order_message).to include('Scopes restricted by search parameters were granted for DeviceRequest')
     end
 
+    it 'does not note a search parameter restriction when no restricted scope was granted for the order type' do
+      create_hook_request(scope: "#{resource_scopes(us_core_6_7_resources)} user/DeviceRequest.s")
+      run(test, order_types_supported: ['DeviceRequest'].to_json)
+      order_message = result_messages.map(&:message).find { |m| m.include?('do not provide read access') }
+      expect(order_message).to_not include('restricted by search parameters')
+    end
+
     it 'passes with a warning when an order type selected as supported is granted a SMART v1 read scope' do
       create_hook_request(scope: "#{resource_scopes(us_core_6_7_resources)} user/DeviceRequest.read")
       result = run(test, order_types_supported: ['DeviceRequest'].to_json)
