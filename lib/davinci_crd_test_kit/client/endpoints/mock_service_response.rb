@@ -1,3 +1,4 @@
+require_relative 'hook_request_data_access'
 require_relative '../prefetched_coverage_value'
 
 module DaVinciCRDTestKit
@@ -153,8 +154,12 @@ module DaVinciCRDTestKit
       end
     end
 
+    # Like the reads in HookRequestDataAccess, this does not go through Inferno's FHIR client, so it
+    # asks for JSON itself rather than letting the server choose the format.
     def make_resource_request(uri, access_token)
-      response = connection.get(uri, nil, { 'Authorization' => "Bearer #{access_token}" })
+      headers = { 'Accept' => HookRequestDataAccess::FHIR_JSON_CONTENT_TYPE,
+                  'Authorization' => "Bearer #{access_token}" }
+      response = connection.get(uri, nil, headers)
       return unless response.status == 200
 
       resource = FHIR.from_contents(response.body)

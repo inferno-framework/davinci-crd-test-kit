@@ -390,6 +390,32 @@ RSpec.describe DaVinciCRDTestKit::MockServiceResponse do
       expect(system_actions.first['resource'].resourceType).to eq('ServiceRequest')
     end
 
+    # This read does not go through Inferno's FHIR client, so it asks for JSON itself rather than
+    # letting the server choose the format.
+    it 'make_resource_request asks the FHIR server for JSON' do
+      coverage = JSON.parse(File.read(File.join(__dir__, '..', '..', '..', 'fixtures', 'crd_coverage_example.json')))
+      service_request = FHIR::ServiceRequest.new(id: 'example')
+      stub_request(:get, 'https://example/r4/ServiceRequest/example')
+        .to_return(status: 200, body: service_request.to_json)
+
+      creator = make_v221_creator(
+        types: [],
+        hook: DaVinciCRDTestKit::ORDER_DISPATCH_TAG,
+        body: {
+          'fhirServer' => 'https://example/r4',
+          'fhirAuthorization' => { 'access_token' => 'SAMPLE_TOKEN' },
+          'context' => { 'patientId' => 'example', 'dispatchedOrders' => ['ServiceRequest/example'] },
+          'prefetch' => { 'coverage' => coverage }
+        }
+      )
+      creator.build_mock_hook_response
+
+      expect(
+        a_request(:get, 'https://example/r4/ServiceRequest/example')
+          .with(headers: { 'Accept' => 'application/fhir+json' })
+      ).to have_been_made.once
+    end
+
     it 'make_resource_request follows a redirect from the FHIR server' do
       coverage = JSON.parse(File.read(File.join(__dir__, '..', '..', '..', 'fixtures', 'crd_coverage_example.json')))
       service_request = FHIR::ServiceRequest.new(id: 'example')

@@ -260,7 +260,22 @@ RSpec.describe DaVinciCRDTestKit::V221HookRequestDataGathering do
       expect(payer_request).to have_been_made.once
       expect(module_instance).to have_received(:persist_query_request)
         .with(anything, include(DaVinciCRDTestKit::PAYER_ORG_FETCH_TAG), url: crd_coverage['payor'].first['reference'],
-                                                                         request_headers: {})
+                                                                         request_headers: {
+                                                                           'Accept' => 'application/fhir+json'
+                                                                         })
+    end
+
+    it 'asks another server for JSON even without the access token' do
+      order_sign_request['prefetch'] = { 'coverage' => crd_coverage }
+      allow(module_instance).to receive(:request_body).and_return(order_sign_request)
+      payer_reference = crd_coverage['payor'].first['reference']
+      stub_tokenless_get(payer_reference, organization_example)
+
+      module_instance.request_coverage_payer
+
+      expect(
+        a_request(:get, payer_reference).with(headers: { 'Accept' => 'application/fhir+json' })
+      ).to have_been_made.once
     end
 
     it 'reads a relative payer reference from the server of the prefetched Coverage fullUrl' do
@@ -359,7 +374,9 @@ RSpec.describe DaVinciCRDTestKit::V221HookRequestDataGathering do
       expect(parent_request).to have_been_made.once
       expect(module_instance).to have_received(:persist_query_request)
         .with(anything, include(DaVinciCRDTestKit::PARENT_LOCATION_FETCH_TAG), url: external_parent,
-                                                                               request_headers: {})
+                                                                               request_headers: {
+                                                                                 'Accept' => 'application/fhir+json'
+                                                                               })
     end
   end
 
@@ -424,12 +441,22 @@ RSpec.describe DaVinciCRDTestKit::V221HookRequestDataGathering do
       end
     end
 
+    it 'asks the FHIR server for JSON' do
+      module_instance.request_additional_fhir_data
+
+      expect(
+        a_request(:get, practitioner_role_example_reference_absolute)
+          .with(headers: { 'Accept' => 'application/fhir+json' })
+      ).to have_been_made.once
+    end
+
     it 'tags each read as a data fetch for the hook instance' do
       module_instance.request_additional_fhir_data
 
       expect(module_instance).to have_received(:persist_query_request)
         .with(anything, must_support_fetch_tags, url: anything,
-                                                 request_headers: { 'Authorization' => 'Bearer SAMPLE_TOKEN' }).once
+                                                 request_headers: { 'Accept' => 'application/fhir+json',
+                                                                    'Authorization' => 'Bearer SAMPLE_TOKEN' }).once
     end
 
     it 'records a redirected read under the URL requested' do
@@ -542,7 +569,8 @@ RSpec.describe DaVinciCRDTestKit::V221HookRequestDataGathering do
 
         expect(module_instance).to have_received(:persist_query_request)
           .with(anything, must_support_fetch_tags - [DaVinciCRDTestKit::DATA_FETCH_TAG],
-                url: external_practitioner_url, request_headers: {}).once
+                url: external_practitioner_url,
+                request_headers: { 'Accept' => 'application/fhir+json' }).once
       end
 
       it 'keeps reading from the FHIR server after the other server times out' do
