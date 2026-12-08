@@ -56,12 +56,7 @@ module DaVinciCRDTestKit
           profiles: [{ resource_type: 'VisionPrescription', profile_keys: ['vision_prescription'] }] }
       ].freeze
 
-      # The order types a tester can declare support for, and the supporting types that are not
-      # required of every client.
-      ORDER_TYPE_OPTIONS = %w[
-        CommunicationRequest DeviceRequest MedicationRequest NutritionOrder ServiceRequest
-        VisionPrescription
-      ].freeze
+      # The supporting types a tester can declare support for, which are not required of every client.
       SUPPORTING_TYPE_OPTIONS = %w[
         Appointment Device Encounter Location Medication Organization Practitioner PractitionerRole
       ].freeze
@@ -150,7 +145,6 @@ module DaVinciCRDTestKit
                responses_group_id: RESPONSES_GROUP_ID,
                test_file_names: group_file_names,
                test_ids: group_test_ids,
-               order_type_options: ORDER_TYPE_OPTIONS,
                supporting_type_options: SUPPORTING_TYPE_OPTIONS,
                requiring_hooks: REQUIRING_HOOKS,
                order_types_signed_test_id: ORDER_TYPES_SIGNED_TEST_ID,

@@ -146,7 +146,8 @@ RSpec.describe DaVinciCRDTestKit::V221::ClientCrossHookMustSupportGroup do
     # Whether a type is expected is decided by the inputs alone, so a type carried by particular
     # hooks has to be one the tester can deselect.
     it 'lets the tester deselect every type that particular hooks carry' do
-      selectable = generator::ORDER_TYPE_OPTIONS + generator::SUPPORTING_TYPE_OPTIONS
+      order_types = DaVinciCRDTestKit::ProfilesAndResourceTypes::ORDER_RESOURCE_TYPES
+      selectable = order_types + generator::SUPPORTING_TYPE_OPTIONS
 
       expect(selectable).to include(*generator::REQUIRING_HOOKS.keys)
     end

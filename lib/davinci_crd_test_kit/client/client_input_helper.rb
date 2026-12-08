@@ -1,6 +1,9 @@
+require_relative '../cross_suite/profiles_and_resource_types'
+
 module DaVinciCRDTestKit
   # Descriptions and options shared by the declarations of client suite inputs.
   module ClientInputHelper
+    ORDER_TYPES_SUPPORTED_TITLE = 'Order types supported by the CRD client'.freeze
     COVERAGE_INFORMATION_LINK =
       '[Coverage Information](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/cards.html#coverage-information-response-type)'
         .freeze
@@ -93,6 +96,34 @@ module DaVinciCRDTestKit
         "If no types are selected, Inferno will mock and return an #{INSTRUCTIONS_LINK} " \
           'response for this secondary hook.'
       end
+    end
+
+    # The v2.2.1 input in which the tester declares the order types the CRD client supports. It is set
+    # during registration, where it determines the order types Inferno must be granted read access to,
+    # and used again by the must support tests.
+    # @param locked [Boolean] whether the input is locked, so must be set by re-running registration
+    def self.order_types_supported_input(locked: false)
+      order_types = ProfilesAndResourceTypes::ORDER_RESOURCE_TYPES
+      input = {
+        title: ORDER_TYPES_SUPPORTED_TITLE,
+        description: order_types_supported_description(locked:),
+        type: 'checkbox',
+        default: order_types,
+        optional: true,
+        options: { list_options: order_types.map { |type| { label: type, value: type } } }
+      }
+      locked ? input.merge(locked: true) : input
+    end
+
+    def self.order_types_supported_description(locked: false)
+      description = %(
+        Select the resource types that the CRD client supports placing orders for.
+        Inferno will expect those order types to be demonstrated within hook requests
+        and the access token provided in hook requests to grant at least read access to them.
+        By unchecking a resource type, the tester attests that the CRD client does
+        not support placing orders for the kind of request represented by that FHIR resource type.
+      )
+      locked ? "#{description} #{rerun_registration_note}" : description
     end
 
     def self.custom_response_template_description

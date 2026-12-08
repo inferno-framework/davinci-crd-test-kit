@@ -1,3 +1,4 @@
+require_relative '../../../cross_suite/profiles_and_resource_types'
 require_relative '../../../cross_suite/tags'
 
 module DaVinciCRDTestKit
@@ -30,7 +31,7 @@ module DaVinciCRDTestKit
       # nil when the type is required of every CRD client, so no input governs it. A CRD client need not
       # support any order type, so clearing every box means none are expected rather than all.
       def selected_types(resource_type)
-        if ClientCrossHookMustSupportGroup::ORDER_TYPE_OPTIONS.any? { |one| one[:value] == resource_type }
+        if ProfilesAndResourceTypes::ORDER_RESOURCE_TYPES.include?(resource_type)
           Array(order_types_supported)
         elsif ClientCrossHookMustSupportGroup::SUPPORTING_TYPE_OPTIONS.any? { |one| one[:value] == resource_type }
           Array(supporting_types_supported)

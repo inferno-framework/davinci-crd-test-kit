@@ -1,5 +1,6 @@
 require_relative '../../client_wait_messages'
 require_relative '../../client_input_helper'
+require_relative '../../crd_client_options'
 
 module DaVinciCRDTestKit
   module V221
@@ -23,7 +24,11 @@ module DaVinciCRDTestKit
         - Granted patient- or user-level read and search access to all US Core resource
           types in the selected US Core version (required to verify the CRD client's support
           of the US Core FHIR API and used to verify the `fhirAuthorization.scope`
-          hook request field).
+          hook request field). Inferno also needs at least read access to the order types selected in the
+          "#{ClientInputHelper::ORDER_TYPES_SUPPORTED_TITLE}" input, and to any other resource types that
+          the CRD client intends to send or reference in hook invocations to Inferno.
+          See the [CRD Test Kit wiki](#{CRDClientOptions::ACCESS_TOKEN_SCOPES_WIKI_URL}) for how to decide
+          which scopes to grant.
 
         Testers can make hook requests during this test, but Inferno will never return
         a successful response while waiting here as hook requests are tested during other steps.
@@ -55,6 +60,7 @@ module DaVinciCRDTestKit
             ),
             type: 'text',
             optional: true
+      input :order_types_supported, **ClientInputHelper.order_types_supported_input
       output :attest_true_url
       output :attest_false_url
 
@@ -70,12 +76,23 @@ module DaVinciCRDTestKit
       end
 
       def us_core_version_resource_types
-        case suite_options[:us_core_version]
-        when CRDClientOptions::US_CORE_3
-          CRDClientOptions::US_CORE_3_RESOURCE_TYPES
-        when CRDClientOptions::US_CORE_6, CRDClientOptions::US_CORE_7
-          CRDClientOptions::US_CORE_6_7_RESOURCE_TYPES
-        end.join('`, `')
+        CRDClientOptions.us_core_resource_types(suite_options[:us_core_version]).join('`, `')
+      end
+
+      def required_order_resource_types
+        CRDClientOptions.required_order_scope_resource_types(order_types_supported, suite_options[:us_core_version])
+      end
+
+      def optional_resource_types
+        (CRDClientOptions.optional_scope_resource_types(suite_options[:us_core_version]) -
+          required_order_resource_types).join('`, `')
+      end
+
+      def order_types_access_message
+        return '' if required_order_resource_types.blank?
+
+        ', as well as at least read access for the other order types that the CRD client supports ' \
+          "(`#{required_order_resource_types.join('`, `')}`)"
       end
 
       def service_configuration_message(discovery_url, payer_id)
@@ -83,7 +100,12 @@ module DaVinciCRDTestKit
           - **Discovery Endpoint**: `#{discovery_url}`
           - **Associated Payer**: #{payer_message(payer_id)}
           - **Access Scope**: Inferno has been granted patient- or user-level read and search access scopes for
-                all US Core #{us_core_version} profiled resource types (`#{us_core_version_resource_types}`).
+                all US Core #{us_core_version} profiled resource types
+                (`#{us_core_version_resource_types}`)#{order_types_access_message}.
+                Read and search access may also be granted for other resource types that the CRD client will
+                send or reference in hook requests (`#{optional_resource_types}`), but not for any
+                other resource types. No create, update or delete access or wildcard (`*`) scopes are granted.
+                See the [CRD Test Kit wiki](#{CRDClientOptions::ACCESS_TOKEN_SCOPES_WIKI_URL}) for details.
         MESSAGE
       end
 
