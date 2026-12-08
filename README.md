@@ -24,6 +24,7 @@ Detailed step-by-step instructions for running the tests can be found in our exe
 - [Client v2.2.1 Testing Instructions](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Client-Instructions-v2.2.1)
 - [Server v2.0.1 Testing Instructions](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Server-Instructions)
 - [Server v2.2.1 Testing Instructions](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Server-Instructions-v2.2.1)
+- [Testing a Payer’s CRD Service for the (g)(31) Order-Sign Workflow](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Payer-Companion-to-g31)
 
 Additional information is provided in the [Da Vinci CRD Test Kit documentation](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/).
 
