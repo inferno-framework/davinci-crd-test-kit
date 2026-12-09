@@ -31,6 +31,7 @@ to this test kit.
 *   **Server Testing Instructions**: Step-by-step guide for testing server systems, including demonstration executions for both
     the [v2.0.1 version](Server-Instructions)
     and the [v2.2.1 version](Server-Instructions-v2.2.1)
+*   [Testing a Payer’s CRD Service for the (g)(31) Order-Sign Workflow](Payer-Companion-to-g31)
 
 ## Contributing to this Test Kit
 

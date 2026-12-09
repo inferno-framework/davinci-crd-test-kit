@@ -3,6 +3,9 @@
 This document provides a step-by-step guide for using the Da Vinci CRD Server v2.2.1 Test Suite to test
 a **CRD server system**, including instructions for a [demonstration execution](#demonstration-execution).
 
+For the provider order-sign workflow exercised in (g)(31) testing, follow
+[Testing a Payer’s CRD Service for the (g)(31) Order-Sign Workflow](Payer-Companion-to-g31).
+
 ## Pre-execution Setup and Required Information
 
 Inferno needs to know 4 basic pieces of information to invoke a hook on a CRD server:
