@@ -72,13 +72,17 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
       expect(result.result_message).to include('All must support elements were observed')
     end
 
-    it 'records no unobserved element messages' do
+    it 'records messages for the instances examined and the observed elements' do
       result = run(service_request_test, all_types_selected)
       messages = results_repo.current_results_for_test_session_and_runnables(
         test_session.id, [service_request_test]
       ).first.messages
+      counts, observed = messages.map(&:message)
 
-      expect(messages.map(&:message)).to all(satisfy { |text| !text.match?(/Unobserved must support element/) })
+      expect(messages.map(&:type)).to eq(['info', 'info'])
+      expect(counts).to eq('Observed 1 ServiceRequest instance(s) across 1 hook request(s) for CRD Service Request.')
+      expect(observed).to start_with('Observed must support elements for CRD Service Request: ')
+      expect(observed).to include('`reasonReference`')
       expect(result.result).to eq('pass')
     end
   end
@@ -111,15 +115,22 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
       expect(result.result_message).to include('observed 1 `ServiceRequest` instance')
     end
 
-    it 'logs each unobserved element as an info message' do
+    it 'logs messages for the instances examined and the observed and unobserved elements' do
       run(service_request_test, all_types_selected)
       messages = results_repo.current_results_for_test_session_and_runnables(
         test_session.id, [service_request_test]
-      ).first.messages
+      ).first.messages.map(&:message)
+      counts, observed, unobserved = messages
 
-      expect(messages.map(&:message)).to include(
-        a_string_matching(/Unobserved must support element for CRD Service Request: reasonReference/)
+      expect(messages.length).to eq(3)
+      expect(counts).to eq('Observed 1 ServiceRequest instance(s) across 1 hook request(s) for CRD Service Request.')
+      expect(observed).to start_with('Observed must support elements for CRD Service Request: ')
+      expect(observed).to_not include('`reasonReference`')
+      expect(unobserved).to start_with(
+        'Unobserved must support elements covered by the attestation for CRD Service Request: '
       )
+      expect(unobserved).to include('`reasonReference`')
+      expect(unobserved).to include('`locationReference`')
     end
 
     it 'attaches the requests it examined while waiting for an attestation' do
