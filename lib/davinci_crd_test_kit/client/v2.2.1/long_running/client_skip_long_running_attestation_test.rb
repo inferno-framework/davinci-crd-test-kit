@@ -12,13 +12,13 @@ module DaVinciCRDTestKit
       description %(
         The CRD IG [requires](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/foundation.html#ci-c-found-6)
         that CRD clients not block their users while waiting for long-running CRD Hook calls.
-        During this test, the tester will confirm that the CRD client allows users to continue
+        During this test, the tester will visually confirm that the CRD client allows users to continue
         working in the system when a hook request is long-running. This could be accomplished,
         for example, by providing a bypass/continue mechanism when a CRD server is taking too long
         to respond, or by always running hook requests in the background and notifying users when they
         return pertinent information.
       )
-      flag_as_attestation
+      flag_as_visual_inspection
 
       verifies_requirements 'hl7.fhir.us.davinci-crd_2.2.1@found-6'
 
@@ -40,8 +40,9 @@ module DaVinciCRDTestKit
           message: <<~MESSAGE
             **Long-Running Request Attestation**:
 
-            I attest that the user was able to continue working in the system
-            while waiting for the long-running hook request to return a response:
+            I have visually confirmed that the user was able to continue working in
+            the system while waiting for the long-running hook request to return a
+            response:
 
             [Click here](#{attest_true_url}) if the above statement is **true**.
 

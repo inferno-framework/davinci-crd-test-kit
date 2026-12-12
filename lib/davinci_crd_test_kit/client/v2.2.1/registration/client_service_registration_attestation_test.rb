@@ -15,7 +15,7 @@ module DaVinciCRDTestKit
         - Complete Prefetch Services Discovery Endpoint: #{ClientURLs.discovery_url}
         - Subset Prefetch Services Discovery Endpoint: #{ClientURLs.prefetch_subset_discovery_url}
 
-        During this test, the tester will confirm that these two discovery endpoints
+        During this test, the tester will viually confirm that these two discovery endpoints
         have been registered by the CRD client as trusted CRD servers that can access the CRD client's
         FHIR server and that they have each been
         - Associated with a particular payer organization (used to check that the
@@ -39,7 +39,7 @@ module DaVinciCRDTestKit
         - HTTP 500 (*Internal Server Error*) - indicates that connectivity failed: Inferno was not able
           to associate the request with this session.
       )
-      flag_as_attestation
+      flag_as_visual_inspection
       flag_as_tester_initiated_exchange
       verifies_requirements 'cds-hooks_3.0.0-ballot@174'
 
@@ -133,8 +133,8 @@ module DaVinciCRDTestKit
             and their services using the information below. Test connectivity
             if desired and then respond to the following statement as appropriate:
 
-            I attest that Inferno's CRD servers have been registered as trusted
-            within the CRD client and granted the access described below.
+            I have visually confirmed that Inferno's CRD servers have been registered
+            as trusted within the CRD client and granted the access described below.
 
             [Click here](#{attest_true_url}) if the above statement is **true**.
 
