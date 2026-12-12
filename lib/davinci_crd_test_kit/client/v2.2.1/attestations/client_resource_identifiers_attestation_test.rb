@@ -36,6 +36,11 @@ module DaVinciCRDTestKit
             optional: true
 
       run do
+        if resource_identifiers_attestation_note.present?
+          add_message(:info,
+                      "Attestation notes: #{resource_identifiers_attestation_note}")
+        end
+
         assert resource_identifiers_attestation == 'true'
       end
     end

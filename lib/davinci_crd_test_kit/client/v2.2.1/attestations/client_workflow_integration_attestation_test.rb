@@ -37,6 +37,11 @@ module DaVinciCRDTestKit
             optional: true
 
       run do
+        if workflow_integration_attestation_note.present?
+          add_message(:info,
+                      "Attestation notes: #{workflow_integration_attestation_note}")
+        end
+
         assert workflow_integration_attestation == 'true'
       end
     end

@@ -34,6 +34,11 @@ module DaVinciCRDTestKit
             optional: true
 
       run do
+        if must_support_use_attestation_note.present?
+          add_message(:info,
+                      "Attestation notes: #{must_support_use_attestation_note}")
+        end
+
         assert must_support_use_attestation == 'true'
       end
     end

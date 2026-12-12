@@ -36,6 +36,11 @@ module DaVinciCRDTestKit
             optional: true
 
       run do
+        if prefetch_key_omission_attestation_note.present?
+          add_message(:info,
+                      "Attestation notes: #{prefetch_key_omission_attestation_note}")
+        end
+
         assert prefetch_key_omission_attestation == 'true'
       end
     end

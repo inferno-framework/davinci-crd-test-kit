@@ -36,6 +36,11 @@ module DaVinciCRDTestKit
             optional: true
 
       run do
+        if response_case_distinction_attestation_note.present?
+          add_message(:info,
+                      "Attestation notes: #{response_case_distinction_attestation_note}")
+        end
+
         assert response_case_distinction_attestation == 'true'
       end
     end

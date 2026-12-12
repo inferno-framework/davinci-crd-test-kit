@@ -37,6 +37,11 @@ module DaVinciCRDTestKit
             optional: true
 
       run do
+        if coverage_based_invocation_attestation_note.present?
+          add_message(:info,
+                      "Attestation notes: #{coverage_based_invocation_attestation_note}")
+        end
+
         assert coverage_based_invocation_attestation == 'true'
       end
     end

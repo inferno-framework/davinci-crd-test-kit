@@ -37,6 +37,11 @@ module DaVinciCRDTestKit
             optional: true
 
       run do
+        if data_element_expectations_attestation_note.present?
+          add_message(:info,
+                      "Attestation notes: #{data_element_expectations_attestation_note}")
+        end
+
         assert data_element_expectations_attestation == 'true'
       end
     end

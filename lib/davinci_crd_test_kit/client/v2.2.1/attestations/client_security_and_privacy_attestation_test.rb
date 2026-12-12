@@ -36,6 +36,11 @@ module DaVinciCRDTestKit
             optional: true
 
       run do
+        if security_and_privacy_attestation_note.present?
+          add_message(:info,
+                      "Attestation notes: #{security_and_privacy_attestation_note}")
+        end
+
         assert security_and_privacy_attestation == 'true'
       end
     end

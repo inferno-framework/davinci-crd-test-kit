@@ -36,6 +36,11 @@ module DaVinciCRDTestKit
             optional: true
 
       run do
+        if hook_invocation_logging_attestation_note.present?
+          add_message(:info,
+                      "Attestation notes: #{hook_invocation_logging_attestation_note}")
+        end
+
         assert hook_invocation_logging_attestation == 'true'
       end
     end
