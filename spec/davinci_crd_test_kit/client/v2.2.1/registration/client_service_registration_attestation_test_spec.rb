@@ -29,6 +29,12 @@ RSpec.describe DaVinciCRDTestKit::V221::CRDClientServiceRegistrationAttestation,
               subset_prefetch_service_organization_id: 'subset-org')
   end
 
+  it 'declares the order types input as editable, so the tester sets it during registration' do
+    input = described_class.config.input(:order_types_supported)
+    expect(input.locked).to be_falsey
+    expect(input.default).to eq(DaVinciCRDTestKit::ProfilesAndResourceTypes::ORDER_RESOURCE_TYPES)
+  end
+
   it 'waits on the JWT issuer and passes when the url-encoded issuer is used to attest' do
     result = run_attestation
     expect(result.result).to eq('wait')
@@ -54,6 +60,36 @@ RSpec.describe DaVinciCRDTestKit::V221::CRDClientServiceRegistrationAttestation,
     expect(outcome.issue.first.details.text).to include('successfully associated')
     expect(outcome.issue.first.details.text).to include(example_client_url)
     expect(results_repo.find(result.id).result).to eq('wait')
+  end
+
+  describe 'the access scope lines of the wait dialog' do
+    def wait_message(inputs = {})
+      result = run(test, { cds_jwt_iss: example_client_url }.merge(inputs))
+      results_repo.find(result.id).result_message
+    end
+
+    it 'lists the order types selected as supported as needing at least read access' do
+      message = wait_message(order_types_supported: ['DeviceRequest', 'NutritionOrder'].to_json)
+
+      expect(message).to include('at least read access for the other order types that the CRD client supports ' \
+                                 '(`DeviceRequest`, `NutritionOrder`)')
+      expect(message).to match(/may also be granted.*`Appointment`, `CommunicationRequest`, `ServiceRequest`/m)
+      expect(message).to_not match(/may also be granted[^)]*`DeviceRequest`/m)
+    end
+
+    it 'leaves out of the order types list a selected order type that is also a US Core type' do
+      message = wait_message(order_types_supported: ['DeviceRequest', 'MedicationRequest'].to_json)
+
+      expect(message).to include('the other order types that the CRD client supports (`DeviceRequest`)')
+      expect(message).to_not match(/may also be granted[^)]*`MedicationRequest`/m)
+    end
+
+    it 'leaves out the order types sentence when no order type is selected as supported' do
+      message = wait_message(order_types_supported: [].to_json)
+
+      expect(message).to_not include('at least read access')
+      expect(message).to match(/may also be granted.*`DeviceRequest`.*`Endpoint`/m)
+    end
   end
 
   it 'does not tag hook requests received during registration' do

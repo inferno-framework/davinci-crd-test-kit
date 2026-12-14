@@ -48,7 +48,7 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
   def all_types_selected(inputs = {})
     generator = DaVinciCRDTestKit::Generator::MustSupportTestGenerator
     {
-      order_types_supported: generator::ORDER_TYPE_OPTIONS.to_json,
+      order_types_supported: DaVinciCRDTestKit::ProfilesAndResourceTypes::ORDER_RESOURCE_TYPES.to_json,
       supporting_types_supported: generator::SUPPORTING_TYPE_OPTIONS.to_json
     }.merge(inputs)
   end

@@ -207,8 +207,18 @@ in versions that support them (e.g., [v2.2.1](https://hl7.org/fhir/us/davinci-cr
 
 CRD clients are required to demonstrate support for some elements which appear only
 under certain conditions. See the **[Client Must Support](Client-Must-Support)**
-section for details on what Inferno checks for and the underlying requirements
+page for details on what Inferno checks for and the underlying requirements
 that drive those tests.
+
+## Prefetch Tests
+
+Starting in version 2.2.1 of the CRD IG, CRD clients are required
+to support prefetch. See the **[Client Prefetch Verification](Client-Prefetch-Verification)**
+page for details on [what Inferno checks for when confirming prefetch
+support](Client-Prefetch-Verification#infernos-verification), what Inferno's
+simulated service endpoints [request for prefetched data](Client-Prefetch-Verification#inferno-requested-prefetches),
+and how Inferno [resolves references](Client-Prefetch-Verification#reference-resolution-within-hook-requests)
+to determine whether the requested data is present.
 
 ## CRD Server Simulation
 
@@ -296,15 +306,15 @@ request body; otherwise it will not be sent. Non-literal references will be igno
 
 #### CDS Hooks Responses
 
-The CRD client test suite contains [basic logic to generate CDS Hooks responses](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Controlling-Simulated-Responses#mocked-responses)
+The CRD client test suite contains [basic logic to generate CDS Hooks responses](Controlling-Simulated-Responses#mocked-responses)
 that meet each of the [CRD Card profiles](https://hl7.org/fhir/us/davinci-crd/STU2/cards.html).
 However, these simple cards may not support the target client in demonstrating the full CRD
 capabilities of its system. The CRD client test suite also allows testers to
-[provide a template for the responses](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Controlling-Simulated-Responses#tester-directed-custom-responses)
+[provide a template for the responses](Controlling-Simulated-Responses#tester-directed-custom-responses)
 for Inferno to provide back, including directives that determine details of the actual responses
 based on the request. This way, testers can configure the responses to match the patients, orders,
 and other relevant details of their system, allowing a complete demonstration. See the
-[documentation on controlling Inferno's simulated CRD responses](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Controlling-Simulated-Responses)
+[documentation on controlling Inferno's simulated CRD responses](Controlling-Simulated-Responses)
 for complete details.
 
 In either case, Inferno will check that the responses it generates to send back to the client are
@@ -347,7 +357,7 @@ server for the rest of the hook request.
 When requesting data, Inferno will only attempt to read literal references. It will use the Bearer
 token provided in the `fhirAuthorization.access_token` field of the hook request as long as the
 reference points to a resource on the `fhirServer` indicated in the hook request, as determined
-by [Bundle reference resolution rules](https://hl7.org/fhir/R4/bundle.html#references). If the
+by the suite's [reference resolution rules](Client-Prefetch-Verification#reference-resolution-within-hook-requests). If the
 reference refers to a resource on another FHIR server, Inferno does not include an access token
 on the read request. Such reads do not count as evidence that Inferno can access data from the
 CRD client's FHIR server during a hook request.
@@ -356,14 +366,82 @@ During the "User Access Level Scoping" scenario, Inferno will attempt to read an
 tester-specified resource. Whereas the other resources listed above must be accessible, Inferno
 will expect this resource to be available only during the hook request made by the full-access user.
 
+#### Access Token Scopes
+
+When providing an access token in the hook request (`fhirAuthorization.access_token` field)
+for the payer to use to access additional information, the CRD IG
+[requires](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/foundation.html#ci-c-found-21) that
+CRD clients limit the scope of the granted access to the data the CRD server identifies as necessary
+for its decision support. Inferno's simulated CRD servers identify an expansive set of scopes needed
+to check CRD client conformance: read and search access to resource types profiled
+by US Core or CRD. Testers must grant the specific scopes described below when registering Inferno
+as a CRD server endpoint (during the "CRD client registers Inferno's simulated CRD servers" test).
+The "Hook requests grant the requested scopes" test in each hook group checks the
+`fhirAuthorization.scope` field of the hook requests against them. Inferno uses the provided access
+token for the FHIR reads it makes during hook invocations. It will also use the access token
+when checking support for the complete US Core FHIR API outside of a hook invocation. If the
+access token will not be active outside of the hook request for which it was provided, testers
+may provide a long-running access token granting the same scopes for Inferno to use for US Core
+FHIR API testing.
+
+Decide which scopes to grant as follows:
+
+| | Resource types | Access |
+| --- | --- | --- |
+| Baseline: required | Every resource type profiled in the selected US Core version (listed below) | Read and search |
+| Supported order types: required | Each order type selected in the "Order types supported by the CRD client" input when running the "Registration" group, unless it is a baseline type, which needs read and search: CommunicationRequest, DeviceRequest, MedicationRequest, NutritionOrder, ServiceRequest and VisionPrescription | At least read |
+| Other request types: allowed, may be needed to pass other tests | The other request types that Inferno's Coverage Information responses can target, where they are not baseline types: Appointment and the order types that are not selected. To pass other tests, Inferno will need read access to all request resource types that the CRD client will submit to Inferno. | Read and search |
+| Additional types: allowed, may be needed to pass other tests | The types referenced from must support reference elements that the CRD client supports: Endpoint, HealthcareService, ImmunizationRecommendation and RelatedPerson | Read and search |
+| Coverage with US Core 3.1.1: allowed, not required | Coverage, which is not a US Core 3.1.1 resource type | Read and search |
+
+Inferno will fail the test if the provided scope contains any other resource type, wildcard (`*`)
+resource scopes, or create, update or delete access on any resource type.
+
+US Core resource types:
+- US Core 3.1.1: AllergyIntolerance, CarePlan, CareTeam, Condition, Device, DiagnosticReport,
+  DocumentReference, Encounter, Goal, Immunization, Location, Medication, MedicationRequest, Observation,
+  Organization, Patient, Practitioner, PractitionerRole, Procedure and Provenance.
+- US Core 6.1.0 and 7.0.0: AllergyIntolerance, CarePlan, CareTeam, Condition, Coverage, Device,
+  DiagnosticReport, DocumentReference, Encounter, Goal, Immunization, Location, Medication,
+  MedicationDispense, MedicationRequest, Observation, Organization, Patient, Practitioner,
+  PractitionerRole, Procedure, Provenance, QuestionnaireResponse, RelatedPerson, ServiceRequest and
+  Specimen.
+
+Additional details:
+- Read and search can be granted as a single SMART v2 scope (e.g., `user/Patient.rs`) or as separate
+  scopes (e.g., `user/Patient.r user/Patient.s`). For the US Core resource types, both read and search
+  must be granted. SMART v1 `read` scopes (e.g., `user/Patient.read`) are accepted with a warning.
+- All resource scopes must use the same level, either `user` or `patient`. If choosing patient scopes,
+  note that the token is used by default for complete testing of the CRD client's US Core FHIR API,
+  so either that single patient would need to demonstrate all US Core resources and must support
+  elements or another access token would need to be provided when testing the CRD client's FHIR API.
+- Scopes restricted by search parameters (e.g.,
+  `user/Observation.rs?category=http://terminology.hl7.org/CodeSystem/observation-category|laboratory`)
+  do not grant access to all resources of the type, so they do not satisfy the requirement for that
+  resource type.
+- Inferno needs to read instances of request types sent as a part of hook requests during the
+  "CRD client's FHIR server stores updates from coverage-information responses" test. For that reason,
+  at least a read scope is required for each order type that the tester selects as supported. For the
+  other request types, testers will need to grant at least a read scope for all request types for which
+  the CRD client
+  - supports the FHIR read API (based on its published CapabilityStatement), and
+  - will trigger a CRD hook request for which Inferno returns a Coverage Information response.
+- During a hook invocation, Inferno reads the resources referenced from must support reference
+  elements that are not included in the hook request, so access to the types that the CRD client
+  references from the must support elements it supports needs to be granted. Notable possibilities
+  include Endpoint referenced by `PractitionerRole.endpoint`. If the granted set is not right the
+  first time, later tests of the hook requests or of the FHIR API will fail, and the tests will need
+  to be re-run with the right scopes granted.
+- `DeviceRequest.basedOn` and `CommunicationRequest.basedOn` are must support elements that can
+  reference any resource type. Inferno does not allow scopes for resource types beyond those listed
+  above, so it will not be able to read references from these elements to other resource types. If
+  this is needed to demonstrate conformance, [submit a GitHub issue](https://github.com/inferno-framework/davinci-crd-test-kit/issues).
+- Coverage is not a US Core 3.1.1 resource type, but Inferno searches for the patient's active Coverage
+  during a hook invocation when none is prefetched, so access to it may be granted.
+
 #### Multiple Service Endpoints
 
-The v2.2.1 suite defines two sets of services rooted at the following discovery endpoints:
-- `custom/crd_client_v221/cds-services`: requests the complete [standard prefetch](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/foundation.html#standard-prefetch)
-  data set. The discovery response returned can be found [here](https://github.com/inferno-framework/davinci-crd-test-kit/blob/main/lib/davinci_crd_test_kit/client/v2.2.1/cds-services-v221.json).
-- `custom/crd_client_v221/prefetch-subset/cds-services`: requests a subset of the [standard prefetch](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/foundation.html#standard-prefetch)
-  data set using non-standard prefetch keys to allow clients to demonstrate their ability to react to the
-  service definitions provided by payers. The discovery response returned can be found [here](https://github.com/inferno-framework/davinci-crd-test-kit/blob/main/lib/davinci_crd_test_kit/client/v2.2.1/cds-services-prefetch-subset-v221.json).
+The v2.2.1 suite defines two sets of services [described here](Client-Prefetch-Verification#inferno-requested-prefetches).
 
 #### Hook Configuration Options
 
@@ -403,8 +481,8 @@ behaviors are correct. However, not all areas of the IG are exercised.
 
 Limitations across all versions include:
 - This suite does not implement any payer business logic, so testers must either
-  use [Inferno's simple hard-coded responses](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Controlling-Simulated-Responses#mocked-responses)
-  or [tell Inferno how to return responses](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Controlling-Simulated-Responses#tester-directed-custom-responses)
+  use [Inferno's simple hard-coded responses](Controlling-Simulated-Responses#mocked-responses)
+  or [tell Inferno how to return responses](Controlling-Simulated-Responses#tester-directed-custom-responses)
   that are conformant and drive the desired behavior in the tested system.
 - The tests cannot verify that a client is able to consume the received
   decision support. Testers should consider this requirement to be verified
