@@ -12,8 +12,8 @@ module DaVinciCRDTestKit
 
         During this test, Inferno will verify that all must support elements defined in the
         profile(s) listed below are demonstrated within hook requests made during this session.
-        This check may vacuously pass if the tester has attested that this resource type is not
-        supported by the CRD client.
+        This check may vacuously pass if the tester has attested via the inputs that this resource type
+        is not supported by the CRD client.
 
         If any must support elements are not demonstrated, the tester will have the option to attest
         that these elements are not supported by the CRD client or surfaced to its users. Testers
@@ -40,6 +40,7 @@ module DaVinciCRDTestKit
 
       verifies_requirements 'hl7.fhir.us.davinci-crd_2.2.1@conf-3',
                             'hl7.fhir.us.davinci-crd_2.2.1@billopt-1'
+      flag_as_attestation
 
       config(
         options: {
