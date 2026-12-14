@@ -260,10 +260,14 @@ CRD client does not make use of all of the listed elements as defined in CRD
 requirement [§conf-3](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/conformance.html#ci-c-conf-3),
 then the tester can confirm this by using the **true** link in the dialog to pass
 the tests. Otherwise, the tester will use the **false** link in the dialog and the
-test will fail. To review the elements Inferno did not observe after completing the
-test, testers can look at the Messages tab for the corresponding test which will
-include an "info" message for each element that Inferno did not observe regardless
-of the tester's choice of attestation.
+test will fail. Testers are not required to show evidence that a given element is not
+supported. However, for elements that are supported, testers must set up scenarios in
+which the "data exists and privacy constraints permit" Inferno to view the must support
+information. To review what Inferno found after completing the test, testers can
+look at the Messages tab for the corresponding test. Regardless of the tester's choice
+of attestation, it will include "info" messages giving the number of instances Inferno
+examined, the must support elements that Inferno observed, and the must support elements
+that Inferno did not observe and that were covered by the attestation.
 
 When a test fails or skips because supported elements were not demonstrated, testers may
 re-run tests within the suite to demonstrate the additional elements and pass
