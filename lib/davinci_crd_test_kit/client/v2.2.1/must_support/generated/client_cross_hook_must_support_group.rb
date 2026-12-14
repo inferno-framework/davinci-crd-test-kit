@@ -51,7 +51,7 @@ module DaVinciCRDTestKit
 
       run_as_group
 
-      input_order :order_types_supported, :supporting_types_supported
+      input_order :supporting_types_supported, :order_types_supported
 
       # Patient and Coverage are required of every CRD client, so they are not listed here.
       SUPPORTING_TYPE_OPTIONS = [
@@ -73,7 +73,7 @@ module DaVinciCRDTestKit
         'Encounter' => [ENCOUNTER_START_TAG, ENCOUNTER_DISCHARGE_TAG]
       }.freeze
 
-      input :order_types_supported, **ClientInputHelper.order_types_supported_input
+      input :order_types_supported, **ClientInputHelper.order_types_supported_input(locked: true)
       input :supporting_types_supported,
             title: 'Supporting resource types populated by the CRD client',
             description: %(

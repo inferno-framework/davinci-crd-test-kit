@@ -26,8 +26,8 @@ module DaVinciCRDTestKit
                   :cross_hooks_response_approach,
                   :cross_hooks_selected_response_types,
                   :cross_hooks_custom_response_template,
-                  :order_types_supported,
-                  :supporting_types_supported
+                  :supporting_types_supported,
+                  :order_types_supported
 
       group from: :crd_v221_client_cross_hook_interaction
       group from: :crd_v221_client_cross_hook_must_support

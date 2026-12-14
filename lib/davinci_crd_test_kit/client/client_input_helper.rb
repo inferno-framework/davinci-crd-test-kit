@@ -116,14 +116,23 @@ module DaVinciCRDTestKit
     end
 
     def self.order_types_supported_description(locked: false)
+      selection = if locked
+                    'The resource types that the CRD client supports placing orders for, as selected ' \
+                      'during the "Registration" group.'
+                  else
+                    'Select the resource types that the CRD client supports placing orders for.'
+                  end
       description = %(
-        Select the resource types that the CRD client supports placing orders for.
+        #{selection}
         Inferno will expect those order types to be demonstrated within hook requests
         and the access token provided in hook requests to grant at least read access to them.
         By unchecking a resource type, the tester attests that the CRD client does
         not support placing orders for the kind of request represented by that FHIR resource type.
       )
-      locked ? "#{description} #{rerun_registration_note}" : description
+      return description unless locked
+
+      "#{description} To change the selected order types, re-run the \"Registration\" group, " \
+        'then re-run these tests.'
     end
 
     def self.custom_response_template_description
