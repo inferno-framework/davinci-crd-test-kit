@@ -169,6 +169,25 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
     end
   end
 
+  describe 'when no must support elements are observed' do
+    before { create_request(hook_request_body(context: draft_orders({ resourceType: 'ServiceRequest', id: 'sr1' }))) }
+
+    it 'says so in place of the observed elements message' do
+      run(service_request_test, all_types_selected)
+      messages = results_repo.current_results_for_test_session_and_runnables(
+        test_session.id, [service_request_test]
+      ).first.messages.map(&:message)
+      counts, observed, unobserved = messages
+
+      expect(messages.length).to eq(3)
+      expect(counts).to eq('Observed 1 ServiceRequest instance(s) across 1 hook request(s).')
+      expect(observed).to eq('No must support elements observed for CRD Service Request.')
+      expect(unobserved).to start_with(
+        'Unobserved must support elements covered by the attestation for CRD Service Request: '
+      )
+    end
+  end
+
   describe 'when the resource type is not present at all' do
     before { create_request(hook_request_body(context: draft_orders(complete_service_request))) }
 

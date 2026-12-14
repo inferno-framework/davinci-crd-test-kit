@@ -290,7 +290,11 @@ module DaVinciCRDTestKit
           add_message('info',
                       "Observed #{entry[:count]} #{entry[:resource_type]} instance(s) across " \
                       "#{must_support_requests.length} hook request(s).")
-          log_element_list('Observed must support elements', entry, entry[:observed])
+          if entry[:observed].present?
+            log_element_list('Observed must support elements', entry, entry[:observed])
+          else
+            add_message('info', "No must support elements observed for #{entry[:title]}.")
+          end
           log_element_list('Unobserved must support elements covered by the attestation', entry,
                            entry[:missing].map { |element| "`#{element}`" })
         end
