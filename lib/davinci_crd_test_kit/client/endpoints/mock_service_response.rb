@@ -1,7 +1,6 @@
 require_relative 'hook_request_data_access'
 require_relative '../prefetched_coverage_value'
 require_relative '../../cross_suite/request_timeout_handling'
-require_relative 'hook_request_data_access'
 
 module DaVinciCRDTestKit
   # Serve responses to CRD hook invocations
