@@ -80,7 +80,7 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
       counts, observed = messages.map(&:message)
 
       expect(messages.map(&:type)).to eq(['info', 'info'])
-      expect(counts).to eq('Observed 1 ServiceRequest instance(s) across 1 hook request(s) for CRD Service Request.')
+      expect(counts).to eq('Observed 1 ServiceRequest instance(s) across 1 hook request(s).')
       expect(observed).to start_with('Observed must support elements for CRD Service Request: ')
       expect(observed).to include('`reasonReference`')
       expect(result.result).to eq('pass')
@@ -123,7 +123,7 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
       counts, observed, unobserved = messages
 
       expect(messages.length).to eq(3)
-      expect(counts).to eq('Observed 1 ServiceRequest instance(s) across 1 hook request(s) for CRD Service Request.')
+      expect(counts).to eq('Observed 1 ServiceRequest instance(s) across 1 hook request(s).')
       expect(observed).to start_with('Observed must support elements for CRD Service Request: ')
       expect(observed).to_not include('`reasonReference`')
       expect(unobserved).to start_with(
