@@ -16,7 +16,7 @@ module DaVinciCRDTestKit
               title: 'Complete Prefetch Service Organization id',
               description: %(
                 #{ClientInputHelper.service_organization_id_intro('complete')}
-                #{ClientInputHelper.rerun_registration_note}
+                #{ClientInputHelper.set_by_registration_note}
               ),
               type: 'text',
               optional: true,
@@ -25,7 +25,7 @@ module DaVinciCRDTestKit
               title: 'Subset Prefetch Service Organization id',
               description: %(
                 #{ClientInputHelper.service_organization_id_intro('subset')}
-                #{ClientInputHelper.rerun_registration_note}
+                #{ClientInputHelper.set_by_registration_note}
               ),
               type: 'text',
               optional: true,

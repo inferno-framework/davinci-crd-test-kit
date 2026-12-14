@@ -3,6 +3,8 @@ require_relative 'attestation_instructions'
 module DaVinciCRDTestKit
   module V221
     class CoverageBasedInvocationAttestationTest < Inferno::Test
+      include AttestationNotes
+
       id :crd_v221_coverage_based_invocation_attestation
       ATTESTATION_TITLE = 'CRD client invokes hooks on multiple payers in parallel'.freeze
       title ATTESTATION_TITLE
@@ -37,10 +39,7 @@ module DaVinciCRDTestKit
             optional: true
 
       run do
-        if coverage_based_invocation_attestation_note.present?
-          add_message(:info,
-                      "Attestation notes: #{coverage_based_invocation_attestation_note}")
-        end
+        add_attestation_notes_message(coverage_based_invocation_attestation_note)
 
         assert coverage_based_invocation_attestation == 'true'
       end

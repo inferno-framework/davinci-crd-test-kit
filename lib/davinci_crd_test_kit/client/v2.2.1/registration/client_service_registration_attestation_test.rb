@@ -15,7 +15,7 @@ module DaVinciCRDTestKit
         - Complete Prefetch Services Discovery Endpoint: #{ClientURLs.discovery_url}
         - Subset Prefetch Services Discovery Endpoint: #{ClientURLs.prefetch_subset_discovery_url}
 
-        During this test, the tester will viually confirm that these two discovery endpoints
+        During this test, the tester will visually confirm that these two discovery endpoints
         have been registered by the CRD client as trusted CRD servers that can access the CRD client's
         FHIR server and that they have each been
         - Associated with a particular payer organization (used to check that the

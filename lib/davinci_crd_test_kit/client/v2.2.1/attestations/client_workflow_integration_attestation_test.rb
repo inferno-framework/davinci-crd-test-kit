@@ -3,6 +3,8 @@ require_relative 'attestation_instructions'
 module DaVinciCRDTestKit
   module V221
     class WorkflowIntegrationAttestationTest < Inferno::Test
+      include AttestationNotes
+
       id :crd_v221_workflow_integration_attestation
       ATTESTATION_TITLE = 'CRD client integrates hook invocations transparently into user workflows'.freeze
       title ATTESTATION_TITLE
@@ -37,10 +39,7 @@ module DaVinciCRDTestKit
             optional: true
 
       run do
-        if workflow_integration_attestation_note.present?
-          add_message(:info,
-                      "Attestation notes: #{workflow_integration_attestation_note}")
-        end
+        add_attestation_notes_message(workflow_integration_attestation_note)
 
         assert workflow_integration_attestation == 'true'
       end
