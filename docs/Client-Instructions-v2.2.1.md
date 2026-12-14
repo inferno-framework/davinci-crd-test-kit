@@ -59,6 +59,8 @@ you will need the following:
    without them.
    - `custom/crd_client_v221/cds-services`   
    - `custom/crd_client_v221/prefetch-subset/cds-services`
+4. The order types (CommunicationRequest, DeviceRequest, MedicationRequest, NutritionOrder,
+   ServiceRequest, VisionPrescription) that the tested client supports placing.
 
 Once you have that information, follow these steps:
 
@@ -72,6 +74,8 @@ Once you have that information, follow these steps:
    In the **Order types supported by the CRD client** input, leave selected only the order types
    that the tested client supports: Inferno expects the access token provided in hook requests to
    grant at least read access to each of them (see [Access Token Scopes](Client-Details#access-token-scopes)).
+   These inputs are locked on later tests, so changing any of them requires re-running this group
+   (see [Registration](#registration)).
 1. Click the "SUBMIT" button to verify the registration details. You can continue even if the
    tests fail, e.g., because no JWKS was provided.
 1. Select the sub-group under "1.2 Hooks" that corresponds to a hook implemented by the
@@ -99,6 +103,26 @@ Once you have that information, follow these steps:
 
 The following groups and inputs can be used to expand the process described in the
 [Quick Start](#quick-start) section into a complete set of tests.
+
+### Registration
+
+The "1.1 Registration" group must be run before the other groups under "1 Hook Invocation".
+Its inputs are used throughout the remaining tests, where they appear locked:
+- **CRD JWT Issuer**: identifies hook requests made by the tested client and associates them
+  with the test session.
+- **CRD JSON Web Key Set (JWKS)**: verifies the signature of the JWT sent with hook requests
+  that do not include a `jku` header.
+- **Complete Prefetch Service Organization id** and **Subset Prefetch Service Organization id**:
+  identify the payer associated with each of Inferno's simulated CRD servers.
+- **Order types supported by the CRD client**: determines the order types that the access token
+  provided in hook requests must grant at least read access to (see
+  [Access Token Scopes](Client-Details#access-token-scopes)) and the order types that the
+  [must support tests](Client-Must-Support#order-types) expect to be demonstrated.
+
+To change any of these values, re-run the "1.1 Registration" group with the corrected values,
+then re-run the groups whose results depend on them. Changing the
+**Order types supported by the CRD client** input, for example, requires re-running the hook
+groups, whose scope checks use it, and "1.4 Cross-Invocation Requirements".
 
 ### Testing Additional Hooks
 
