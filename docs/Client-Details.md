@@ -192,7 +192,7 @@ The client suites contain two or three top-level groups:
   as well as the ability to support updates as a part of CRD responses such
   as the coverage-information response type ([v2.0.1](https://hl7.org/fhir/us/davinci-crd/STU2/cards.html#coverage-information),
   [v2.2.1](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/cards.html#coverage-information-response-type)).
-- In the "Visual Inspection and Attestation" group (v2.2.1 only), testers will
+- In the "Attestation of Additional Behavior" group (v2.2.1 only), testers will
   confirm through attestation that the CRD client supports requirements that
   Inferno is not able to verify.
 
