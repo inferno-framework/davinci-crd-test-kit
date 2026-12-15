@@ -48,7 +48,7 @@ module DaVinciCRDTestKit
           end)
       end
 
-      CARD_AND_SYSTEM_ACTION_DISPLAY_PREFIX = "\n\n By attesting true, ".freeze
+      CARD_AND_SYSTEM_ACTION_DISPLAY_PREFIX = "\n\n By clicking true below, ".freeze
       CARD_AND_SYSTEM_ACTION_DISPLAY_CLAUSE_PREFIX = 'you confirm that the following '.freeze
       CARD_AND_SYSTEM_ACTION_DISPLAY_CLAUSE_CONNECTOR = "\n\n Additionally, ".freeze
       CARD_AND_SYSTEM_ACTION_DISPLAY_CARD_CLAUSE =

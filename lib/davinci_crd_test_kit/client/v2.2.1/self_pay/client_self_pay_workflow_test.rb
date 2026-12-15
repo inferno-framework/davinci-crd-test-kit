@@ -32,7 +32,6 @@ module DaVinciCRDTestKit
             locked: true
       output :continuation_url
       flag_as_tester_initiated_exchange
-      flag_as_visual_inspection
 
       run do
         identifier = cds_jwt_iss

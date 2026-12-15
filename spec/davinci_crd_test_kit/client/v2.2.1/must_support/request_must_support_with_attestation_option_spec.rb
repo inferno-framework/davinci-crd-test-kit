@@ -264,6 +264,52 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
     end
   end
 
+  # NutritionOrder's schedule elements are must support choices: each may be populated on the oralDiet,
+  # supplement, or enteralFormula schedule.
+  describe 'NutritionOrder, whose schedule elements are must support choices' do
+    let(:nutrition_order_test) do
+      test_for([{ resource_type: 'NutritionOrder', profile_keys: ['nutrition_order'] }])
+    end
+
+    # The supplement and enteralFormula schedules set only repeat.frequency, period, and periodUnit.
+    let(:nutrition_order_without_oral_diet_schedule) do
+      nutrition_order = DaVinciCRDTestKit::CompleteResources::NUTRITION_ORDER
+      nutrition_order.merge(oralDiet: nutrition_order[:oralDiet].except(:schedule))
+    end
+
+    def logged_messages
+      results_repo.current_results_for_test_session_and_runnables(
+        test_session.id, [nutrition_order_test]
+      ).first.messages.map(&:message)
+    end
+
+    before { create_request(hook_request_body(context: draft_orders(nutrition_order_without_oral_diet_schedule))) }
+
+    it 'lists a choice met on another location once rather than its individual locations' do
+      run(nutrition_order_test, all_types_selected)
+      observed = logged_messages[1]
+
+      %w[repeat repeat.frequency repeat.period repeat.periodUnit].each do |element|
+        expect(observed).to include("`#{element}` (on one of its locations)")
+      end
+      expect(observed).to_not include('`supplement.schedule.repeat.frequency`')
+      expect(observed).to_not include('`oralDiet.schedule.repeat.frequency`')
+    end
+
+    it 'does not list a choice that no location met as observed' do
+      run(nutrition_order_test, all_types_selected)
+      _counts, observed, unobserved = logged_messages
+
+      %w[event repeat.count repeat.bounds[x]:boundsPeriod].each do |element|
+        expect(observed).to_not include("`#{element}` (on one of its locations)")
+      end
+      expect(unobserved).to include('`oralDiet.schedule.event`')
+      expect(unobserved).to include('`supplement.schedule.repeat.count`')
+      expect(unobserved).to include('`enteralFormula.administration.schedule.repeat.bounds[x]:boundsPeriod`')
+      expect(unobserved).to_not include('repeat.frequency')
+    end
+  end
+
   describe 'request association' do
     let(:location_test) { test_for([{ resource_type: 'Location', profile_keys: ['location'] }]) }
     let!(:service_request_request) do
