@@ -30,6 +30,7 @@ module DaVinciCRDTestKit
       payer_organization_id_inputs
       output :continuation_url
       flag_as_tester_initiated_exchange
+      flag_as_visual_inspection
 
       run do
         identifier = cds_jwt_iss
@@ -52,8 +53,9 @@ module DaVinciCRDTestKit
           of the two Inferno simulated CRD service endpoints.
 
           Once all necessary actions are complete, [click here](#{continuation_url}) to confirm
-          that the CRD client triggered hook invocation(s) for a patient with active coverages
-          from two different payers and that all resulting hook requests have been sent.
+          via visual inspection that the CRD client triggered hook invocation(s) for a
+          patient with active coverages from two different payers and that all resulting
+          hook requests have been sent.
 
           #{service_discovery_endpoints_section}
           #### Authentication and Identification
