@@ -375,7 +375,7 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
 
     # Encounter.appointment is must support, so an Appointment can be expected without the
     # appointment-book hook ever being invoked.
-    it 'expects Appointment when selected even though appointment-book was never invoked' do
+    it 'skips when Appointment is selected but not observed, even though appointment-book was never invoked' do
       hook_request(DaVinciCRDTestKit::ORDER_SIGN_TAG)
 
       result = run(appointment_test, all_types_selected)
@@ -449,7 +449,7 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
                             tags: [DaVinciCRDTestKit::CROSS_HOOK_ANALYSIS_TAG, hook_tag])
     end
 
-    it 'expects the type when selected even though no requiring hook was invoked' do
+    it 'skips when the type is selected but not observed, even though no requiring hook was invoked' do
       hook_request(DaVinciCRDTestKit::ORDER_SIGN_TAG)
 
       result = run(encounter_test, supporting_types_supported: ['Encounter'].to_json)
@@ -468,7 +468,7 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
       expect(result.result_message).to include('does not support this resource type')
     end
 
-    it 'expects the type when selected and a requiring hook was invoked' do
+    it 'skips when the type is selected and a requiring hook was invoked but it was not observed' do
       hook_request(DaVinciCRDTestKit::ENCOUNTER_START_TAG)
 
       result = run(encounter_test, supporting_types_supported: ['Encounter'].to_json)
