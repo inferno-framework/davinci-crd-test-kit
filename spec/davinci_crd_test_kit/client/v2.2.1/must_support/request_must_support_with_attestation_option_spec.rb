@@ -221,18 +221,6 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
       expect(result.result_message).to include('supports the `Location` resource type, but no instances were observed')
     end
 
-    it 'skips on the absent type even when another type has unobserved elements' do
-      create_request(hook_request_body(context: draft_orders(complete_service_request.except(:reasonReference))))
-
-      result = run(test_for([
-                              { resource_type: 'ServiceRequest', profile_keys: ['service_request'] },
-                              { resource_type: 'Location', profile_keys: ['location'] }
-                            ]), all_types_selected)
-
-      expect(result.result).to eq('skip')
-      expect(result.result_message).to include('supports the `Location` resource type, but no instances were observed')
-    end
-
     it 'names every absent type in the skip message' do
       result = run(test_for([
                               { resource_type: 'Location', profile_keys: ['location'] },
@@ -252,6 +240,31 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
 
       expect(result.result).to eq('fail')
       expect(result.result_message).to include('Observed 1 `ServiceRequest` instance')
+    end
+  end
+
+  # Kept apart from the group above, whose complete ServiceRequest would leave no element unobserved.
+  describe 'a test covering several profiles where an observed type has unobserved elements' do
+    let(:test) do
+      test_for([
+                 { resource_type: 'ServiceRequest', profile_keys: ['service_request'] },
+                 { resource_type: 'Location', profile_keys: ['location'] }
+               ])
+    end
+
+    before do
+      create_request(hook_request_body(context: draft_orders(complete_service_request.except(:reasonReference))))
+    end
+
+    it 'skips on the absent type rather than attesting for the observed one, after logging its unobserved elements' do
+      result = run(test, all_types_selected)
+      messages = results_repo.current_results_for_test_session_and_runnables(test_session.id, [test]).first.messages
+
+      expect(result.result).to eq('skip')
+      expect(result.result_message).to include('supports the `Location` resource type, but no instances were observed')
+      expect(messages.map(&:message)).to include(
+        a_string_matching(/Unobserved must support element for CRD Service Request: reasonReference/)
+      )
     end
   end
 
