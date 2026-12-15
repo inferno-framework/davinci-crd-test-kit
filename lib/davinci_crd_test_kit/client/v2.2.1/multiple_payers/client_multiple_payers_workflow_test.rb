@@ -20,7 +20,8 @@ module DaVinciCRDTestKit
         at most a fixed [mocked response](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Controlling-Simulated-Responses#mocked-responses)
         containing only a coverage information system action, but not if the hook request disables
         coverage information responses through the configuration extension. Inferno will wait until
-        the tester acknowledges that all hook requests triggered by the workflow have been sent.
+        the tester visually confirms that the described scenario has been completed and acknowledges
+        that all hook requests triggered by the workflow have been sent.
       )
 
       input :cds_jwt_iss,
