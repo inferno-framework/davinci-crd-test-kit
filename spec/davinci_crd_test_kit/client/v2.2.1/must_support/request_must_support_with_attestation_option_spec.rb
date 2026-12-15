@@ -161,13 +161,20 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
   describe 'when the resource type is not present at all' do
     before { create_request(hook_request_body(context: draft_orders(complete_service_request))) }
 
-    it 'fails when the tester selected the type as supported' do
+    it 'skips when the tester selected the type as supported' do
       profiles = [{ resource_type: 'VisionPrescription', profile_keys: ['vision_prescription'] }]
 
       result = run(test_for(profiles), all_types_selected)
 
-      expect(result.result).to eq('fail')
+      expect(result.result).to eq('skip')
       expect(result.result_message).to include('`VisionPrescription` resource type, but no instances')
+    end
+
+    it 'skips when the type is required of every CRD client' do
+      result = run(test_for([{ resource_type: 'Coverage', profile_keys: ['coverage'] }]), all_types_selected)
+
+      expect(result.result).to eq('skip')
+      expect(result.result_message).to include('CRD clients are required to support the `Coverage` resource type')
     end
 
     it 'passes when the tester did not select the type as supported' do
@@ -204,14 +211,47 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
   describe 'a test covering several profiles at once' do
     before { create_request(hook_request_body(context: draft_orders(complete_service_request))) }
 
-    it 'fails on the absent type rather than attesting for it' do
+    it 'skips on the absent type rather than attesting for it' do
       result = run(test_for([
                               { resource_type: 'ServiceRequest', profile_keys: ['service_request'] },
                               { resource_type: 'Location', profile_keys: ['location'] }
                             ]), all_types_selected)
 
-      expect(result.result).to eq('fail')
+      expect(result.result).to eq('skip')
       expect(result.result_message).to include('supports the `Location` resource type, but no instances were observed')
+    end
+
+    it 'skips on the absent type even when another type has unobserved elements' do
+      create_request(hook_request_body(context: draft_orders(complete_service_request.except(:reasonReference))))
+
+      result = run(test_for([
+                              { resource_type: 'ServiceRequest', profile_keys: ['service_request'] },
+                              { resource_type: 'Location', profile_keys: ['location'] }
+                            ]), all_types_selected)
+
+      expect(result.result).to eq('skip')
+      expect(result.result_message).to include('supports the `Location` resource type, but no instances were observed')
+    end
+
+    it 'names every absent type in the skip message' do
+      result = run(test_for([
+                              { resource_type: 'Location', profile_keys: ['location'] },
+                              { resource_type: 'Organization', profile_keys: ['organization'] }
+                            ]), all_types_selected)
+
+      expect(result.result).to eq('skip')
+      expect(result.result_message).to include('supports the `Location` resource type')
+      expect(result.result_message).to include('supports the `Organization` resource type')
+    end
+
+    it 'fails on a contradicted type rather than skipping for an absent one' do
+      result = run(test_for([
+                              { resource_type: 'ServiceRequest', profile_keys: ['service_request'] },
+                              { resource_type: 'Location', profile_keys: ['location'] }
+                            ]), all_types_selected(order_types_supported: [].to_json))
+
+      expect(result.result).to eq('fail')
+      expect(result.result_message).to include('Observed 1 `ServiceRequest` instance')
     end
   end
 
@@ -327,7 +367,7 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
 
       result = run(appointment_test, all_types_selected)
 
-      expect(result.result).to eq('fail')
+      expect(result.result).to eq('skip')
       expect(result.result_message).to include('The tester indicated the CRD client supports the `Appointment`')
     end
 
@@ -401,7 +441,7 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
 
       result = run(encounter_test, supporting_types_supported: ['Encounter'].to_json)
 
-      expect(result.result).to eq('fail')
+      expect(result.result).to eq('skip')
       expect(result.result_message).to include('The tester indicated the CRD client supports the `Encounter`')
     end
 
@@ -420,7 +460,7 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
 
       result = run(encounter_test, supporting_types_supported: ['Encounter'].to_json)
 
-      expect(result.result).to eq('fail')
+      expect(result.result).to eq('skip')
       expect(result.result_message).to include('The tester indicated the CRD client supports the `Encounter`')
     end
 

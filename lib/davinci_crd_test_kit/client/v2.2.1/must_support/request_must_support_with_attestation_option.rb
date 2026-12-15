@@ -17,7 +17,7 @@ module DaVinciCRDTestKit
 
       id :crd_v221_request_must_support_with_attestation_option
 
-      MISMATCH_KINDS = [:invoked_hook_type, :unexpected_type, :missing_type].freeze
+      MISMATCH_KINDS = [:invoked_hook_type, :unexpected_type].freeze
 
       # The type matters: Inferno parses a checkbox input's stored JSON into an array, and without
       # it the raw string arrives instead.
@@ -109,7 +109,8 @@ module DaVinciCRDTestKit
             During this test, Inferno will verify that all must support elements defined in the
             profile(s) listed below are demonstrated within hook requests made during this session.
             This check may vacuously pass if the tester has attested that this resource type is not
-            supported by the CRD client.
+            supported by the CRD client. It will skip if no instances were observed of a resource type
+            that the tester indicated the CRD client supports or that all CRD clients must support.
 
             If any must support elements are not demonstrated, the tester will have the option to attest
             that these elements are not supported by the CRD client or surfaced to its users. Testers
@@ -225,8 +226,7 @@ module DaVinciCRDTestKit
         end
       end
 
-      # What the tester declared and what the CRD client sent have to agree: a type they said is
-      # supported must turn up, and one they said is not must not, nor may a hook that carries it be
+      # What the tester declared unsupported must not turn up, nor may a hook that carries it be
       # invoked.
       def check_declared_types(unobserved)
         mismatched = unobserved.select { |entry| MISMATCH_KINDS.include?(entry[:kind]) }
@@ -234,17 +234,22 @@ module DaVinciCRDTestKit
         assert mismatched.blank?, mismatched.map { |entry| declared_type_message(entry) }.join(' ')
       end
 
+      # A type the tester said is supported but that was never observed leaves its elements unchecked,
+      # so the test skips rather than asking for an attestation about them.
+      def check_missing_types(unobserved)
+        missing = unobserved.select { |entry| entry[:kind] == :missing_type }
+
+        skip_if missing.present?, missing.map { |entry| missing_type_message(entry[:resource_type]) }.join(' ')
+      end
+
       def declared_type_message(entry)
-        case entry[:kind]
-        when :invoked_hook_type
+        if entry[:kind] == :invoked_hook_type
           "The CRD client invoked the #{hook_list(invoked_requiring_hooks(entry[:resource_type]))} hook(s), " \
-          "which are expected to include the `#{entry[:resource_type]}` resource type, but " \
-          "#{DECLARED_UNSUPPORTED_REASON}."
-        when :unexpected_type
-          "Observed #{entry[:count]} `#{entry[:resource_type]}` instance(s) in the hook requests made by the " \
-          "CRD client, but #{DECLARED_UNSUPPORTED_REASON}."
+            "which are expected to include the `#{entry[:resource_type]}` resource type, but " \
+            "#{DECLARED_UNSUPPORTED_REASON}."
         else
-          missing_type_message(entry[:resource_type])
+          "Observed #{entry[:count]} `#{entry[:resource_type]}` instance(s) in the hook requests made by the " \
+            "CRD client, but #{DECLARED_UNSUPPORTED_REASON}."
         end
       end
 
@@ -314,6 +319,7 @@ module DaVinciCRDTestKit
         unobserved = gather_unobserved
         check_declared_types(unobserved)
         log_info_messages(unobserved)
+        check_missing_types(unobserved)
         pass pass_message if unobserved.blank?
 
         identifier = SecureRandom.hex(32)

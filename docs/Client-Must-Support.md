@@ -202,6 +202,10 @@ resource type, testers will still need to attest that the CRD client does not
 support the element if it will never be populated (see the [Elements](#elements)
 section below).
 
+When a resource type is expected (selected by the tester, or always required, as
+`Patient` and `Coverage` are) but no instances are observed, the must support
+tests for that type will skip.
+
 Testers indicate support through one of two lists, for order types and
 supporting types respectively.
 
