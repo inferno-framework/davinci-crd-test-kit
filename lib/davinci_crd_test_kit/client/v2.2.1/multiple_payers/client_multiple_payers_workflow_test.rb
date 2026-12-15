@@ -20,7 +20,8 @@ module DaVinciCRDTestKit
         at most a fixed [mocked response](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Controlling-Simulated-Responses#mocked-responses)
         containing only a coverage information system action, but not if the hook request disables
         coverage information responses through the configuration extension. Inferno will wait until
-        the tester acknowledges that all hook requests triggered by the workflow have been sent.
+        the tester visually confirms that the described scenario has been completed and acknowledges
+        that all hook requests triggered by the workflow have been sent.
       )
 
       input :cds_jwt_iss,
@@ -30,7 +31,7 @@ module DaVinciCRDTestKit
       payer_organization_id_inputs
       output :continuation_url
       flag_as_tester_initiated_exchange
-      flag_as_attestation
+      flag_as_visual_inspection
 
       run do
         identifier = cds_jwt_iss
@@ -52,9 +53,10 @@ module DaVinciCRDTestKit
           coverages associated with two different payers, each associated with one
           of the two Inferno simulated CRD service endpoints.
 
-          Once all necessary actions are complete, [click here](#{continuation_url}) to attest
-          that the CRD client triggered hook invocation(s) for a patient with active coverages
-          from two different payers and that all resulting hook requests have been sent.
+          Once all necessary actions are complete, [click here](#{continuation_url}) to confirm
+          via visual inspection that the CRD client triggered hook invocation(s) for a
+          patient with active coverages from two different payers and that all resulting
+          hook requests have been sent.
 
           #{service_discovery_endpoints_section}
           #### Authentication and Identification

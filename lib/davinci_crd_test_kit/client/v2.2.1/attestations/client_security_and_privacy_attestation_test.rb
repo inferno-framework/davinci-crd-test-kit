@@ -3,6 +3,8 @@ require_relative 'attestation_instructions'
 module DaVinciCRDTestKit
   module V221
     class SecurityAndPrivacyAttestationTest < Inferno::Test
+      include AttestationNotes
+
       id :crd_v221_security_and_privacy_attestation
       ATTESTATION_TITLE = 'CRD client adheres to security and privacy requirements'.freeze
       title ATTESTATION_TITLE
@@ -36,6 +38,8 @@ module DaVinciCRDTestKit
             optional: true
 
       run do
+        add_attestation_notes_message(security_and_privacy_attestation_note)
+
         assert security_and_privacy_attestation == 'true'
       end
     end

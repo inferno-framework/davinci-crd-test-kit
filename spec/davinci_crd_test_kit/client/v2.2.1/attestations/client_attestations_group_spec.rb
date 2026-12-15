@@ -116,4 +116,33 @@ RSpec.describe DaVinciCRDTestKit::V221::CRDClientAttestationsGroup do
       expect(result.result).to eq('fail')
     end
   end
+
+  describe 'attestation notes' do
+    let(:messages_repo) { Inferno::Repositories::Messages.new }
+    let(:note) { 'Verified during on-site review.' }
+
+    def result_messages(result)
+      messages_repo.messages_for_result(result.id)
+    end
+
+    it 'logs the note as an info message for every attestation test, whatever the answer' do
+      group.tests.each do |test|
+        %w[true false].each do |answer|
+          result = run(test, attestation_input(test).name.to_sym => answer, note_input(test).name.to_sym => note)
+          messages = result_messages(result)
+
+          expect(messages.length).to eq(1), "#{test.title} logged #{messages.length} messages for answer #{answer}"
+          expect(messages.first.type).to eq('info')
+          expect(messages.first.message).to eq("Attestation notes: #{note}")
+        end
+      end
+    end
+
+    it 'logs nothing when no note is provided' do
+      test = group.tests.first
+      result = run(test, attestation_input(test).name.to_sym => 'true', note_input(test).name.to_sym => '')
+
+      expect(result_messages(result)).to be_empty
+    end
+  end
 end

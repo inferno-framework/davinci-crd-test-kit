@@ -3,6 +3,8 @@ require_relative 'attestation_instructions'
 module DaVinciCRDTestKit
   module V221
     class DataElementExpectationsAttestationTest < Inferno::Test
+      include AttestationNotes
+
       id :crd_v221_data_element_expectations_attestation
       ATTESTATION_TITLE = 'CRD client does not set additional expectations for data elements'.freeze
       title ATTESTATION_TITLE
@@ -37,6 +39,8 @@ module DaVinciCRDTestKit
             optional: true
 
       run do
+        add_attestation_notes_message(data_element_expectations_attestation_note)
+
         assert data_element_expectations_attestation == 'true'
       end
     end

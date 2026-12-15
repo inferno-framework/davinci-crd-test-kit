@@ -10,6 +10,7 @@ module DaVinciCRDTestKit
       DESCRIPTION
 
       verifies_requirements <%= requirements.map { |requirement| "'#{requirement}'" }.join(",\n                            ") %>
+      flag_as_attestation
 
       config(
         options: {

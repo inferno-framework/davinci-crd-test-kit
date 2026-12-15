@@ -34,6 +34,13 @@ RSpec.describe DaVinciCRDTestKit::V221::ClientCrossHookMustSupportGroup do
     end
   end
 
+  it 'locks the order types input, so it is changed by re-running registration' do
+    input = group.config.input(:order_types_supported)
+    expect(input.locked).to be(true)
+    expect(input.description).to include(DaVinciCRDTestKit::ClientInputHelper.set_by_registration_note)
+    expect(input.description).to_not include('unchecking')
+  end
+
   it 'splits its tests into a Requests and a Responses group' do
     expect(group.tests).to be_empty
     expect(group.groups.map(&:title)).to eq(%w[Requests Responses])

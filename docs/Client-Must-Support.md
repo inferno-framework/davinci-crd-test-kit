@@ -190,7 +190,7 @@ ways, one for resource types and the other for elements as described below.
 
 ### Resource Types
 
-When running the "Must Support" group, testers are asked to indicate which resource
+When running the "Must Support" group, Inferno takes into account which resource
 types the CRD client supports. When the tester indicates that a resource type
 is not supported, the tests will fail if one is observed. They will also fail if
 the CRD client invokes a hook whose requests always carry that resource type:
@@ -207,14 +207,12 @@ supporting types respectively.
 
 #### Order types
 
-For order types, testers will select all types of orders that the system supports
-placing in the **Order types supported by the CRD client** input. Those selected will
-be expected to appear within at least one invocation of a hook. Note that any
-observed order type also must appear within an `order-sign` hook invocation due to
-requirement [hook-3](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/hooks.html#ci-c-hook-3). This input is first
-provided when running the "Registration" group, where it also determines the order types that the
-access token provided in hook requests must grant at least read access to (see
-[Access Token Scopes](Client-Details#access-token-scopes)). The CRD order types include:
+For order types, when executing the initial Registration group, testers will select
+all types of orders that the system supports placing in the **Order types supported
+by the CRD client** input. Those selected will be expected to appear within at least
+one invocation of a hook. Note that any observed order type also must appear within
+an `order-sign` hook invocation due to requirement [hook-3](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/hooks.html#ci-c-hook-3).
+The CRD order types include:
 
 - [CRD Communication Request](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/StructureDefinition-profile-communicationrequest.html)
 - [CRD Device Request](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/StructureDefinition-profile-devicerequest.html)
@@ -222,6 +220,15 @@ access token provided in hook requests must grant at least read access to (see
 - [CRD Nutrition Order](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/StructureDefinition-profile-nutritionorder.html)
 - [CRD Service Request](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/StructureDefinition-profile-servicerequest.html)
 - [CRD Vision Prescription](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/StructureDefinition-profile-visionprescription.html)
+
+Note that this input can only be changed when running the "Registration" group because it
+also determines the order types that the access token provided in hook requests
+must grant access to (see [Access Token Scopes](Client-Details#access-token-scopes)).
+When running the "Must Support" group, the input is displayed but the selections cannot
+be changed. To change the order types selected either create a fresh session or re-run the
+"Registration" group. If re-running the "Registration" group, other tests that check the
+access token scope, including those under the "Hook Invocation" group, must also be re-run
+so they are evaluated against the new selections.
 
 #### Supporting types
 
@@ -260,10 +267,14 @@ CRD client does not make use of all of the listed elements as defined in CRD
 requirement [§conf-3](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/conformance.html#ci-c-conf-3),
 then the tester can confirm this by using the **true** link in the dialog to pass
 the tests. Otherwise, the tester will use the **false** link in the dialog and the
-test will fail. To review the elements Inferno did not observe after completing the
-test, testers can look at the Messages tab for the corresponding test which will
-include an "info" message for each element that Inferno did not observe regardless
-of the tester's choice of attestation.
+test will fail. Testers are not required to show evidence that a given element is not
+supported. However, for elements that are supported, testers must set up scenarios in
+which the "data exists and privacy constraints permit" Inferno to view the must support
+information. To review what Inferno found after completing the test, testers can
+look at the Messages tab for the corresponding test. Regardless of the tester's choice
+of attestation, it will include "info" messages giving the number of instances Inferno
+examined, the must support elements that Inferno observed, and the must support elements
+that Inferno did not observe and that were covered by the attestation.
 
 When a test fails or skips because supported elements were not demonstrated, testers may
 re-run tests within the suite to demonstrate the additional elements and pass

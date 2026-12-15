@@ -16,11 +16,11 @@ module DaVinciCRDTestKit
       description %(
         The CRD IG [requires](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/foundation.html#ci-c-found-33)
         that CRD clients ignore unexpected elements within CDS Hooks structures when processing
-        instances. During this test, the tester will confirm that the unknown element and custom extension
-        included in the CDS section of the previous response did not prevent the CRD client from
-        processing the returned coverage information and making it available to the user.
+        instances. During this test, the tester will visually confirm that the unknown element and
+        custom extension included in the CDS section of the previous response did not prevent the CRD
+        client from processing the returned coverage information and making it available to the user.
       )
-      flag_as_attestation
+      flag_as_visual_inspection
 
       verifies_requirements 'hl7.fhir.us.davinci-crd_2.2.1@found-33'
 
@@ -77,16 +77,17 @@ module DaVinciCRDTestKit
         wait(
           identifier:,
           message: <<~MESSAGE
-            **Unknown Response Content Attestation**:
+            **Unknown Response Content Confirmation**:
 
             Inferno returned coverage information along with the following content that is
             not defined by CRD or CDS Hooks:
 
             #{format_unknown_content(bodies)}
 
-            I attest that this unexpected content did not prevent the CRD client from
-            processing the coverage information returned in the same response and that the
-            coverage information was displayed or otherwise made available to the user:
+            I have visually confirmed that this unexpected content did not prevent the CRD
+            client from processing the coverage information returned in the same response
+            and that the coverage information was displayed or otherwise made available to
+            the user:
 
             [Click here](#{attest_true_url}) if the above statement is **true**.
 

@@ -52,7 +52,7 @@ module DaVinciCRDTestKit
               #{ClientInputHelper.service_organization_id_intro('complete')}
               One of the patient's two Coverages must reference
               this Organization as its payer.
-              #{ClientInputHelper.rerun_registration_note}
+              #{ClientInputHelper.set_by_registration_note}
             ),
             type: 'text',
             optional: true,
@@ -63,7 +63,7 @@ module DaVinciCRDTestKit
               #{ClientInputHelper.service_organization_id_intro('subset')}
               One of the patient's two Coverages must reference
               this Organization as its payer.
-              #{ClientInputHelper.rerun_registration_note}
+              #{ClientInputHelper.set_by_registration_note}
             ),
             type: 'text',
             optional: true,

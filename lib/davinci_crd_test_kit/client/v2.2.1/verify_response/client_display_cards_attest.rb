@@ -12,11 +12,11 @@ module DaVinciCRDTestKit
       id :crd_v221_card_display_attest_test
       title 'CRD client displays returned decision support details to the user'
       description %(
-        During this test, the tester will confirm that the received cards and actions in the
+        During this test, the tester will visually confirm that the received cards and actions in the
         hook responses have been displayed or otherwise made available to users of the CRD client
         in an appropriate way that allows for consideration and action if warranted.
       )
-      flag_as_attestation
+      flag_as_visual_inspection
 
       verifies_requirements 'hl7.fhir.us.davinci-crd_2.2.1@resp-49'
 
@@ -48,7 +48,7 @@ module DaVinciCRDTestKit
           end)
       end
 
-      CARD_AND_SYSTEM_ACTION_DISPLAY_PREFIX = "\n\n By attesting true, ".freeze
+      CARD_AND_SYSTEM_ACTION_DISPLAY_PREFIX = "\n\n By clicking true below, ".freeze
       CARD_AND_SYSTEM_ACTION_DISPLAY_CLAUSE_PREFIX = 'you confirm that the following '.freeze
       CARD_AND_SYSTEM_ACTION_DISPLAY_CLAUSE_CONNECTOR = "\n\n Additionally, ".freeze
       CARD_AND_SYSTEM_ACTION_DISPLAY_CARD_CLAUSE =
@@ -87,10 +87,10 @@ module DaVinciCRDTestKit
         wait(
           identifier:,
           message: <<~MESSAGE
-            **Card Display Attestation**:
+            **Card Display Confirmation**:
 
-            I attest that the simulated CRD responses returned by Inferno during this
-            group were successfully processed by the CRD client and that they were
+            I have visually confirmed that the simulated CRD responses returned by Inferno
+            during this group were successfully processed by the CRD client and that they were
             made available to users of the system in an appropriate way that allowed for
             user review and action if warranted.
 

@@ -21,15 +21,14 @@ module DaVinciCRDTestKit
       'These tests may be run without this input, but it is required for the tests to pass.'
     end
 
-    # For locked inputs that are set by the v2.2.1 "Registration" group.
-    def self.rerun_registration_note
-      'Re-run the "Registration" group to provide this detail.'
+    # For locked input descriptions whose value is set by the v2.2.1 "Registration" group.
+    def self.set_by_registration_note
+      'Run or re-run the "Registration" group to set or change this value.'
     end
 
     def self.locked_cds_jwt_iss_description
       'Value of the `iss` claim that must be present in the JWT used to authorize the CRD client\'s hook ' \
-        'request sent as the Bearer token in the `Authorization` header. ' \
-        'Run or re-run the "Registration" group to set or change this value.'
+        "request sent as the Bearer token in the `Authorization` header. #{set_by_registration_note}"
     end
 
     def self.v201_locked_cds_jwt_iss_description
@@ -55,7 +54,7 @@ module DaVinciCRDTestKit
         "#{service_organization_id_intro(server)} This Organization must be referenced as the payer on Coverages " \
         "in hook requests made to services described by the `#{discovery_url}` discovery endpoint. " \
         "#{required_to_pass_note}"
-      locked ? "#{description} #{rerun_registration_note}" : description
+      locked ? "#{description} #{set_by_registration_note}" : description
     end
 
     # @param hooks [String] hook name, e.g. 'order-sign', or 'all' for every hook
@@ -116,14 +115,16 @@ module DaVinciCRDTestKit
     end
 
     def self.order_types_supported_description(locked: false)
-      description = %(
-        Select the resource types that the CRD client supports placing orders for.
-        Inferno will expect those order types to be demonstrated within hook requests
-        and the access token provided in hook requests to grant at least read access to them.
-        By unchecking a resource type, the tester attests that the CRD client does
-        not support placing orders for the kind of request represented by that FHIR resource type.
-      )
-      locked ? "#{description} #{rerun_registration_note}" : description
+      expectations = 'Inferno will expect those order types to be demonstrated within hook requests ' \
+                     'and the access token provided in hook requests to grant at least read access to them.'
+      if locked
+        "The resource types that the CRD client supports placing orders for. #{expectations} " \
+          "#{set_by_registration_note}"
+      else
+        "Select the resource types that the CRD client supports placing orders for. #{expectations} " \
+          'By unchecking a resource type, the tester attests that the CRD client does not support placing ' \
+          'orders for the kind of request represented by that FHIR resource type.'
+      end
     end
 
     def self.custom_response_template_description

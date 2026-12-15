@@ -23,6 +23,7 @@ module DaVinciCRDTestKit
       )
 
       verifies_requirements 'cds-hooks_3.0.0-ballot@42'
+      flag_as_attestation
 
       input :access_level_target_reference,
             title: 'Target Resource Reference',
