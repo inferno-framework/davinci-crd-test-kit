@@ -1,3 +1,9 @@
+# 0.16.0
+* ID-314: Request JSON When Fetching FHIR Data During Hook Invocations by @FlexonyoPizza in https://github.com/inferno-framework/davinci-crd-test-kit/pull/164
+* ID-309: Allow request type and separate read/search scopes; require read on supported order types by @alexd-leaporbit in https://github.com/inferno-framework/davinci-crd-test-kit/pull/162
+* ID-287: Add validator scenario execution scripts by @alexd-leaporbit in https://github.com/inferno-framework/davinci-crd-test-kit/pull/150
+* ID-327: Clarify tester and proctor expectations and v0.16.0 by @karlnaden in https://github.com/inferno-framework/davinci-crd-test-kit/pull/166
+
 # 0.15.0
 * ID-215: multiple payers scenario by @abhinandan2012 in https://github.com/inferno-framework/davinci-crd-test-kit/pull/141
 * Id 216 access level tests by @ljtucker in https://github.com/inferno-framework/davinci-crd-test-kit/pull/136
