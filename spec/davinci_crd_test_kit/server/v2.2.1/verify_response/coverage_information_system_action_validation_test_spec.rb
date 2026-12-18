@@ -151,6 +151,31 @@ RSpec.describe DaVinciCRDTestKit::V221::CoverageInformationSystemActionValidatio
     expect(result.result).to eq('pass'), result.result_message
   end
 
+  it 'passes when an appointment-book coverage update reorders participant keys and coding entries' do
+    appointment_request = appointment_book_request_body.deep_dup
+    original_resource = appointment_request.dig('context', 'appointments', 'entry', 0, 'resource')
+    updated_resource = original_resource.deep_dup
+    participants = updated_resource['participant']
+    codings = updated_resource.dig('appointmentType', 'coding')
+
+    # Confirm the fixture has enough entries and keys for the reordering checks to be meaningful.
+    expect(participants.size).to be >= 2
+    expect(participants.first.size).to be >= 2
+    expect(codings.size).to be >= 2
+
+    participants[0] = participants.first.to_a.reverse.to_h
+    codings.reverse! # Order of arrays sometimes isn't meaningful, so check that we are not too strict
+    updated_resource['extension'] = [coverage_information_extension.deep_dup]
+    action = coverage_info_action(updated_resource)
+    stub_hook_requests(hook_name: 'appointment-book', request_body: appointment_request, actions: [action])
+
+    allow_any_instance_of(runnable).to receive(:perform_response_logical_model_validation).and_return(nil)
+
+    result = run(runnable, invoked_hook: 'appointment-book')
+
+    expect(result.result).to eq('pass'), result.result_message
+  end
+
   it 'passes when appointment-book updates the basedOn ServiceRequest instead of the Appointment' do
     appointment_request = appointment_book_request_body.deep_dup
     appointment_request.dig('context', 'appointments', 'entry', 0, 'resource')['basedOn'] = [
