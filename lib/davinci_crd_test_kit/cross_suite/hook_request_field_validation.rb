@@ -472,6 +472,7 @@ module DaVinciCRDTestKit
         'DeviceRequest', 'MedicationRequest', 'NutritionOrder',
         'ServiceRequest', 'VisionPrescription'
       ]
+      expected_resource_types << 'CommunicationRequest' if ig_version == 'v221'
 
       bundle_entries_check(context, 'draftOrders', draft_orders_bundle, expected_resource_types, ig_version:)
 
