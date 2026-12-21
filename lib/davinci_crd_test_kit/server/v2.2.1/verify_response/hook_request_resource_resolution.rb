@@ -63,7 +63,7 @@ module DaVinciCRDTestKit
       def normalize_value(value)
         case value
         when Hash
-          value.transform_values { |child| normalize_value(child) }
+          value.keys.sort.to_h { |key| [key, normalize_value(value[key])] }
         when Array
           value.map { |child| normalize_value(child) }.sort_by(&:to_json)
         else
