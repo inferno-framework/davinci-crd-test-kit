@@ -1,3 +1,4 @@
+require_relative '../../client_input_helper'
 require_relative '../../multi_request_message_helper'
 require_relative '../../../cross_suite/short_circuit_interaction'
 
@@ -31,7 +32,7 @@ module DaVinciCRDTestKit
             The CRD client's registered JWK Set, provided during the "Registration" group, containing
             its public key. Used only when a request was received with a JWT without the `jku`
             header. May be either a publicly accessible URL containing the JWKS, or the raw JWKS
-            JSON. Run or re-run the "Registration" group to set or change this value.
+            JSON. #{ClientInputHelper.set_by_registration_note}
           ),
             locked: true,
             optional: true

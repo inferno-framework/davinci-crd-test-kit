@@ -3,6 +3,8 @@ require_relative 'attestation_instructions'
 module DaVinciCRDTestKit
   module V221
     class ResponseCaseDistinctionAttestationTest < Inferno::Test
+      include AttestationNotes
+
       id :crd_v221_response_case_distinction_attestation
       ATTESTATION_TITLE = 'CRD client distinguishes different response cases to users'.freeze
       title ATTESTATION_TITLE
@@ -36,6 +38,8 @@ module DaVinciCRDTestKit
             optional: true
 
       run do
+        add_attestation_notes_message(response_case_distinction_attestation_note)
+
         assert response_case_distinction_attestation == 'true'
       end
     end

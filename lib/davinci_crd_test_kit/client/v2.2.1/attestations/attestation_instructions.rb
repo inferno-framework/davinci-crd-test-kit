@@ -6,5 +6,12 @@ module DaVinciCRDTestKit
       attested requirement(s) for each input can be reviewed by clicking the "View Specification Requirements" link
       in the "About" tab of the test with the same name.
     ).freeze
+
+    # Shared behavior for attestation tests that accept a tester-provided notes input.
+    module AttestationNotes
+      def add_attestation_notes_message(note)
+        add_message(:info, "Attestation notes: #{note}") if note.present?
+      end
+    end
   end
 end

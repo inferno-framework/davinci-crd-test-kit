@@ -3,6 +3,8 @@ require_relative 'attestation_instructions'
 module DaVinciCRDTestKit
   module V221
     class MustSupportUseAttestationTest < Inferno::Test
+      include AttestationNotes
+
       id :crd_v221_must_support_use_attestation
       ATTESTATION_TITLE = 'CRD client uses received must support data'.freeze
       title ATTESTATION_TITLE
@@ -34,6 +36,8 @@ module DaVinciCRDTestKit
             optional: true
 
       run do
+        add_attestation_notes_message(must_support_use_attestation_note)
+
         assert must_support_use_attestation == 'true'
       end
     end

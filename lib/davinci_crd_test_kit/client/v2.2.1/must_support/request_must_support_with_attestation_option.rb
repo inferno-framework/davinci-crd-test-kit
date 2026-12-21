@@ -108,14 +108,15 @@ module DaVinciCRDTestKit
 
             During this test, Inferno will verify that all must support elements defined in the
             profile(s) listed below are demonstrated within hook requests made during this session.
-            This check may vacuously pass if the tester has attested that this resource type is not
-            supported by the CRD client. If no instances of the tested resource type were observed, the
+            This check may vacuously pass if the tester has attested via the inputs that this resource type
+            is not supported by the CRD client. If no instances of the tested resource type were observed, the
             test skips unless the tester indicated that the CRD client does not support the resource type.
 
             If any must support elements are not demonstrated, the tester will have the option to attest
             that these elements are not supported by the CRD client or surfaced to its users. Testers
-            must set up scenarios in which the "data exists and privacy constraints permit" Inferno to view
-            the must support information.
+            are not required to show evidence that a given element is not supported. However, for elements
+            that are supported, testers must set up scenarios in which the "data exists and privacy constraints
+            permit" Inferno to view the must support information.
 
             Inferno will consider resources present within the `context` and `prefetch` elements of all hook
             requests made during the latest run of each "Hooks" subgroup and the "Additional Hook
@@ -202,7 +203,9 @@ module DaVinciCRDTestKit
         :missing_type if resources.blank? && expected?(resource_type)
       end
 
-      def gather_unobserved
+      # One entry per profile: a mismatch with what the tester declared, or the must support
+      # elements that were and were not observed on the resources of its type.
+      def gather_assessments
         config.options[:profiles].filter_map do |profile|
           metadata = self.class.metadata_for(ig_version, profile)
           title = self.class.title_for(metadata, profile)
@@ -219,11 +222,26 @@ module DaVinciCRDTestKit
           missing = MustSupportLogic.new.perform_must_support_test_with_metadata(
             resources, metadata, debug_metadata: config.options[:debug_must_support_metadata]
           )
-          next if missing.blank?
 
           { kind: :unobserved_elements, title:, resource_type:, count: resources.length, missing:,
+            observed: observed_elements(metadata, missing),
             profile_links: self.class.profile_links(ig_version, profile) }
         end
+      end
+
+      def select_unobserved(assessments)
+        assessments.reject { |entry| entry[:kind] == :unobserved_elements && entry[:missing].blank? }
+      end
+
+      # A choice is met by populating any one of its locations, so the locations that were left
+      # empty are not reported as observed. Instead the choice itself is listed once it is met,
+      # which is when none of its locations is reported missing.
+      def observed_elements(metadata, missing)
+        choices = Array(metadata.must_supports[:choices])
+        met_choices = choices.reject { |choice| self.class.choice_locations(choice).intersect?(missing) }
+
+        (metadata.must_support_strings - missing - self.class.choice_paths(metadata)).map { |element| "`#{element}`" } +
+          met_choices.map { |choice| "`#{choice[:element]}` (on one of its locations)" }
       end
 
       # What the tester declared unsupported must not turn up, nor may a hook that carries it be
@@ -268,17 +286,29 @@ module DaVinciCRDTestKit
           "#{DECLARED_UNSUPPORTED_REASON}."
       end
 
-      def log_info_messages(unobserved)
-        unobserved.each do |entry|
+      # For each profile, how much was examined, then the elements observed and those left for the
+      # tester to attest to.
+      def log_info_messages(assessments)
+        assessments.each do |entry|
           next unless entry[:kind] == :unobserved_elements
 
           add_message('info',
                       "Observed #{entry[:count]} #{entry[:resource_type]} instance(s) across " \
-                      "#{must_support_requests.length} hook request(s) for #{entry[:title]}.")
-          entry[:missing].each do |element|
-            add_message('info', "Unobserved must support element for #{entry[:title]}: #{element}")
+                      "#{must_support_requests.length} hook request(s).")
+          if entry[:observed].present?
+            log_element_list('Observed must support elements', entry, entry[:observed])
+          else
+            add_message('info', "No must support elements observed for #{entry[:title]}.")
           end
+          log_element_list('Unobserved must support elements covered by the attestation', entry,
+                           entry[:missing].map { |element| "`#{element}`" })
         end
+      end
+
+      def log_element_list(heading, entry, elements)
+        return if elements.blank?
+
+        add_message('info', "#{heading} for #{entry[:title]}: #{elements.join(', ')}")
       end
 
       def attestation_message(unobserved, attest_true_url, attest_false_url)
@@ -316,9 +346,10 @@ module DaVinciCRDTestKit
         skip_if must_support_requests.blank?, 'No hook requests received.'
         associate_requests(relevant_requests)
 
-        unobserved = gather_unobserved
+        assessments = gather_assessments
+        unobserved = select_unobserved(assessments)
         check_declared_types(unobserved)
-        log_info_messages(unobserved)
+        log_info_messages(assessments)
         check_missing_types(unobserved)
         pass pass_message if unobserved.blank?
 

@@ -3,6 +3,8 @@ require_relative 'attestation_instructions'
 module DaVinciCRDTestKit
   module V221
     class PrefetchKeyOmissionAttestationTest < Inferno::Test
+      include AttestationNotes
+
       id :crd_v221_prefetch_key_omission_attestation
       ATTESTATION_TITLE = 'CRD client omits prefetch keys when data not available'.freeze
       title ATTESTATION_TITLE
@@ -36,6 +38,8 @@ module DaVinciCRDTestKit
             optional: true
 
       run do
+        add_attestation_notes_message(prefetch_key_omission_attestation_note)
+
         assert prefetch_key_omission_attestation == 'true'
       end
     end

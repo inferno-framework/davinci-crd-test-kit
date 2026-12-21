@@ -72,13 +72,17 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
       expect(result.result_message).to include('All must support elements were observed')
     end
 
-    it 'records no unobserved element messages' do
+    it 'records messages for the instances examined and the observed elements' do
       result = run(service_request_test, all_types_selected)
       messages = results_repo.current_results_for_test_session_and_runnables(
         test_session.id, [service_request_test]
       ).first.messages
+      counts, observed = messages.map(&:message)
 
-      expect(messages.map(&:message)).to all(satisfy { |text| !text.match?(/Unobserved must support element/) })
+      expect(messages.map(&:type)).to eq(['info', 'info'])
+      expect(counts).to eq('Observed 1 ServiceRequest instance(s) across 1 hook request(s).')
+      expect(observed).to start_with('Observed must support elements for CRD Service Request: ')
+      expect(observed).to include('`reasonReference`')
       expect(result.result).to eq('pass')
     end
   end
@@ -111,15 +115,22 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
       expect(result.result_message).to include('observed 1 `ServiceRequest` instance')
     end
 
-    it 'logs each unobserved element as an info message' do
+    it 'logs messages for the instances examined and the observed and unobserved elements' do
       run(service_request_test, all_types_selected)
       messages = results_repo.current_results_for_test_session_and_runnables(
         test_session.id, [service_request_test]
-      ).first.messages
+      ).first.messages.map(&:message)
+      counts, observed, unobserved = messages
 
-      expect(messages.map(&:message)).to include(
-        a_string_matching(/Unobserved must support element for CRD Service Request: reasonReference/)
+      expect(messages.length).to eq(3)
+      expect(counts).to eq('Observed 1 ServiceRequest instance(s) across 1 hook request(s).')
+      expect(observed).to start_with('Observed must support elements for CRD Service Request: ')
+      expect(observed).to_not include('`reasonReference`')
+      expect(unobserved).to start_with(
+        'Unobserved must support elements covered by the attestation for CRD Service Request: '
       )
+      expect(unobserved).to include('`reasonReference`')
+      expect(unobserved).to include('`locationReference`')
     end
 
     it 'attaches the requests it examined while waiting for an attestation' do
@@ -155,6 +166,25 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
       declined = results_repo.find(result.id)
       expect(declined.result).to eq('fail')
       expect(declined.result_message).to eq('Not all must support elements demonstrated. See messages for details.')
+    end
+  end
+
+  describe 'when no must support elements are observed' do
+    before { create_request(hook_request_body(context: draft_orders({ resourceType: 'ServiceRequest', id: 'sr1' }))) }
+
+    it 'says so in place of the observed elements message' do
+      run(service_request_test, all_types_selected)
+      messages = results_repo.current_results_for_test_session_and_runnables(
+        test_session.id, [service_request_test]
+      ).first.messages.map(&:message)
+      counts, observed, unobserved = messages
+
+      expect(messages.length).to eq(3)
+      expect(counts).to eq('Observed 1 ServiceRequest instance(s) across 1 hook request(s).')
+      expect(observed).to eq('No must support elements observed for CRD Service Request.')
+      expect(unobserved).to start_with(
+        'Unobserved must support elements covered by the attestation for CRD Service Request: '
+      )
     end
   end
 
@@ -259,12 +289,14 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
     it 'skips on the absent type rather than attesting for the observed one, after logging its unobserved elements' do
       result = run(test, all_types_selected)
       messages = results_repo.current_results_for_test_session_and_runnables(test_session.id, [test]).first.messages
+      unobserved = messages.map(&:message).find { |message| message.start_with?('Unobserved must support elements') }
 
       expect(result.result).to eq('skip')
       expect(result.result_message).to include('supports the `Location` resource type, but no instances were observed')
-      expect(messages.map(&:message)).to include(
-        a_string_matching(/Unobserved must support element for CRD Service Request: reasonReference/)
+      expect(unobserved).to start_with(
+        'Unobserved must support elements covered by the attestation for CRD Service Request: '
       )
+      expect(unobserved).to include('`reasonReference`')
     end
   end
 
@@ -284,6 +316,52 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportWithAttestationOption,
 
       expect(result.result).to eq('wait')
       expect(result.result_message).to include('basedOn')
+    end
+  end
+
+  # NutritionOrder's schedule elements are must support choices: each may be populated on the oralDiet,
+  # supplement, or enteralFormula schedule.
+  describe 'NutritionOrder, whose schedule elements are must support choices' do
+    let(:nutrition_order_test) do
+      test_for([{ resource_type: 'NutritionOrder', profile_keys: ['nutrition_order'] }])
+    end
+
+    # The supplement and enteralFormula schedules set only repeat.frequency, period, and periodUnit.
+    let(:nutrition_order_without_oral_diet_schedule) do
+      nutrition_order = DaVinciCRDTestKit::CompleteResources::NUTRITION_ORDER
+      nutrition_order.merge(oralDiet: nutrition_order[:oralDiet].except(:schedule))
+    end
+
+    def logged_messages
+      results_repo.current_results_for_test_session_and_runnables(
+        test_session.id, [nutrition_order_test]
+      ).first.messages.map(&:message)
+    end
+
+    before { create_request(hook_request_body(context: draft_orders(nutrition_order_without_oral_diet_schedule))) }
+
+    it 'lists a choice met on another location once rather than its individual locations' do
+      run(nutrition_order_test, all_types_selected)
+      observed = logged_messages[1]
+
+      %w[repeat repeat.frequency repeat.period repeat.periodUnit].each do |element|
+        expect(observed).to include("`#{element}` (on one of its locations)")
+      end
+      expect(observed).to_not include('`supplement.schedule.repeat.frequency`')
+      expect(observed).to_not include('`oralDiet.schedule.repeat.frequency`')
+    end
+
+    it 'does not list a choice that no location met as observed' do
+      run(nutrition_order_test, all_types_selected)
+      _counts, observed, unobserved = logged_messages
+
+      %w[event repeat.count repeat.bounds[x]:boundsPeriod].each do |element|
+        expect(observed).to_not include("`#{element}` (on one of its locations)")
+      end
+      expect(unobserved).to include('`oralDiet.schedule.event`')
+      expect(unobserved).to include('`supplement.schedule.repeat.count`')
+      expect(unobserved).to include('`enteralFormula.administration.schedule.repeat.bounds[x]:boundsPeriod`')
+      expect(unobserved).to_not include('repeat.frequency')
     end
   end
 

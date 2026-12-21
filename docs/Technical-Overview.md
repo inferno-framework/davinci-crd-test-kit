@@ -262,9 +262,11 @@ highlighted as available on a linked page:
 
 - Interaction dialogs start with a `####` heading naming the action, e.g.,
   "#### Invoke the `order-sign` Hook", and use `####` headings for supporting sections.
-- Attestation dialogs start with a bold title ending in "Attestation" followed by a colon,
-  e.g., "**Card Display Attestation**:", state the attested statement, and end with the
-  **true** and **false** links.
+- Visual Inspection and Attestation dialogs start with a bold title ending in
+  "Confirmation" or "Attestation" followed by a colon,
+  e.g., "**Card Display Confirmation**:" or "**Must Support Attestation**:",
+  state the confirmed or attested statement, and end with the **true** and
+  **false** links.
 - Keep message lines flush left in heredocs so that Markdown does not render them as code blocks.
 
 ## Contribution Guidelines

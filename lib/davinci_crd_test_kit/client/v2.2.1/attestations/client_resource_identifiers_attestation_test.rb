@@ -3,6 +3,8 @@ require_relative 'attestation_instructions'
 module DaVinciCRDTestKit
   module V221
     class ResourceIdentifiersAttestationTest < Inferno::Test
+      include AttestationNotes
+
       id :crd_v221_resource_identifiers_attestation
       ATTESTATION_TITLE = 'CRD client does not use business identifiers in resource identifiers'.freeze
       title ATTESTATION_TITLE
@@ -36,6 +38,8 @@ module DaVinciCRDTestKit
             optional: true
 
       run do
+        add_attestation_notes_message(resource_identifiers_attestation_note)
+
         assert resource_identifiers_attestation == 'true'
       end
     end
