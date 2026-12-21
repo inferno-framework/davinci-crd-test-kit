@@ -69,8 +69,8 @@ module DaVinciCRDTestKit
           the `Patient` and `Coverage` resource types, which CRD clients are required to support. A
           tester who deselects a resource type must not invoke the hooks whose requests always carry it:
           `appointment-book` for `Appointment`, and `encounter-start` and `encounter-discharge` for
-          `Encounter`. Inferno will fail without
-          further analysis if an expected resource type is not observed or vice-versa. When a resource type
+          `Encounter`. Inferno will fail without further analysis if a resource type the tester deselected
+          is observed, and will skip if an expected resource type is not observed. When a resource type
           was observed but some of its must support elements were not, the tester is asked to attest
           that the CRD client does not capture the represented data or does not surface it to users.
 
