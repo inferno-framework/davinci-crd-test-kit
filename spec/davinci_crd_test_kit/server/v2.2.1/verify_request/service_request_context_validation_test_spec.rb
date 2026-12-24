@@ -20,15 +20,34 @@ RSpec.describe DaVinciCRDTestKit::V221::ServiceRequestContextValidationTest do
   end
 
   it 'accepts CommunicationRequest resources in order-select contexts' do
-    result = run(runnable, { contexts: [order_select_context].to_json, invoked_hook: 'order-select' })
+    context = communication_request_only_context
+
+    result = run(runnable, { contexts: [context].to_json, invoked_hook: 'order-select' })
 
     expect(result.result).to eq('pass'), result.result_message
   end
 
   it 'accepts CommunicationRequest resources in order-sign contexts' do
-    order_sign_context = order_select_context.except('selections')
+    order_sign_context = communication_request_only_context.except('selections')
+
     result = run(runnable, { contexts: [order_sign_context].to_json, invoked_hook: 'order-sign' })
 
     expect(result.result).to eq('pass'), result.result_message
+  end
+
+  def communication_request_only_context
+    context = order_select_context.deep_dup
+    communication_request_entries = context
+      .dig('draftOrders', 'entry')
+      .select { |entry| entry.dig('resource', 'resourceType') == 'CommunicationRequest' }
+
+    expect(communication_request_entries).to_not be_empty
+
+    context['draftOrders']['entry'] = communication_request_entries
+    context['selections'] = communication_request_entries.map do |entry|
+      resource = entry['resource']
+      "#{resource['resourceType']}/#{resource['id']}"
+    end
+    context
   end
 end
