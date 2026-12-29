@@ -4,6 +4,8 @@ source "https://rubygems.org"
 
 gemspec
 
+gem 'inferno_core', path: '../inferno-core'
+
 group :development, :test do
   gem 'debug'
 

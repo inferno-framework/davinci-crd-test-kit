@@ -11,6 +11,24 @@ sessions:
     name: server-subset
     preset: inferno-crd-client-suite-prefetch-subset-v221
   - suite: crd_server_v221
+    name: server-long-running
+    preset: inferno-crd-client-suite-v221
+  - suite: crd_server_v221
+    name: server-unknown-content
+    preset: inferno-crd-client-suite-v221
+  - suite: crd_server_v221
+    name: server-multiple-payers-cov-info
+    preset: inferno-crd-client-suite-v221
+  - suite: crd_server_v221
+    name: server-multiple-payers-no-cov-info
+    preset: inferno-crd-client-suite-prefetch-subset-v221
+  - suite: crd_server_v221
+    name: server-user-access-full
+    preset: inferno-crd-client-suite-v221
+  - suite: crd_server_v221
+    name: server-user-access-limited
+    preset: inferno-crd-client-suite-v221
+  - suite: crd_server_v221
     name: server-full-additional
     preset: inferno-crd-client-suite-v221
   - suite: crd_server_v221
@@ -19,13 +37,6 @@ sessions:
 
 comparison_config:
   normalized_strings:
-    - replacement: <INFERNO_HOST>
-      patterns:
-        - http://localhost:4567/inferno # local inferno core ruby
-        - http://localhost:4567 # local ruby
-        - http://localhost # local docker
-        - https://inferno.healthit.gov/suites # prod
-        - https://inferno-qa.healthit.gov/suites # qa
     - replacement: <UUID>
       pattern: /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i
     - replacement: <RANDOM_KEY>
@@ -36,6 +47,16 @@ comparison_config:
       patterns:
         - https://inferno.healthit.gov/ # prod
         - https://inferno-qa.healthit.gov/ # qa
+    - replacement: <EXP>
+      pattern: '/"exp\\*":\K\d{10}/'
+    - replacement: <IAT>
+      pattern: '/"iat\\*":\K\d{10}/'
+    - replacement: <JWT>
+      pattern: '/eyJ[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]*){0,2}/'
+    - replacement: <RANDOM_KEY_PAIR>
+      pattern: '/\b[a-z]{16}\\*":\\*"[a-z]{16}\b/'
+
+
   sessions:
     client:
       expected_results_file: crd_v221_client_vs_server_suites_with_commands_client_expected.json
@@ -58,6 +79,27 @@ comparison_config:
           when:
             - field: inferno_base_url
               not_matches: https
+    server-long-running:
+      expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-long-running_expected.json
+      alternate_expected_files:
+        - file: crd_v221_client_vs_server_suites_with_commands_server-long-running_no_ssl_expected.json
+          when:
+            - field: inferno_base_url
+              not_matches: https
+    server-multiple-payers-cov-info:
+      expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-multiple-payers-cov-info_expected.json
+      alternate_expected_files:
+        - file: crd_v221_client_vs_server_suites_with_commands_server-multiple-payers-cov-info_no_ssl_expected.json
+          when:
+            - field: inferno_base_url
+              not_matches: https
+    server-multiple-payers-no-cov-info:
+      expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-multiple-payers-no-cov-info_expected.json
+      alternate_expected_files:
+        - file: crd_v221_client_vs_server_suites_with_commands_server-multiple-payers-no-cov-info_no_ssl_expected.json
+          when:
+            - field: inferno_base_url
+              not_matches: https
     server-subset:
       expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-subset_expected.json
       alternate_expected_files:
@@ -69,6 +111,27 @@ comparison_config:
       expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-subset-additional_expected.json
       alternate_expected_files:
         - file: crd_v221_client_vs_server_suites_with_commands_server-subset-additional_no_ssl_expected.json
+          when:
+            - field: inferno_base_url
+              not_matches: https
+    server-unknown-content:
+      expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-unknown-content_expected.json
+      alternate_expected_files:
+        - file: crd_v221_client_vs_server_suites_with_commands_server-unknown-content_no_ssl_expected.json
+          when:
+            - field: inferno_base_url
+              not_matches: https
+    server-user-access-full:
+      expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-user-access-full_expected.json
+      alternate_expected_files:
+        - file: crd_v221_client_vs_server_suites_with_commands_server-user-access-full_no_ssl_expected.json
+          when:
+            - field: inferno_base_url
+              not_matches: https
+    server-user-access-limited:
+      expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-user-access-limited_expected.json
+      alternate_expected_files:
+        - file: crd_v221_client_vs_server_suites_with_commands_server-user-access-limited_no_ssl_expected.json
           when:
             - field: inferno_base_url
               not_matches: https
@@ -86,7 +149,7 @@ steps:
     session: client
     status: waiting
     last_completed: 1.1.02
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: GET the attestation URL
 
   - state_description: Finished Client Group 1.1 Client Registration
@@ -100,7 +163,7 @@ steps:
     action_description: Run Server Group 1 Discovery (Full)
 
   #############################################################
-  # Server Discovery (full and subset sessions)
+  # Server Discovery (all server sessions)
   #############################################################
 
   - state_description: Finished Server Group 1 Discovery (Full)
@@ -135,6 +198,66 @@ steps:
     
   - state_description: Finished Server Group 1 Discovery (Subset Additional)
     session: server-subset-additional
+    status: done
+    last_completed: 1
+    start_run:
+      session: server-long-running
+      runnable: 1
+    next_poll_session: server-long-running
+    action_description: Run Server Group 1 Discovery (Long Running)
+    
+  - state_description: Finished Server Group 1 Discovery (Long Running)
+    session: server-long-running
+    status: done
+    last_completed: 1
+    start_run:
+      session: server-unknown-content
+      runnable: 1
+    next_poll_session: server-unknown-content
+    action_description: Run Server Group 1 Discovery (Unknown Content)
+    
+  - state_description: Finished Server Group 1 Discovery (Unknown Content)
+    session: server-unknown-content
+    status: done
+    last_completed: 1
+    start_run:
+      session: server-multiple-payers-cov-info
+      runnable: 1
+    next_poll_session: server-multiple-payers-cov-info
+    action_description: Run Server Group 1 Discovery (Multiple Payers - Coverage Info)
+    
+  - state_description: Finished Server Group 1 Discovery (Multiple Payers - Coverage Info)
+    session: server-multiple-payers-cov-info
+    status: done
+    last_completed: 1
+    start_run:
+      session: server-multiple-payers-no-cov-info
+      runnable: 1
+    next_poll_session: server-multiple-payers-no-cov-info
+    action_description: Run Server Group 1 Discovery (Multiple Payers - No Coverage Info)
+    
+  - state_description: Finished Server Group 1 Discovery (Multiple Payers - No Coverage Info)
+    session: server-multiple-payers-no-cov-info
+    status: done
+    last_completed: 1
+    start_run:
+      session: server-user-access-full
+      runnable: 1
+    next_poll_session: server-user-access-full
+    action_description: Run Server Group 1 Discovery (User Access - Full)
+    
+  - state_description: Finished Server Group 1 Discovery (User Access - Full)
+    session: server-user-access-full
+    status: done
+    last_completed: 1
+    start_run:
+      session: server-user-access-limited
+      runnable: 1
+    next_poll_session: server-user-access-limited
+    action_description: Run Server Group 1 Discovery (User Access - Limited)
+    
+  - state_description: Finished Server Group 1 Discovery (User Access - Limited)
+    session: server-user-access-limited
     status: done
     last_completed: 1
     start_run:
@@ -187,7 +310,7 @@ steps:
     session: server-subset
     status: done
     last_completed: 3.1
-    command: "curl -o /dev/null -s '{client.wait_outputs.continuation_url}'"
+    http_get: "{client.wait_outputs.continuation_url}"
     next_poll_session: client
     action_description: Indicate that appointment-book invocations are complete
 
@@ -195,7 +318,7 @@ steps:
     session: client
     status: waiting
     last_completed: 1.2.1.2.01
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the cards have been displayed
     timeout: 300 # validator could need to warm up
 
@@ -252,7 +375,7 @@ steps:
     session: server-subset
     status: done
     last_completed: 3.2
-    command: "curl -o /dev/null -s '{client.wait_outputs.continuation_url}'"
+    http_get: "{client.wait_outputs.continuation_url}"
     next_poll_session: client
     action_description: Indicate that encounter-start invocations are complete
 
@@ -260,7 +383,7 @@ steps:
     session: client
     status: waiting
     last_completed: 1.2.2.2.01
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the cards have been displayed
     timeout: 300 # validator could need to warm up
 
@@ -317,7 +440,7 @@ steps:
     session: server-subset
     status: done
     last_completed: 3.3
-    command: "curl -o /dev/null -s '{client.wait_outputs.continuation_url}'"
+    http_get: "{client.wait_outputs.continuation_url}"
     next_poll_session: client
     action_description: Indicate that order-select invocations are complete
 
@@ -325,7 +448,7 @@ steps:
     session: client
     status: waiting
     last_completed: 1.2.3.2.01
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the cards have been displayed
     timeout: 300 # validator could need to warm up
 
@@ -382,7 +505,7 @@ steps:
     session: server-subset
     status: done
     last_completed: 3.4
-    command: "curl -o /dev/null -s '{client.wait_outputs.continuation_url}'"
+    http_get: "{client.wait_outputs.continuation_url}"
     next_poll_session: client
     action_description: Indicate that order-sign invocations are complete
 
@@ -390,7 +513,7 @@ steps:
     session: client
     status: waiting
     last_completed: 1.2.4.2.01
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the cards have been displayed
     timeout: 300 # validator could need to warm up
 
@@ -447,7 +570,7 @@ steps:
     session: server-subset
     status: done
     last_completed: 3.5
-    command: "curl -o /dev/null -s '{client.wait_outputs.continuation_url}'"
+    http_get: "{client.wait_outputs.continuation_url}"
     next_poll_session: client
     action_description: Indicate that order-dispatch invocations are complete
 
@@ -455,7 +578,7 @@ steps:
     session: client
     status: waiting
     last_completed: 1.2.5.2.01
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the cards have been displayed
     timeout: 300 # validator could need to warm up
 
@@ -512,7 +635,7 @@ steps:
     session: server-subset
     status: done
     last_completed: 3.6
-    command: "curl -o /dev/null -s '{client.wait_outputs.continuation_url}'"
+    http_get: "{client.wait_outputs.continuation_url}"
     next_poll_session: client
     action_description: Indicate that encounter-discharge invocations are complete
 
@@ -520,7 +643,7 @@ steps:
     session: client
     status: waiting
     last_completed: 1.2.6.2.01
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the cards have been displayed
     timeout: 300 # validator could need to warm up
 
@@ -529,6 +652,241 @@ steps:
     status: done
     last_completed: 1.2.6
     timeout: 300 # validator could need to warm up
+    start_run:
+      session: client
+      runnable: 1.3.1
+    next_poll_session: client
+    action_description: Run Client Group 1.3.1 Long-Running Hook Request
+
+  #############################################################
+  # Scenario - Long Running
+  #############################################################
+
+  - state_description: Wait at Client test 1.3.1.01 Client invokes any hook
+    session: client
+    status: waiting
+    last_completed: 1.3.1.01
+    start_run:
+      session: server-long-running
+      runnable: 2
+    next_poll_session: server-long-running
+    action_description: Run Server Group 2 Hook Response Demonstration (Long Running)
+
+  - state_description: Waiting for hook response (Long Running)
+    session: server-long-running
+    status: waiting
+    last_completed: 2.1.01
+    action: WAIT
+
+  - state_description: Finished Server Group 2 Hook Response Demonstration (Long Running)
+    session: server-long-running
+    status: done
+    last_completed: 2
+    action: NOOP
+    next_poll_session: client
+    action_description: Return to client session (Long Running)
+
+  - state_description: Wait at Client test 1.3.1.02 CRD client allows the user to continue working during long-running requests
+    session: client
+    status: waiting
+    last_completed: 1.3.1.02
+    http_get: "{wait_outputs.attest_true_url}"
+    action_description: Record attestation (Long Running)
+
+  - state_description: Finish Client Group 1.3.1 Long-Running Hook Request
+    session: client
+    status: done
+    last_completed: 1.3.1
+    start_run:
+      session: client
+      runnable: 1.3.2
+    next_poll_session: client
+    action_description: Run Client Group 1.3.2 Unknown Response Content
+
+  #############################################################
+  # Scenario - Unknown Content
+  #############################################################
+
+  - state_description: Wait at Client test 1.3.2.01 Client invokes any hook
+    session: client
+    status: waiting
+    last_completed: 1.3.2.01
+    start_run:
+      session: server-unknown-content
+      runnable: 2
+    next_poll_session: server-unknown-content
+    action_description: Run Server Group 2 Hook Response Demonstration (Unknown Content)
+
+  - state_description: Waiting for hook response (Unknown Content)
+    session: server-unknown-content
+    status: waiting
+    last_completed: 2.1.01
+    action: WAIT
+
+  - state_description: Finished Server Group 2 Hook Response Demonstration (Unknown Content)
+    session: server-unknown-content
+    status: done
+    last_completed: 2
+    action: NOOP
+    next_poll_session: client
+    action_description: Return to client session (Unknown Content)
+
+  - state_description: Wait at Client test 1.3.2.02 CRD client processes coverage information returned with unknown content
+    session: client
+    status: waiting
+    last_completed: 1.3.2.02
+    http_get: "{wait_outputs.attest_true_url}"
+    action_description: Record attestation (Unknown Content)
+
+  - state_description: Finish Client Group 1.3.2 Unknown Response Content
+    session: client
+    status: done
+    last_completed: 1.3.2
+    start_run:
+      session: client
+      runnable: 1.3.3
+    next_poll_session: client
+    action_description: Run Client Group 1.3.3 Self-Pay
+
+  #############################################################
+  # Scenario - Self-Pay
+  #############################################################
+
+  - state_description: Wait at Client test 1.3.3.01 CRD client does not invoke hooks when the patient intends to bypass insurance coverage
+    session: client
+    status: waiting
+    last_completed: 1.3.3.01
+    http_get: "{wait_outputs.continuation_url}"
+    action_description: Record attestation (Self-Pay)
+
+  - state_description: Finish Client Group 1.3.3 Self-Pay
+    session: client
+    status: done
+    last_completed: 1.3.3
+    start_run:
+      session: client
+      runnable: 1.3.4
+    next_poll_session: client
+    action_description: Run Client Group 1.3.4 Multiple Payers
+
+  #############################################################
+  # Scenario - Multiple Payers
+  #############################################################
+
+  - state_description: Wait at Client test 1.3.4.01 CRD client performs a workflow for a patient with multiple payer coverages
+    session: client
+    status: waiting
+    last_completed: 1.3.4.01
+    start_run:
+      session: server-multiple-payers-cov-info
+      runnable: 2
+    next_poll_session: server-multiple-payers-cov-info
+    action_description: Run Server Group 2 Hook Response Demonstration (Multiple Payers - Coverage Info)
+
+  - state_description: Waiting for hook response (Multiple Payers - Coverage Info)
+    session: server-multiple-payers-cov-info
+    status: waiting
+    last_completed: 2.1.01
+    action: WAIT
+
+  - state_description: Finished Server Group 2 Hook Response Demonstration (Multiple Payers - Coverage Info)
+    session: server-multiple-payers-cov-info
+    status: done
+    last_completed: 2
+    start_run:
+      session: server-multiple-payers-no-cov-info
+      runnable: 2
+      inputs:
+        any_hook_request_body: "@inputs/hook_request-multiple_payers-no_coverage_info.json"
+    next_poll_session: server-multiple-payers-no-cov-info
+    action_description: Run Server Group 2 Hook Response Demonstration (Multiple Payers - No Coverage Info)
+
+  - state_description: Waiting for hook response (Multiple Payers - No Coverage Info)
+    session: server-multiple-payers-no-cov-info
+    status: waiting
+    last_completed: 2.1.01
+    action: WAIT
+
+  - state_description: Finished Server Group 2 Hook Response Demonstration (Multiple Payers - No Coverage Info)
+    session: server-multiple-payers-no-cov-info
+    status: done
+    last_completed: 2
+    http_get: "{client.wait_outputs.continuation_url}"
+    next_poll_session: client
+    action_description: Indicate that multiple payer invocations are complete
+
+  - state_description: Finish Client Group 1.3.4 Multiple Payers
+    session: client
+    status: done
+    last_completed: 1.3.4
+    start_run:
+      session: client
+      runnable: 1.3.5
+      inputs:
+        access_level_target_reference: Practitioner/crd221-demo-practitioner-performer
+    next_poll_session: client
+    action_description: Run Client Group 1.3.5 User Access Level Scoping
+
+  #############################################################
+  # Scenario - User Access Level Scoping
+  #############################################################
+
+  - state_description: Wait at Client test 1.3.5.01 CRD client invokes a hook as a full-access user
+    session: client
+    status: waiting
+    last_completed: 1.3.5.01
+    start_run:
+      session: server-user-access-full
+      runnable: 2
+      inputs:
+        mock_ehr_bundle: "@inputs/mock_ehr_bundle-user_access-full_access.json"
+    next_poll_session: server-user-access-full
+    action_description: Run Server Group 2 Hook Response Demonstration (User Access - Full)
+
+  - state_description: Waiting for hook response (User Access - Full)
+    session: server-user-access-full
+    status: waiting
+    last_completed: 2.1.01
+    action: WAIT
+
+  - state_description: Finished Server Group 2 Hook Response Demonstration (User Access - Full)
+    session: server-user-access-full
+    status: done
+    last_completed: 2
+    action: NOOP
+    next_poll_session: client
+    action_description: Return to client session (User Access - Full)
+
+  - state_description: Wait at Client test 1.3.5.02 CRD client invokes the same hook as a limited-access user
+    session: client
+    status: waiting
+    last_completed: 1.3.5.02
+    start_run:
+      session: server-user-access-limited
+      runnable: 2
+      inputs:
+        any_hook_request_body: "@inputs/hook_request-user_access-limited_prefetch.json"
+    next_poll_session: server-user-access-limited
+    action_description: Run Server Group 2 Hook Response Demonstration (User Access - Limited)
+
+  - state_description: Waiting for hook response (User Access - Limited)
+    session: server-user-access-limited
+    status: waiting
+    last_completed: 2.1.01
+    action: WAIT
+
+  - state_description: Finished Server Group 2 Hook Response Demonstration (User Access - Limited)
+    session: server-user-access-limited
+    status: done
+    last_completed: 2
+    action: NOOP
+    next_poll_session: client
+    action_description: Return to client session (User Access - Limited)
+
+  - state_description: Finish Client Group 1.3.5 User Access Level Scoping
+    session: client
+    status: done
+    last_completed: 1.3.5
     start_run:
       session: client
       runnable: 1.4
@@ -611,7 +969,7 @@ steps:
     session: server-subset-additional
     status: done
     last_completed: 3.6
-    command: "curl -o /dev/null -s '{client.wait_outputs.continuation_url}'"
+    http_get: "{client.wait_outputs.continuation_url}"
     next_poll_session: client
     action_description: Indicate that additional invocations are complete
 
@@ -620,7 +978,7 @@ steps:
     status: waiting
     last_completed: 1.4.1.2.01
     timeout: 300 # validator could need to warm up
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the cards have been displayed
 
   #############################################################
@@ -631,112 +989,112 @@ steps:
     session: client
     status: waiting
     last_completed: 1.4.2.1.01
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the unobserved must support elements are not supported
 
   - state_description: Wait at Client test 1.4.2.1.03 CRD Communication Request must support elements are observed
     session: client
     status: waiting
     last_completed: 1.4.2.1.03
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the unobserved must support elements are not supported
 
   - state_description: Wait at Client test 1.4.2.1.05 CRD Coverage must support elements are observed
     session: client
     status: waiting
     last_completed: 1.4.2.1.05
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the unobserved must support elements are not supported
 
   - state_description: Wait at Client test 1.4.2.1.07 CRD Device must support elements are observed
     session: client
     status: waiting
     last_completed: 1.4.2.1.07
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the unobserved must support elements are not supported
 
   - state_description: Wait at Client test 1.4.2.1.08 CRD Device Request must support elements are observed
     session: client
     status: waiting
     last_completed: 1.4.2.1.08
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the unobserved must support elements are not supported
 
   - state_description: Wait at Client test 1.4.2.1.10 CRD Encounter must support elements are observed
     session: client
     status: waiting
     last_completed: 1.4.2.1.10
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the unobserved must support elements are not supported
 
   - state_description: Wait at Client test 1.4.2.1.12 CRD Location must support elements are observed
     session: client
     status: waiting
     last_completed: 1.4.2.1.12
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the unobserved must support elements are not supported
 
   - state_description: Wait at Client test 1.4.2.1.14 CRD Medication must support elements are observed
     session: client
     status: waiting
     last_completed: 1.4.2.1.14
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the unobserved must support elements are not supported
 
   - state_description: Wait at Client test 1.4.2.1.15 CRD Medication Request must support elements are observed
     session: client
     status: waiting
     last_completed: 1.4.2.1.15
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the unobserved must support elements are not supported
 
   - state_description: Wait at Client test 1.4.2.1.17 CRD Nutrition Order must support elements are observed
     session: client
     status: waiting
     last_completed: 1.4.2.1.17
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the unobserved must support elements are not supported
 
   - state_description: Wait at Client test 1.4.2.1.19 CRD Organization must support elements are observed
     session: client
     status: waiting
     last_completed: 1.4.2.1.19
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the unobserved must support elements are not supported
 
   - state_description: Wait at Client test 1.4.2.1.21 CRD Patient must support elements are observed
     session: client
     status: waiting
     last_completed: 1.4.2.1.21
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the unobserved must support elements are not supported
 
   - state_description: Wait at Client test 1.4.2.1.22 CRD Practitioner must support elements are observed
     session: client
     status: waiting
     last_completed: 1.4.2.1.22
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the unobserved must support elements are not supported
 
   - state_description: Wait at Client test 1.4.2.1.23 HRex PractitionerRole Profile must support elements are observed
     session: client
     status: waiting
     last_completed: 1.4.2.1.23
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the unobserved must support elements are not supported
 
   - state_description: Wait at Client test 1.4.2.1.25 CRD Service Request must support elements are observed
     session: client
     status: waiting
     last_completed: 1.4.2.1.25
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the unobserved must support elements are not supported
 
   - state_description: Wait at Client test 1.4.2.1.27 CRD Vision Prescription must support elements are observed
     session: client
     status: waiting
     last_completed: 1.4.2.1.27
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the unobserved must support elements are not supported
 
   - state_description: Finished Client Group 1.4 Cross-Invocation Requirements
