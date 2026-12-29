@@ -172,8 +172,19 @@ module DaVinciCRDTestKit
       # The data fetches made while processing the hook request with the given instance, whether
       # or not they used the access token.
       def reads_for(hook_instance)
-        Inferno::Repositories::Requests.new
-          .tagged_requests(test_session_id, [TagMethods.hook_instance_data_fetch_tag(hook_instance)])
+        reads_by_tag[TagMethods.hook_instance_data_fetch_tag(hook_instance)] || []
+      end
+
+      # Every data fetch made while processing a hook request, keyed by its hook instance tag. They are
+      # loaded together because a tagged requests query is slow on a large database, so one query per
+      # hook request adds up.
+      def reads_by_tag
+        @reads_by_tag ||= Inferno::Repositories::Requests.new
+          .tagged_requests(test_session_id, [HOOK_DATA_FETCH_TAG])
+          .each_with_object({}) do |read, by_tag|
+            tag = read.tags.find { |one| one.start_with?(HOOK_INSTANCE_DATA_FETCH_TAG_PREFIX) }
+            (by_tag[tag] ||= []) << read if tag.present?
+          end
       end
 
       def available_from_reads(reads)

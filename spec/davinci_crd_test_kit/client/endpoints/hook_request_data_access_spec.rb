@@ -20,6 +20,19 @@ RSpec.describe DaVinciCRDTestKit::HookRequestDataAccess do
       expect(cov_request).to have_been_made.once
     end
 
+    it 'tags the query as a data fetch for the hook instance' do
+      allow(module_instance).to receive(:request_body).and_return(order_sign_request)
+      stub_request(:get, coverage_search_url).to_return(status: 200, body: crd_coverage_bundle.to_json)
+
+      module_instance.request_coverage
+
+      expect(module_instance).to have_received(:persist_query_request)
+        .with(anything,
+              [DaVinciCRDTestKit::DATA_FETCH_TAG, DaVinciCRDTestKit::HOOK_DATA_FETCH_TAG,
+               DaVinciCRDTestKit::TagMethods.hook_instance_data_fetch_tag(order_sign_request['hookInstance'])],
+              url: coverage_search_url).once
+    end
+
     it 'queries if no prefetch data present but can handle finding nothing' do
       allow(module_instance).to receive(:request_body).and_return(order_sign_request)
 
