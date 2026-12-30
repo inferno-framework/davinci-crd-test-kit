@@ -43,10 +43,6 @@ comparison_config:
       patterns:
         - /'[a-z]{16}'/
         - /`[a-z]{16}`/
-    - replacement: <INFERNO_URL>
-      patterns:
-        - https://inferno.healthit.gov/ # prod
-        - https://inferno-qa.healthit.gov/ # qa
     - replacement: <EXP>
       pattern: '/"exp\\*":\K\d{10}/'
     - replacement: <IAT>
@@ -55,7 +51,8 @@ comparison_config:
       pattern: '/eyJ[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]*){0,2}/'
     - replacement: <RANDOM_KEY_PAIR>
       pattern: '/\b[a-z]{16}\\*":\\*"[a-z]{16}\b/'
-
+    - replacement: <INFERNO_SOURCE_URL>
+      pattern: '/source\.url: No definition could be found for URL value ''\Khttps:\/\/inferno(-qa)?\.healthit\.gov\/(?='')/' # card source.url; preset values are rewritten to qa on qa (inferno-core presets.rb)
 
   sessions:
     client:

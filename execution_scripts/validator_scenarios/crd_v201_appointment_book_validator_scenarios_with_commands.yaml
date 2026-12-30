@@ -19,22 +19,18 @@ sessions:
 
 comparison_config:
   normalized_strings:
-    - replacement: <INFERNO_HOST>
-      patterns:
-        - https://localhost:8443 # local ruby with TLS
-        - http://localhost:4567/inferno # local inferno core ruby
-        - http://localhost:4567 # local ruby
-        - http://localhost # local docker
-        - https://inferno.healthit.gov/suites # prod
-        - https://inferno-qa.healthit.gov/suites # qa
     - replacement: <UUID>
       pattern: /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i
     - replacement: <RANDOM_KEY>
       pattern: /'[a-z]{16}'/
-    - replacement: <INFERNO_URL>
-      patterns:
-        - https://inferno.healthit.gov/ # prod
-        - https://inferno-qa.healthit.gov/ # qa
+    - replacement: <EXP>
+      pattern: '/"exp\\*":\K\d{10}/'
+    - replacement: <IAT>
+      pattern: '/"iat\\*":\K\d{10}/'
+    - replacement: <JWT>
+      pattern: '/eyJ[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]*){0,2}/'
+    - replacement: <RANDOM_KEY_PAIR>
+      pattern: '/\b[a-z]{16}\\*":\\*"[a-z]{16}\b/'
   sessions:
     client:
       expected_results_file: crd_v201_appointment_book_validator_scenarios_with_commands_client_expected.json
