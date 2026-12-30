@@ -33,16 +33,16 @@ comparison_config:
       pattern: '/\b[a-z]{16}\\*":\\*"[a-z]{16}\b/'
   sessions:
     client:
-      expected_results_file: crd_v221_order_sign_validator_scenarios_with_commands_client_expected.json
+      expected_results_file: crd_v221_order_sign_validator_scenarios_client_expected.json
       alternate_expected_files:
-        - file: crd_v221_order_sign_validator_scenarios_with_commands_client_no_ssl_expected.json
+        - file: crd_v221_order_sign_validator_scenarios_client_no_ssl_expected.json
           when:
             - field: inferno_base_url
               not_matches: https
     server:
-      expected_results_file: crd_v221_order_sign_validator_scenarios_with_commands_server_expected.json
+      expected_results_file: crd_v221_order_sign_validator_scenarios_server_expected.json
       alternate_expected_files:
-        - file: crd_v221_order_sign_validator_scenarios_with_commands_server_no_ssl_expected.json
+        - file: crd_v221_order_sign_validator_scenarios_server_no_ssl_expected.json
           when:
             - field: inferno_base_url
               not_matches: https
@@ -85,7 +85,7 @@ steps:
     session: server
     status: done
     last_completed: 3.4
-    command: "curl -o /dev/null -s '{client.wait_outputs.continuation_url}'"
+    http_get: "{client.wait_outputs.continuation_url}"
     next_poll_session: client
     action_description: Indicate that order-sign invocations are complete
     timeout: 900
@@ -94,7 +94,7 @@ steps:
     session: client
     status: waiting
     last_completed: 1.2.4.2.01
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the cards have been displayed
     timeout: 900
 

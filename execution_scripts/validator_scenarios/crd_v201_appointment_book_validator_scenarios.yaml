@@ -1,30 +1,28 @@
-# Exercises the CRD v2.2.1 handling of validator messages for Appointments with one appointment-book exchange:
-# - the server session sends crafted hook requests (inputs/v221_appointment_book_request_bodies.json) whose
-#   context.appointments the client session validates (Appointment participant slices, Bundle entry issues),
-# - the server session also validates the Appointments in its own requests (suite-level Appointment participant
-#   slice filter), and
-# - the client session answers (inputs/v221_appointment_book_response_template.json) with an instructions card and
-#   a coverage information system action on each Appointment, which the server session validates (Appointment
-#   filters applied to response resources).
-# Each scenario is named in the Appointment ids and descriptions in the input files.
+# Exercises the CRD v2.0.1 handling of validator messages with one appointment-book exchange:
+# - the server session sends crafted hook requests (inputs/v201_appointment_book_request_bodies.json) that the
+#   client session validates (the unresolvable meta.source produces a "No definition could be found for URL value"
+#   message that inferno_core's built-in filter removes), and
+# - the client session answers with a crafted response template (inputs/v201_appointment_book_response_template.json)
+#   that the server session validates (suite-level ext-coverage-information on Appointment filter).
+# The server does not wait for the client to finish its tests, so the client's reads of context resources at test
+# time fail and its results record those failures.
+# Each scenario is named in the input files (systemAction descriptions, resource ids).
 sessions:
-  - suite: crd_client_v221
+  - suite: crd_client
     name: client
-    preset: inferno-crd-server-suite-v221
+    preset: inferno-crd-server-suite
     suite_options:
-      us_core_version: us_core_3
-  - suite: crd_server_v221
+      smart_app_launch_version: smart_app_launch_2
+  - suite: crd_server
     name: server
-    preset: inferno-crd-client-suite-v221
+    preset: inferno-crd-client-suite
 
 comparison_config:
   normalized_strings:
     - replacement: <UUID>
       pattern: /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i
     - replacement: <RANDOM_KEY>
-      patterns:
-        - /'[a-z]{16}'/
-        - /`[a-z]{16}`/ # unadvertised configuration option in the unknown configuration request
+      pattern: /'[a-z]{16}'/
     - replacement: <EXP>
       pattern: '/"exp\\*":\K\d{10}/'
     - replacement: <IAT>
@@ -35,16 +33,16 @@ comparison_config:
       pattern: '/\b[a-z]{16}\\*":\\*"[a-z]{16}\b/'
   sessions:
     client:
-      expected_results_file: crd_v221_appointment_book_validator_scenarios_with_commands_client_expected.json
+      expected_results_file: crd_v201_appointment_book_validator_scenarios_client_expected.json
       alternate_expected_files:
-        - file: crd_v221_appointment_book_validator_scenarios_with_commands_client_no_ssl_expected.json
+        - file: crd_v201_appointment_book_validator_scenarios_client_no_ssl_expected.json
           when:
             - field: inferno_base_url
               not_matches: https
     server:
-      expected_results_file: crd_v221_appointment_book_validator_scenarios_with_commands_server_expected.json
+      expected_results_file: crd_v201_appointment_book_validator_scenarios_server_expected.json
       alternate_expected_files:
-        - file: crd_v221_appointment_book_validator_scenarios_with_commands_server_no_ssl_expected.json
+        - file: crd_v201_appointment_book_validator_scenarios_server_no_ssl_expected.json
           when:
             - field: inferno_base_url
               not_matches: https
@@ -58,8 +56,8 @@ steps:
       runnable: 1.2.1
       inputs:
         appointment_book_response_approach: custom
-        appointment_book_custom_response_template: "@inputs/v221_appointment_book_response_template.json"
-    action_description: Run Client Group 1.2.1 Hooks > appointment-book with a plain instructions card
+        appointment_book_custom_response_template: "@inputs/v201_appointment_book_response_template.json"
+    action_description: Run Client Group 1.2.1 Hooks > appointment-book with the scenario response template
 
   - state_description: Wait at Client test 1.2.1.1.01 Requests received for appointment-book hook
     session: client
@@ -70,7 +68,7 @@ steps:
       runnable: 3.1
       inputs:
         appointment_book_service_ids: appointment-book-service
-        appointment_book_request_bodies: "@inputs/v221_appointment_book_request_bodies.json"
+        appointment_book_request_bodies: "@inputs/v201_appointment_book_request_bodies.json"
     next_poll_session: server
     action_description: Run Server Group 3.1 Hook Tests > appointment-book with the scenario requests
     timeout: 900 # validation of the crafted content can take several minutes
@@ -87,16 +85,16 @@ steps:
     session: server
     status: done
     last_completed: 3.1
-    command: "curl -o /dev/null -s '{client.wait_outputs.continuation_url}'"
+    http_get: "{client.wait_outputs.continuation_url}"
     next_poll_session: client
     action_description: Indicate that appointment-book invocations are complete
     timeout: 900
 
-  - state_description: Wait at Client test 1.2.1.2.01 Client displays returned decision support details to the user
+  - state_description: Wait at Client test 1.2.1.2.02 Client displays returned decision support details to the user
     session: client
     status: waiting
-    last_completed: 1.2.1.2.01
-    command: "curl -o /dev/null -s '{wait_outputs.attest_true_url}'"
+    last_completed: 1.2.1.2.02
+    http_get: "{wait_outputs.attest_true_url}"
     action_description: Attest that the cards have been displayed
     timeout: 900
 
