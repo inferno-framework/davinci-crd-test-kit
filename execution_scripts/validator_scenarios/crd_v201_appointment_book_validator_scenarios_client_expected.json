@@ -1,0 +1,1046 @@
+[
+  {
+    "test_group_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks",
+    "result": "fail"
+  },
+  {
+    "test_group_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book",
+    "result": "fail",
+    "inputs": [
+      {
+        "name": "appointment_book_custom_response_template",
+        "value": "{\n  \"cards\": [],\n  \"systemActions\": [\n    {\n      \"type\": \"update\",\n      \"description\": \"Scenario V1: add coverage information to each Appointment\",\n      \"resource\": {\n        \"extension\": [\n          {\n            \"url\": \"http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-coverage-information\",\n            \"extension\": [\n              {\n                \"url\": \"covered\",\n                \"valueCode\": \"covered\"\n              },\n              {\n                \"url\": \"pa-needed\",\n                \"valueCode\": \"no-auth\"\n              }\n            ]\n          }\n        ]\n      },\n      \"extension\": {\n        \"com.inferno.resourceSelectionCriteria\": \"context.appointments.entry.resource\"\n      }\n    },\n    {\n      \"type\": \"update\",\n      \"description\": \"Scenario V2: add coverage information with an invalid covered code to an Appointment\",\n      \"resource\": {\n        \"resourceType\": \"Appointment\",\n        \"id\": \"scenario-v2-appointment\",\n        \"status\": \"proposed\",\n        \"serviceCategory\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/service-category\",\n                \"code\": \"17\",\n                \"display\": \"General Practice\"\n              }\n            ]\n          }\n        ],\n        \"serviceType\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/service-type\",\n                \"code\": \"124\",\n                \"display\": \"General Practice\"\n              }\n            ]\n          }\n        ],\n        \"specialty\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"http://snomed.info/sct\",\n                \"code\": \"394814009\",\n                \"display\": \"General practice (specialty)\"\n              }\n            ]\n          }\n        ],\n        \"appointmentType\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0276\",\n              \"code\": \"FOLLOWUP\",\n              \"display\": \"A follow up visit from a previous appointment\"\n            }\n          ]\n        },\n        \"reasonReference\": [\n          {\n            \"reference\": \"Condition/cond015a\",\n            \"display\": \"Heart problem\"\n          }\n        ],\n        \"priority\": 5,\n        \"description\": \"Scenario V2: Appointment whose coverage information has an invalid covered code\",\n        \"start\": \"<TIMESTAMP>\",\n        \"end\": \"<TIMESTAMP>\",\n        \"created\": \"2013-10-10\",\n        \"comment\": \"Further expand on the results of the MRI and determine the next actions that may be appropriate.\",\n        \"basedOn\": [\n          {\n            \"reference\": \"ServiceRequest/servreq-g0180-1\"\n          }\n        ],\n        \"participant\": [\n          {\n            \"actor\": {\n              \"reference\": \"Patient/pat015\"\n            },\n            \"required\": \"required\",\n            \"status\": \"accepted\"\n          },\n          {\n            \"type\": [\n              {\n                \"coding\": [\n                  {\n                    \"system\": \"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\n                    \"code\": \"ATND\"\n                  }\n                ]\n              }\n            ],\n            \"actor\": {\n              \"reference\": \"Practitioner/pra1234\"\n            },\n            \"required\": \"required\",\n            \"status\": \"accepted\"\n          },\n          {\n            \"actor\": {\n              \"reference\": \"Location/us-core-client-tests-location\",\n              \"display\": \"South Wing, second floor\"\n            },\n            \"required\": \"required\",\n            \"status\": \"accepted\"\n          }\n        ],\n        \"requestedPeriod\": [\n          {\n            \"start\": \"2020-11-01\",\n            \"end\": \"2020-12-15\"\n          }\n        ],\n        \"extension\": [\n          {\n            \"url\": \"http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-coverage-information\",\n            \"extension\": [\n              {\n                \"url\": \"covered\",\n                \"valueCode\": \"not-a-covered-code\"\n              },\n              {\n                \"url\": \"pa-needed\",\n                \"valueCode\": \"no-auth\"\n              },\n              {\n                \"url\": \"coverage\",\n                \"valueReference\": {\n                  \"reference\": \"Coverage/cov015\"\n                }\n              },\n              {\n                \"url\": \"date\",\n                \"valueDate\": \"2013-10-10\"\n              },\n              {\n                \"url\": \"coverage-assertion-id\",\n                \"valueString\": \"scenario-v2-assertion\"\n              }\n            ]\n          }\n        ]\n      }\n    }\n  ]\n}\n"
+      },
+      {
+        "name": "appointment_book_override_access_token"
+      },
+      {
+        "name": "appointment_book_response_approach",
+        "value": "custom"
+      },
+      {
+        "name": "appointment_book_selected_response_types",
+        "value": "[\"external_reference\",\"instructions\",\"coverage_information\",\"request_form_completion\",\"create_update_coverage_info\",\"launch_smart_app\"]"
+      },
+      {
+        "name": "cds_jwk_set",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server/jwks.json"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      }
+    ]
+  },
+  {
+    "test_group_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book-Group01",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "appointment_book_custom_response_template",
+        "value": "{\n  \"cards\": [],\n  \"systemActions\": [\n    {\n      \"type\": \"update\",\n      \"description\": \"Scenario V1: add coverage information to each Appointment\",\n      \"resource\": {\n        \"extension\": [\n          {\n            \"url\": \"http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-coverage-information\",\n            \"extension\": [\n              {\n                \"url\": \"covered\",\n                \"valueCode\": \"covered\"\n              },\n              {\n                \"url\": \"pa-needed\",\n                \"valueCode\": \"no-auth\"\n              }\n            ]\n          }\n        ]\n      },\n      \"extension\": {\n        \"com.inferno.resourceSelectionCriteria\": \"context.appointments.entry.resource\"\n      }\n    },\n    {\n      \"type\": \"update\",\n      \"description\": \"Scenario V2: add coverage information with an invalid covered code to an Appointment\",\n      \"resource\": {\n        \"resourceType\": \"Appointment\",\n        \"id\": \"scenario-v2-appointment\",\n        \"status\": \"proposed\",\n        \"serviceCategory\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/service-category\",\n                \"code\": \"17\",\n                \"display\": \"General Practice\"\n              }\n            ]\n          }\n        ],\n        \"serviceType\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/service-type\",\n                \"code\": \"124\",\n                \"display\": \"General Practice\"\n              }\n            ]\n          }\n        ],\n        \"specialty\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"http://snomed.info/sct\",\n                \"code\": \"394814009\",\n                \"display\": \"General practice (specialty)\"\n              }\n            ]\n          }\n        ],\n        \"appointmentType\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0276\",\n              \"code\": \"FOLLOWUP\",\n              \"display\": \"A follow up visit from a previous appointment\"\n            }\n          ]\n        },\n        \"reasonReference\": [\n          {\n            \"reference\": \"Condition/cond015a\",\n            \"display\": \"Heart problem\"\n          }\n        ],\n        \"priority\": 5,\n        \"description\": \"Scenario V2: Appointment whose coverage information has an invalid covered code\",\n        \"start\": \"<TIMESTAMP>\",\n        \"end\": \"<TIMESTAMP>\",\n        \"created\": \"2013-10-10\",\n        \"comment\": \"Further expand on the results of the MRI and determine the next actions that may be appropriate.\",\n        \"basedOn\": [\n          {\n            \"reference\": \"ServiceRequest/servreq-g0180-1\"\n          }\n        ],\n        \"participant\": [\n          {\n            \"actor\": {\n              \"reference\": \"Patient/pat015\"\n            },\n            \"required\": \"required\",\n            \"status\": \"accepted\"\n          },\n          {\n            \"type\": [\n              {\n                \"coding\": [\n                  {\n                    \"system\": \"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\n                    \"code\": \"ATND\"\n                  }\n                ]\n              }\n            ],\n            \"actor\": {\n              \"reference\": \"Practitioner/pra1234\"\n            },\n            \"required\": \"required\",\n            \"status\": \"accepted\"\n          },\n          {\n            \"actor\": {\n              \"reference\": \"Location/us-core-client-tests-location\",\n              \"display\": \"South Wing, second floor\"\n            },\n            \"required\": \"required\",\n            \"status\": \"accepted\"\n          }\n        ],\n        \"requestedPeriod\": [\n          {\n            \"start\": \"2020-11-01\",\n            \"end\": \"2020-12-15\"\n          }\n        ],\n        \"extension\": [\n          {\n            \"url\": \"http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-coverage-information\",\n            \"extension\": [\n              {\n                \"url\": \"covered\",\n                \"valueCode\": \"not-a-covered-code\"\n              },\n              {\n                \"url\": \"pa-needed\",\n                \"valueCode\": \"no-auth\"\n              },\n              {\n                \"url\": \"coverage\",\n                \"valueReference\": {\n                  \"reference\": \"Coverage/cov015\"\n                }\n              },\n              {\n                \"url\": \"date\",\n                \"valueDate\": \"2013-10-10\"\n              },\n              {\n                \"url\": \"coverage-assertion-id\",\n                \"valueString\": \"scenario-v2-assertion\"\n              }\n            ]\n          }\n        ]\n      }\n    }\n  ]\n}\n"
+      },
+      {
+        "name": "appointment_book_response_approach",
+        "value": "custom"
+      },
+      {
+        "name": "appointment_book_selected_response_types",
+        "value": "[\"external_reference\",\"instructions\",\"coverage_information\",\"request_form_completion\",\"create_update_coverage_info\",\"launch_smart_app\"]"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book-Group01-crd_v201_appointment_book_request",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "appointment_book_custom_response_template",
+        "value": "{\n  \"cards\": [],\n  \"systemActions\": [\n    {\n      \"type\": \"update\",\n      \"description\": \"Scenario V1: add coverage information to each Appointment\",\n      \"resource\": {\n        \"extension\": [\n          {\n            \"url\": \"http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-coverage-information\",\n            \"extension\": [\n              {\n                \"url\": \"covered\",\n                \"valueCode\": \"covered\"\n              },\n              {\n                \"url\": \"pa-needed\",\n                \"valueCode\": \"no-auth\"\n              }\n            ]\n          }\n        ]\n      },\n      \"extension\": {\n        \"com.inferno.resourceSelectionCriteria\": \"context.appointments.entry.resource\"\n      }\n    },\n    {\n      \"type\": \"update\",\n      \"description\": \"Scenario V2: add coverage information with an invalid covered code to an Appointment\",\n      \"resource\": {\n        \"resourceType\": \"Appointment\",\n        \"id\": \"scenario-v2-appointment\",\n        \"status\": \"proposed\",\n        \"serviceCategory\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/service-category\",\n                \"code\": \"17\",\n                \"display\": \"General Practice\"\n              }\n            ]\n          }\n        ],\n        \"serviceType\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/service-type\",\n                \"code\": \"124\",\n                \"display\": \"General Practice\"\n              }\n            ]\n          }\n        ],\n        \"specialty\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"http://snomed.info/sct\",\n                \"code\": \"394814009\",\n                \"display\": \"General practice (specialty)\"\n              }\n            ]\n          }\n        ],\n        \"appointmentType\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0276\",\n              \"code\": \"FOLLOWUP\",\n              \"display\": \"A follow up visit from a previous appointment\"\n            }\n          ]\n        },\n        \"reasonReference\": [\n          {\n            \"reference\": \"Condition/cond015a\",\n            \"display\": \"Heart problem\"\n          }\n        ],\n        \"priority\": 5,\n        \"description\": \"Scenario V2: Appointment whose coverage information has an invalid covered code\",\n        \"start\": \"<TIMESTAMP>\",\n        \"end\": \"<TIMESTAMP>\",\n        \"created\": \"2013-10-10\",\n        \"comment\": \"Further expand on the results of the MRI and determine the next actions that may be appropriate.\",\n        \"basedOn\": [\n          {\n            \"reference\": \"ServiceRequest/servreq-g0180-1\"\n          }\n        ],\n        \"participant\": [\n          {\n            \"actor\": {\n              \"reference\": \"Patient/pat015\"\n            },\n            \"required\": \"required\",\n            \"status\": \"accepted\"\n          },\n          {\n            \"type\": [\n              {\n                \"coding\": [\n                  {\n                    \"system\": \"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\n                    \"code\": \"ATND\"\n                  }\n                ]\n              }\n            ],\n            \"actor\": {\n              \"reference\": \"Practitioner/pra1234\"\n            },\n            \"required\": \"required\",\n            \"status\": \"accepted\"\n          },\n          {\n            \"actor\": {\n              \"reference\": \"Location/us-core-client-tests-location\",\n              \"display\": \"South Wing, second floor\"\n            },\n            \"required\": \"required\",\n            \"status\": \"accepted\"\n          }\n        ],\n        \"requestedPeriod\": [\n          {\n            \"start\": \"2020-11-01\",\n            \"end\": \"2020-12-15\"\n          }\n        ],\n        \"extension\": [\n          {\n            \"url\": \"http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-coverage-information\",\n            \"extension\": [\n              {\n                \"url\": \"covered\",\n                \"valueCode\": \"not-a-covered-code\"\n              },\n              {\n                \"url\": \"pa-needed\",\n                \"valueCode\": \"no-auth\"\n              },\n              {\n                \"url\": \"coverage\",\n                \"valueReference\": {\n                  \"reference\": \"Coverage/cov015\"\n                }\n              },\n              {\n                \"url\": \"date\",\n                \"valueDate\": \"2013-10-10\"\n              },\n              {\n                \"url\": \"coverage-assertion-id\",\n                \"valueString\": \"scenario-v2-assertion\"\n              }\n            ]\n          }\n        ]\n      }\n    }\n  ]\n}\n"
+      },
+      {
+        "name": "appointment_book_response_approach",
+        "value": "custom"
+      },
+      {
+        "name": "appointment_book_selected_response_types",
+        "value": "[\"external_reference\",\"instructions\",\"coverage_information\",\"request_form_completion\",\"create_update_coverage_info\",\"launch_smart_app\"]"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "continuation_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client/resume_pass?token=<INFERNO_BASE_URL>%2Fcustom%2Fcrd_server"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_group_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book-Group02",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "appointment_book_custom_response_template",
+        "value": "{\n  \"cards\": [],\n  \"systemActions\": [\n    {\n      \"type\": \"update\",\n      \"description\": \"Scenario V1: add coverage information to each Appointment\",\n      \"resource\": {\n        \"extension\": [\n          {\n            \"url\": \"http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-coverage-information\",\n            \"extension\": [\n              {\n                \"url\": \"covered\",\n                \"valueCode\": \"covered\"\n              },\n              {\n                \"url\": \"pa-needed\",\n                \"valueCode\": \"no-auth\"\n              }\n            ]\n          }\n        ]\n      },\n      \"extension\": {\n        \"com.inferno.resourceSelectionCriteria\": \"context.appointments.entry.resource\"\n      }\n    },\n    {\n      \"type\": \"update\",\n      \"description\": \"Scenario V2: add coverage information with an invalid covered code to an Appointment\",\n      \"resource\": {\n        \"resourceType\": \"Appointment\",\n        \"id\": \"scenario-v2-appointment\",\n        \"status\": \"proposed\",\n        \"serviceCategory\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/service-category\",\n                \"code\": \"17\",\n                \"display\": \"General Practice\"\n              }\n            ]\n          }\n        ],\n        \"serviceType\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/service-type\",\n                \"code\": \"124\",\n                \"display\": \"General Practice\"\n              }\n            ]\n          }\n        ],\n        \"specialty\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"http://snomed.info/sct\",\n                \"code\": \"394814009\",\n                \"display\": \"General practice (specialty)\"\n              }\n            ]\n          }\n        ],\n        \"appointmentType\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0276\",\n              \"code\": \"FOLLOWUP\",\n              \"display\": \"A follow up visit from a previous appointment\"\n            }\n          ]\n        },\n        \"reasonReference\": [\n          {\n            \"reference\": \"Condition/cond015a\",\n            \"display\": \"Heart problem\"\n          }\n        ],\n        \"priority\": 5,\n        \"description\": \"Scenario V2: Appointment whose coverage information has an invalid covered code\",\n        \"start\": \"<TIMESTAMP>\",\n        \"end\": \"<TIMESTAMP>\",\n        \"created\": \"2013-10-10\",\n        \"comment\": \"Further expand on the results of the MRI and determine the next actions that may be appropriate.\",\n        \"basedOn\": [\n          {\n            \"reference\": \"ServiceRequest/servreq-g0180-1\"\n          }\n        ],\n        \"participant\": [\n          {\n            \"actor\": {\n              \"reference\": \"Patient/pat015\"\n            },\n            \"required\": \"required\",\n            \"status\": \"accepted\"\n          },\n          {\n            \"type\": [\n              {\n                \"coding\": [\n                  {\n                    \"system\": \"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\n                    \"code\": \"ATND\"\n                  }\n                ]\n              }\n            ],\n            \"actor\": {\n              \"reference\": \"Practitioner/pra1234\"\n            },\n            \"required\": \"required\",\n            \"status\": \"accepted\"\n          },\n          {\n            \"actor\": {\n              \"reference\": \"Location/us-core-client-tests-location\",\n              \"display\": \"South Wing, second floor\"\n            },\n            \"required\": \"required\",\n            \"status\": \"accepted\"\n          }\n        ],\n        \"requestedPeriod\": [\n          {\n            \"start\": \"2020-11-01\",\n            \"end\": \"2020-12-15\"\n          }\n        ],\n        \"extension\": [\n          {\n            \"url\": \"http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-coverage-information\",\n            \"extension\": [\n              {\n                \"url\": \"covered\",\n                \"valueCode\": \"not-a-covered-code\"\n              },\n              {\n                \"url\": \"pa-needed\",\n                \"valueCode\": \"no-auth\"\n              },\n              {\n                \"url\": \"coverage\",\n                \"valueReference\": {\n                  \"reference\": \"Coverage/cov015\"\n                }\n              },\n              {\n                \"url\": \"date\",\n                \"valueDate\": \"2013-10-10\"\n              },\n              {\n                \"url\": \"coverage-assertion-id\",\n                \"valueString\": \"scenario-v2-assertion\"\n              }\n            ]\n          }\n        ]\n      }\n    }\n  ]\n}\n"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book-Group02-crd_v201_inferno_response_validation",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "appointment_book_custom_response_template",
+        "value": "{\n  \"cards\": [],\n  \"systemActions\": [\n    {\n      \"type\": \"update\",\n      \"description\": \"Scenario V1: add coverage information to each Appointment\",\n      \"resource\": {\n        \"extension\": [\n          {\n            \"url\": \"http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-coverage-information\",\n            \"extension\": [\n              {\n                \"url\": \"covered\",\n                \"valueCode\": \"covered\"\n              },\n              {\n                \"url\": \"pa-needed\",\n                \"valueCode\": \"no-auth\"\n              }\n            ]\n          }\n        ]\n      },\n      \"extension\": {\n        \"com.inferno.resourceSelectionCriteria\": \"context.appointments.entry.resource\"\n      }\n    },\n    {\n      \"type\": \"update\",\n      \"description\": \"Scenario V2: add coverage information with an invalid covered code to an Appointment\",\n      \"resource\": {\n        \"resourceType\": \"Appointment\",\n        \"id\": \"scenario-v2-appointment\",\n        \"status\": \"proposed\",\n        \"serviceCategory\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/service-category\",\n                \"code\": \"17\",\n                \"display\": \"General Practice\"\n              }\n            ]\n          }\n        ],\n        \"serviceType\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/service-type\",\n                \"code\": \"124\",\n                \"display\": \"General Practice\"\n              }\n            ]\n          }\n        ],\n        \"specialty\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"http://snomed.info/sct\",\n                \"code\": \"394814009\",\n                \"display\": \"General practice (specialty)\"\n              }\n            ]\n          }\n        ],\n        \"appointmentType\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0276\",\n              \"code\": \"FOLLOWUP\",\n              \"display\": \"A follow up visit from a previous appointment\"\n            }\n          ]\n        },\n        \"reasonReference\": [\n          {\n            \"reference\": \"Condition/cond015a\",\n            \"display\": \"Heart problem\"\n          }\n        ],\n        \"priority\": 5,\n        \"description\": \"Scenario V2: Appointment whose coverage information has an invalid covered code\",\n        \"start\": \"<TIMESTAMP>\",\n        \"end\": \"<TIMESTAMP>\",\n        \"created\": \"2013-10-10\",\n        \"comment\": \"Further expand on the results of the MRI and determine the next actions that may be appropriate.\",\n        \"basedOn\": [\n          {\n            \"reference\": \"ServiceRequest/servreq-g0180-1\"\n          }\n        ],\n        \"participant\": [\n          {\n            \"actor\": {\n              \"reference\": \"Patient/pat015\"\n            },\n            \"required\": \"required\",\n            \"status\": \"accepted\"\n          },\n          {\n            \"type\": [\n              {\n                \"coding\": [\n                  {\n                    \"system\": \"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\n                    \"code\": \"ATND\"\n                  }\n                ]\n              }\n            ],\n            \"actor\": {\n              \"reference\": \"Practitioner/pra1234\"\n            },\n            \"required\": \"required\",\n            \"status\": \"accepted\"\n          },\n          {\n            \"actor\": {\n              \"reference\": \"Location/us-core-client-tests-location\",\n              \"display\": \"South Wing, second floor\"\n            },\n            \"required\": \"required\",\n            \"status\": \"accepted\"\n          }\n        ],\n        \"requestedPeriod\": [\n          {\n            \"start\": \"2020-11-01\",\n            \"end\": \"2020-12-15\"\n          }\n        ],\n        \"extension\": [\n          {\n            \"url\": \"http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-coverage-information\",\n            \"extension\": [\n              {\n                \"url\": \"covered\",\n                \"valueCode\": \"not-a-covered-code\"\n              },\n              {\n                \"url\": \"pa-needed\",\n                \"valueCode\": \"no-auth\"\n              },\n              {\n                \"url\": \"coverage\",\n                \"valueReference\": {\n                  \"reference\": \"Coverage/cov015\"\n                }\n              },\n              {\n                \"url\": \"date\",\n                \"valueDate\": \"2013-10-10\"\n              },\n              {\n                \"url\": \"coverage-assertion-id\",\n                \"valueString\": \"scenario-v2-assertion\"\n              }\n            ]\n          }\n        ]\n      }\n    }\n  ]\n}\n"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book-Group02-crd_v201_card_display_attest_test",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "attest_false_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client/resume_fail?token=<RANDOM_64_CHAR_HEX>"
+      },
+      {
+        "name": "attest_true_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client/resume_pass?token=<RANDOM_64_CHAR_HEX>"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_group_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book-Group03",
+    "result": "fail",
+    "inputs": [
+      {
+        "name": "appointment_book_override_access_token"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book-Group03-crd_v201_hook_request_required_fields",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "contexts",
+        "value": "[{\"userId\":\"Practitioner/pra1234\",\"patientId\":\"pat015\",\"encounterId\":\"pat015-rad-encounter\",\"appointments\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"total\":1,\"entry\":[{\"resource\":{\"resourceType\":\"Appointment\",\"id\":\"124\",\"status\":\"proposed\",\"serviceCategory\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-category\",\"code\":\"17\",\"display\":\"General Practice\"}]}],\"serviceType\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-type\",\"code\":\"124\",\"display\":\"General Practice\"}]}],\"specialty\":[{\"coding\":[{\"system\":\"http://snomed.info/sct\",\"code\":\"394814009\",\"display\":\"General practice (specialty)\"}]}],\"appointmentType\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0276\",\"code\":\"FOLLOWUP\",\"display\":\"A follow up visit from a previous appointment\"}]},\"reasonReference\":[{\"reference\":\"Condition/cond015a\",\"display\":\"Heart problem\"}],\"priority\":5,\"description\":\"Discussion on the results of your recent MRI\",\"start\":\"<TIMESTAMP>\",\"end\":\"<TIMESTAMP>\",\"created\":\"2013-10-10\",\"comment\":\"Further expand on the results of the MRI and determine the next actions that may be appropriate.\",\"basedOn\":[{\"reference\":\"ServiceRequest/servreq-g0180-1\"}],\"participant\":[{\"actor\":{\"reference\":\"Patient/pat015\"},\"required\":\"required\",\"status\":\"accepted\"},{\"type\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\"code\":\"ATND\"}]}],\"actor\":{\"reference\":\"Practitioner/pra1234\"},\"required\":\"required\",\"status\":\"accepted\"},{\"actor\":{\"reference\":\"Location/us-core-client-tests-location\",\"display\":\"South Wing, second floor\"},\"required\":\"required\",\"status\":\"accepted\"}],\"requestedPeriod\":[{\"start\":\"2020-11-01\",\"end\":\"2020-12-15\"}],\"meta\":{\"source\":\"http://hl7.org/fhir/us/davinci-crd/scenario-unresolvable-uri\"}}}]}},{\"userId\":\"Practitioner/pra1234\",\"patientId\":\"pat015\",\"encounterId\":\"pat015-rad-encounter\",\"appointments\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"total\":1,\"entry\":[{\"resource\":{\"resourceType\":\"Appointment\",\"id\":\"124\",\"status\":\"proposed\",\"serviceCategory\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-category\",\"code\":\"17\",\"display\":\"General Practice\"}]}],\"serviceType\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-type\",\"code\":\"124\",\"display\":\"General Practice\"}]}],\"specialty\":[{\"coding\":[{\"system\":\"http://snomed.info/sct\",\"code\":\"394814009\",\"display\":\"General practice (specialty)\"}]}],\"appointmentType\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0276\",\"code\":\"FOLLOWUP\",\"display\":\"A follow up visit from a previous appointment\"}]},\"reasonReference\":[{\"reference\":\"Condition/cond015a\",\"display\":\"Heart problem\"}],\"priority\":5,\"description\":\"Discussion on the results of your recent MRI\",\"start\":\"<TIMESTAMP>\",\"end\":\"<TIMESTAMP>\",\"created\":\"2013-10-10\",\"comment\":\"Further expand on the results of the MRI and determine the next actions that may be appropriate.\",\"basedOn\":[{\"reference\":\"ServiceRequest/servreq-g0180-1\"}],\"participant\":[{\"actor\":{\"reference\":\"Patient/pat015\"},\"required\":\"required\",\"status\":\"accepted\"},{\"type\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\"code\":\"ATND\"}]}],\"actor\":{\"reference\":\"Practitioner/pra1234\"},\"required\":\"required\",\"status\":\"accepted\"},{\"actor\":{\"reference\":\"Location/us-core-client-tests-location\",\"display\":\"South Wing, second floor\"},\"required\":\"required\",\"status\":\"accepted\"}],\"requestedPeriod\":[{\"start\":\"2020-11-01\",\"end\":\"2020-12-15\"}],\"meta\":{\"source\":\"http://hl7.org/fhir/us/davinci-crd/scenario-unresolvable-uri\"}}}]}},{\"userId\":\"Practitioner/pra1234\",\"patientId\":\"pat015\",\"encounterId\":\"pat015-rad-encounter\",\"appointments\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"total\":1,\"entry\":[{\"resource\":{\"resourceType\":\"Appointment\",\"id\":\"124\",\"status\":\"proposed\",\"serviceCategory\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-category\",\"code\":\"17\",\"display\":\"General Practice\"}]}],\"serviceType\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-type\",\"code\":\"124\",\"display\":\"General Practice\"}]}],\"specialty\":[{\"coding\":[{\"system\":\"http://snomed.info/sct\",\"code\":\"394814009\",\"display\":\"General practice (specialty)\"}]}],\"appointmentType\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0276\",\"code\":\"FOLLOWUP\",\"display\":\"A follow up visit from a previous appointment\"}]},\"reasonReference\":[{\"reference\":\"Condition/cond015a\",\"display\":\"Heart problem\"}],\"priority\":5,\"description\":\"Discussion on the results of your recent MRI\",\"start\":\"<TIMESTAMP>\",\"end\":\"<TIMESTAMP>\",\"created\":\"2013-10-10\",\"comment\":\"Further expand on the results of the MRI and determine the next actions that may be appropriate.\",\"basedOn\":[{\"reference\":\"ServiceRequest/servreq-g0180-1\"}],\"participant\":[{\"actor\":{\"reference\":\"Patient/pat015\"},\"required\":\"required\",\"status\":\"accepted\"},{\"type\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\"code\":\"ATND\"}]}],\"actor\":{\"reference\":\"Practitioner/pra1234\"},\"required\":\"required\",\"status\":\"accepted\"},{\"actor\":{\"reference\":\"Location/us-core-client-tests-location\",\"display\":\"South Wing, second floor\"},\"required\":\"required\",\"status\":\"accepted\"}],\"requestedPeriod\":[{\"start\":\"2020-11-01\",\"end\":\"2020-12-15\"}],\"meta\":{\"source\":\"http://hl7.org/fhir/us/davinci-crd/scenario-unresolvable-uri\"}}}]},\"<RANDOM_KEY_PAIR>\"},{\"userId\":\"Practitioner/pra1234\",\"patientId\":\"pat015\",\"encounterId\":\"pat015-rad-encounter\",\"appointments\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"total\":1,\"entry\":[{\"resource\":{\"resourceType\":\"Appointment\",\"id\":\"124\",\"status\":\"proposed\",\"serviceCategory\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-category\",\"code\":\"17\",\"display\":\"General Practice\"}]}],\"serviceType\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-type\",\"code\":\"124\",\"display\":\"General Practice\"}]}],\"specialty\":[{\"coding\":[{\"system\":\"http://snomed.info/sct\",\"code\":\"394814009\",\"display\":\"General practice (specialty)\"}]}],\"appointmentType\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0276\",\"code\":\"FOLLOWUP\",\"display\":\"A follow up visit from a previous appointment\"}]},\"reasonReference\":[{\"reference\":\"Condition/cond015a\",\"display\":\"Heart problem\"}],\"priority\":5,\"description\":\"Discussion on the results of your recent MRI\",\"start\":\"<TIMESTAMP>\",\"end\":\"<TIMESTAMP>\",\"created\":\"2013-10-10\",\"comment\":\"Further expand on the results of the MRI and determine the next actions that may be appropriate.\",\"basedOn\":[{\"reference\":\"ServiceRequest/servreq-g0180-1\"}],\"participant\":[{\"actor\":{\"reference\":\"Patient/pat015\"},\"required\":\"required\",\"status\":\"accepted\"},{\"type\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\"code\":\"ATND\"}]}],\"actor\":{\"reference\":\"Practitioner/pra1234\"},\"required\":\"required\",\"status\":\"accepted\"},{\"actor\":{\"reference\":\"Location/us-core-client-tests-location\",\"display\":\"South Wing, second floor\"},\"required\":\"required\",\"status\":\"accepted\"}],\"requestedPeriod\":[{\"start\":\"2020-11-01\",\"end\":\"2020-12-15\"}],\"meta\":{\"source\":\"http://hl7.org/fhir/us/davinci-crd/scenario-unresolvable-uri\"}}}]}}]"
+      },
+      {
+        "name": "prefetches",
+        "value": "[{\"patient\":{\"resourceType\":\"Patient\",\"id\":\"pat015\",\"gender\":\"male\",\"birthDate\":\"2015-02-23\",\"address\":[{\"use\":\"home\",\"type\":\"both\",\"state\":\"NY\",\"city\":\"Buffalo\",\"postalCode\":\"14210\",\"line\":[\"202 Burlington Road\"]}],\"name\":[{\"use\":\"official\",\"family\":\"Oster\",\"given\":[\"William\",\"Hale\",\"Oster\"]}],\"telecom\":[{\"system\":\"phone\",\"value\":\"(781) 555-5555\",\"use\":\"home\",\"rank\":1},{\"system\":\"phone\",\"value\":\"(781) 555 5613\",\"use\":\"work\",\"rank\":2},{\"system\":\"phone\",\"value\":\"(781) 555 8834\",\"use\":\"old\",\"period\":{\"end\":\"2014\"}}],\"identifier\":[{\"use\":\"usual\",\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0203\",\"code\":\"MR\"}],\"text\":\"Medical Record Number\"},\"system\":\"http://hl7.org/fhir/sid/us-medicare\",\"value\":\"0M34355006FW\"}]},\"coverage\":{\"resourceType\":\"Bundle\",\"type\":\"searchset\",\"total\":1,\"link\":[{\"relation\":\"self\",\"url\":\"https://inferno.healthit.gov/reference-server/r4/Coverage?patient=pat015\"}],\"entry\":[{\"resource\":{\"resourceType\":\"Coverage\",\"id\":\"cov015\",\"subscriberId\":\"10A3D58WH456\",\"beneficiary\":{\"reference\":\"Patient/pat015\"},\"status\":\"active\",\"class\":[{\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/coverage-class\",\"code\":\"plan\"}]},\"value\":\"Medicare Part A\"}],\"payor\":[{\"reference\":\"Organization/org1234\"}]},\"search\":{\"mode\":\"match\"}}]}},{\"patient\":{\"resourceType\":\"Patient\",\"id\":\"pat015\",\"gender\":\"male\",\"birthDate\":\"2015-02-23\",\"address\":[{\"use\":\"home\",\"type\":\"both\",\"state\":\"NY\",\"city\":\"Buffalo\",\"postalCode\":\"14210\",\"line\":[\"202 Burlington Road\"]}],\"name\":[{\"use\":\"official\",\"family\":\"Oster\",\"given\":[\"William\",\"Hale\",\"Oster\"]}],\"telecom\":[{\"system\":\"phone\",\"value\":\"(781) 555-5555\",\"use\":\"home\",\"rank\":1},{\"system\":\"phone\",\"value\":\"(781) 555 5613\",\"use\":\"work\",\"rank\":2},{\"system\":\"phone\",\"value\":\"(781) 555 8834\",\"use\":\"old\",\"period\":{\"end\":\"2014\"}}],\"identifier\":[{\"use\":\"usual\",\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0203\",\"code\":\"MR\"}],\"text\":\"Medical Record Number\"},\"system\":\"http://hl7.org/fhir/sid/us-medicare\",\"value\":\"0M34355006FW\"}]},\"coverage\":{\"resourceType\":\"Bundle\",\"type\":\"searchset\",\"total\":1,\"link\":[{\"relation\":\"self\",\"url\":\"https://inferno.healthit.gov/reference-server/r4/Coverage?patient=pat015\"}],\"entry\":[{\"resource\":{\"resourceType\":\"Coverage\",\"id\":\"cov015\",\"subscriberId\":\"10A3D58WH456\",\"beneficiary\":{\"reference\":\"Patient/pat015\"},\"status\":\"active\",\"class\":[{\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/coverage-class\",\"code\":\"plan\"}]},\"value\":\"Medicare Part A\"}],\"payor\":[{\"reference\":\"Organization/org1234\"}]},\"search\":{\"mode\":\"match\"}}]}},{\"patient\":{\"resourceType\":\"Patient\",\"id\":\"pat015\",\"gender\":\"male\",\"birthDate\":\"2015-02-23\",\"address\":[{\"use\":\"home\",\"type\":\"both\",\"state\":\"NY\",\"city\":\"Buffalo\",\"postalCode\":\"14210\",\"line\":[\"202 Burlington Road\"]}],\"name\":[{\"use\":\"official\",\"family\":\"Oster\",\"given\":[\"William\",\"Hale\",\"Oster\"]}],\"telecom\":[{\"system\":\"phone\",\"value\":\"(781) 555-5555\",\"use\":\"home\",\"rank\":1},{\"system\":\"phone\",\"value\":\"(781) 555 5613\",\"use\":\"work\",\"rank\":2},{\"system\":\"phone\",\"value\":\"(781) 555 8834\",\"use\":\"old\",\"period\":{\"end\":\"2014\"}}],\"identifier\":[{\"use\":\"usual\",\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0203\",\"code\":\"MR\"}],\"text\":\"Medical Record Number\"},\"system\":\"http://hl7.org/fhir/sid/us-medicare\",\"value\":\"0M34355006FW\"}]},\"coverage\":{\"resourceType\":\"Bundle\",\"type\":\"searchset\",\"total\":1,\"link\":[{\"relation\":\"self\",\"url\":\"https://inferno.healthit.gov/reference-server/r4/Coverage?patient=pat015\"}],\"entry\":[{\"resource\":{\"resourceType\":\"Coverage\",\"id\":\"cov015\",\"subscriberId\":\"10A3D58WH456\",\"beneficiary\":{\"reference\":\"Patient/pat015\"},\"status\":\"active\",\"class\":[{\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/coverage-class\",\"code\":\"plan\"}]},\"value\":\"Medicare Part A\"}],\"payor\":[{\"reference\":\"Organization/org1234\"}]},\"search\":{\"mode\":\"match\"}}]}},{\"patient\":{\"resourceType\":\"Patient\",\"id\":\"pat015\",\"gender\":\"male\",\"birthDate\":\"2015-02-23\",\"address\":[{\"use\":\"home\",\"type\":\"both\",\"state\":\"NY\",\"city\":\"Buffalo\",\"postalCode\":\"14210\",\"line\":[\"202 Burlington Road\"]}],\"name\":[{\"use\":\"official\",\"family\":\"Oster\",\"given\":[\"William\",\"Hale\",\"Oster\"]}],\"telecom\":[{\"system\":\"phone\",\"value\":\"(781) 555-5555\",\"use\":\"home\",\"rank\":1},{\"system\":\"phone\",\"value\":\"(781) 555 5613\",\"use\":\"work\",\"rank\":2},{\"system\":\"phone\",\"value\":\"(781) 555 8834\",\"use\":\"old\",\"period\":{\"end\":\"2014\"}}],\"identifier\":[{\"use\":\"usual\",\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0203\",\"code\":\"MR\"}],\"text\":\"Medical Record Number\"},\"system\":\"http://hl7.org/fhir/sid/us-medicare\",\"value\":\"0M34355006FW\"}]},\"coverage\":{\"resourceType\":\"Bundle\",\"type\":\"searchset\",\"total\":1,\"link\":[{\"relation\":\"self\",\"url\":\"https://inferno.healthit.gov/reference-server/r4/Coverage?patient=pat015\"}],\"entry\":[{\"resource\":{\"resourceType\":\"Coverage\",\"id\":\"cov015\",\"subscriberId\":\"10A3D58WH456\",\"beneficiary\":{\"reference\":\"Patient/pat015\"},\"status\":\"active\",\"class\":[{\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/coverage-class\",\"code\":\"plan\"}]},\"value\":\"Medicare Part A\"}],\"payor\":[{\"reference\":\"Organization/org1234\"}]},\"search\":{\"mode\":\"match\"}}]}}]"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book-Group03-crd_v201_hook_request_optional_fields",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "appointment_book_client_access_token",
+        "value": "<JWT>"
+      },
+      {
+        "name": "appointment_book_client_fhir_server",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server/fhir"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book-Group03-crd_v201_hook_request_valid_context",
+    "result": "fail",
+    "result_message": "Context is not valid.",
+    "inputs": [
+      {
+        "name": "appointment_book_client_access_token",
+        "value": "<JWT>"
+      },
+      {
+        "name": "appointment_book_client_fhir_server",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server/fhir"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      },
+      {
+        "name": "contexts",
+        "value": "[{\"userId\":\"Practitioner/pra1234\",\"patientId\":\"pat015\",\"encounterId\":\"pat015-rad-encounter\",\"appointments\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"total\":1,\"entry\":[{\"resource\":{\"resourceType\":\"Appointment\",\"id\":\"124\",\"status\":\"proposed\",\"serviceCategory\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-category\",\"code\":\"17\",\"display\":\"General Practice\"}]}],\"serviceType\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-type\",\"code\":\"124\",\"display\":\"General Practice\"}]}],\"specialty\":[{\"coding\":[{\"system\":\"http://snomed.info/sct\",\"code\":\"394814009\",\"display\":\"General practice (specialty)\"}]}],\"appointmentType\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0276\",\"code\":\"FOLLOWUP\",\"display\":\"A follow up visit from a previous appointment\"}]},\"reasonReference\":[{\"reference\":\"Condition/cond015a\",\"display\":\"Heart problem\"}],\"priority\":5,\"description\":\"Discussion on the results of your recent MRI\",\"start\":\"<TIMESTAMP>\",\"end\":\"<TIMESTAMP>\",\"created\":\"2013-10-10\",\"comment\":\"Further expand on the results of the MRI and determine the next actions that may be appropriate.\",\"basedOn\":[{\"reference\":\"ServiceRequest/servreq-g0180-1\"}],\"participant\":[{\"actor\":{\"reference\":\"Patient/pat015\"},\"required\":\"required\",\"status\":\"accepted\"},{\"type\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\"code\":\"ATND\"}]}],\"actor\":{\"reference\":\"Practitioner/pra1234\"},\"required\":\"required\",\"status\":\"accepted\"},{\"actor\":{\"reference\":\"Location/us-core-client-tests-location\",\"display\":\"South Wing, second floor\"},\"required\":\"required\",\"status\":\"accepted\"}],\"requestedPeriod\":[{\"start\":\"2020-11-01\",\"end\":\"2020-12-15\"}],\"meta\":{\"source\":\"http://hl7.org/fhir/us/davinci-crd/scenario-unresolvable-uri\"}}}]}},{\"userId\":\"Practitioner/pra1234\",\"patientId\":\"pat015\",\"encounterId\":\"pat015-rad-encounter\",\"appointments\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"total\":1,\"entry\":[{\"resource\":{\"resourceType\":\"Appointment\",\"id\":\"124\",\"status\":\"proposed\",\"serviceCategory\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-category\",\"code\":\"17\",\"display\":\"General Practice\"}]}],\"serviceType\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-type\",\"code\":\"124\",\"display\":\"General Practice\"}]}],\"specialty\":[{\"coding\":[{\"system\":\"http://snomed.info/sct\",\"code\":\"394814009\",\"display\":\"General practice (specialty)\"}]}],\"appointmentType\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0276\",\"code\":\"FOLLOWUP\",\"display\":\"A follow up visit from a previous appointment\"}]},\"reasonReference\":[{\"reference\":\"Condition/cond015a\",\"display\":\"Heart problem\"}],\"priority\":5,\"description\":\"Discussion on the results of your recent MRI\",\"start\":\"<TIMESTAMP>\",\"end\":\"<TIMESTAMP>\",\"created\":\"2013-10-10\",\"comment\":\"Further expand on the results of the MRI and determine the next actions that may be appropriate.\",\"basedOn\":[{\"reference\":\"ServiceRequest/servreq-g0180-1\"}],\"participant\":[{\"actor\":{\"reference\":\"Patient/pat015\"},\"required\":\"required\",\"status\":\"accepted\"},{\"type\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\"code\":\"ATND\"}]}],\"actor\":{\"reference\":\"Practitioner/pra1234\"},\"required\":\"required\",\"status\":\"accepted\"},{\"actor\":{\"reference\":\"Location/us-core-client-tests-location\",\"display\":\"South Wing, second floor\"},\"required\":\"required\",\"status\":\"accepted\"}],\"requestedPeriod\":[{\"start\":\"2020-11-01\",\"end\":\"2020-12-15\"}],\"meta\":{\"source\":\"http://hl7.org/fhir/us/davinci-crd/scenario-unresolvable-uri\"}}}]}},{\"userId\":\"Practitioner/pra1234\",\"patientId\":\"pat015\",\"encounterId\":\"pat015-rad-encounter\",\"appointments\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"total\":1,\"entry\":[{\"resource\":{\"resourceType\":\"Appointment\",\"id\":\"124\",\"status\":\"proposed\",\"serviceCategory\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-category\",\"code\":\"17\",\"display\":\"General Practice\"}]}],\"serviceType\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-type\",\"code\":\"124\",\"display\":\"General Practice\"}]}],\"specialty\":[{\"coding\":[{\"system\":\"http://snomed.info/sct\",\"code\":\"394814009\",\"display\":\"General practice (specialty)\"}]}],\"appointmentType\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0276\",\"code\":\"FOLLOWUP\",\"display\":\"A follow up visit from a previous appointment\"}]},\"reasonReference\":[{\"reference\":\"Condition/cond015a\",\"display\":\"Heart problem\"}],\"priority\":5,\"description\":\"Discussion on the results of your recent MRI\",\"start\":\"<TIMESTAMP>\",\"end\":\"<TIMESTAMP>\",\"created\":\"2013-10-10\",\"comment\":\"Further expand on the results of the MRI and determine the next actions that may be appropriate.\",\"basedOn\":[{\"reference\":\"ServiceRequest/servreq-g0180-1\"}],\"participant\":[{\"actor\":{\"reference\":\"Patient/pat015\"},\"required\":\"required\",\"status\":\"accepted\"},{\"type\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\"code\":\"ATND\"}]}],\"actor\":{\"reference\":\"Practitioner/pra1234\"},\"required\":\"required\",\"status\":\"accepted\"},{\"actor\":{\"reference\":\"Location/us-core-client-tests-location\",\"display\":\"South Wing, second floor\"},\"required\":\"required\",\"status\":\"accepted\"}],\"requestedPeriod\":[{\"start\":\"2020-11-01\",\"end\":\"2020-12-15\"}],\"meta\":{\"source\":\"http://hl7.org/fhir/us/davinci-crd/scenario-unresolvable-uri\"}}}]},\"<RANDOM_KEY_PAIR>\"},{\"userId\":\"Practitioner/pra1234\",\"patientId\":\"pat015\",\"encounterId\":\"pat015-rad-encounter\",\"appointments\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"total\":1,\"entry\":[{\"resource\":{\"resourceType\":\"Appointment\",\"id\":\"124\",\"status\":\"proposed\",\"serviceCategory\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-category\",\"code\":\"17\",\"display\":\"General Practice\"}]}],\"serviceType\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-type\",\"code\":\"124\",\"display\":\"General Practice\"}]}],\"specialty\":[{\"coding\":[{\"system\":\"http://snomed.info/sct\",\"code\":\"394814009\",\"display\":\"General practice (specialty)\"}]}],\"appointmentType\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0276\",\"code\":\"FOLLOWUP\",\"display\":\"A follow up visit from a previous appointment\"}]},\"reasonReference\":[{\"reference\":\"Condition/cond015a\",\"display\":\"Heart problem\"}],\"priority\":5,\"description\":\"Discussion on the results of your recent MRI\",\"start\":\"<TIMESTAMP>\",\"end\":\"<TIMESTAMP>\",\"created\":\"2013-10-10\",\"comment\":\"Further expand on the results of the MRI and determine the next actions that may be appropriate.\",\"basedOn\":[{\"reference\":\"ServiceRequest/servreq-g0180-1\"}],\"participant\":[{\"actor\":{\"reference\":\"Patient/pat015\"},\"required\":\"required\",\"status\":\"accepted\"},{\"type\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\"code\":\"ATND\"}]}],\"actor\":{\"reference\":\"Practitioner/pra1234\"},\"required\":\"required\",\"status\":\"accepted\"},{\"actor\":{\"reference\":\"Location/us-core-client-tests-location\",\"display\":\"South Wing, second floor\"},\"required\":\"required\",\"status\":\"accepted\"}],\"requestedPeriod\":[{\"start\":\"2020-11-01\",\"end\":\"2020-12-15\"}],\"meta\":{\"source\":\"http://hl7.org/fhir/us/davinci-crd/scenario-unresolvable-uri\"}}}]}}]"
+      }
+    ],
+    "messages": [
+      {
+        "type": "error",
+        "message": "Request 1: Unexpected response status when reading 'Encounter/pat015-rad-encounter': expected 200, but received 500"
+      },
+      {
+        "type": "error",
+        "message": "Request 1: Unexpected response status when reading 'Patient/pat015': expected 200, but received 500"
+      },
+      {
+        "type": "error",
+        "message": "Request 1: Unexpected response status when reading 'Practitioner/pra1234': expected 200, but received 500"
+      },
+      {
+        "type": "error",
+        "message": "Request 2: Unexpected response status when reading 'Encounter/pat015-rad-encounter': expected 200, but received 500"
+      },
+      {
+        "type": "error",
+        "message": "Request 2: Unexpected response status when reading 'Patient/pat015': expected 200, but received 500"
+      },
+      {
+        "type": "error",
+        "message": "Request 2: Unexpected response status when reading 'Practitioner/pra1234': expected 200, but received 500"
+      },
+      {
+        "type": "error",
+        "message": "Request 3: Unexpected response status when reading 'Encounter/pat015-rad-encounter': expected 200, but received 500"
+      },
+      {
+        "type": "error",
+        "message": "Request 3: Unexpected response status when reading 'Patient/pat015': expected 200, but received 500"
+      },
+      {
+        "type": "error",
+        "message": "Request 3: Unexpected response status when reading 'Practitioner/pra1234': expected 200, but received 500"
+      },
+      {
+        "type": "error",
+        "message": "Request 4: Unexpected response status when reading 'Encounter/pat015-rad-encounter': expected 200, but received 500"
+      },
+      {
+        "type": "error",
+        "message": "Request 4: Unexpected response status when reading 'Patient/pat015': expected 200, but received 500"
+      },
+      {
+        "type": "error",
+        "message": "Request 4: Unexpected response status when reading 'Practitioner/pra1234': expected 200, but received 500"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/124: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/124: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/124: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/124: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Encounter/pat015-rad-encounter",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Encounter/pat015-rad-encounter",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Encounter/pat015-rad-encounter",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Encounter/pat015-rad-encounter",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Patient/pat015",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Patient/pat015",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Patient/pat015",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Patient/pat015",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Practitioner/pra1234",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Practitioner/pra1234",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Practitioner/pra1234",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Practitioner/pra1234",
+        "status": 500
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book-Group03-crd_v201_hook_request_valid_prefetch",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      },
+      {
+        "name": "contexts",
+        "value": "[{\"userId\":\"Practitioner/pra1234\",\"patientId\":\"pat015\",\"encounterId\":\"pat015-rad-encounter\",\"appointments\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"total\":1,\"entry\":[{\"resource\":{\"resourceType\":\"Appointment\",\"id\":\"124\",\"status\":\"proposed\",\"serviceCategory\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-category\",\"code\":\"17\",\"display\":\"General Practice\"}]}],\"serviceType\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-type\",\"code\":\"124\",\"display\":\"General Practice\"}]}],\"specialty\":[{\"coding\":[{\"system\":\"http://snomed.info/sct\",\"code\":\"394814009\",\"display\":\"General practice (specialty)\"}]}],\"appointmentType\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0276\",\"code\":\"FOLLOWUP\",\"display\":\"A follow up visit from a previous appointment\"}]},\"reasonReference\":[{\"reference\":\"Condition/cond015a\",\"display\":\"Heart problem\"}],\"priority\":5,\"description\":\"Discussion on the results of your recent MRI\",\"start\":\"<TIMESTAMP>\",\"end\":\"<TIMESTAMP>\",\"created\":\"2013-10-10\",\"comment\":\"Further expand on the results of the MRI and determine the next actions that may be appropriate.\",\"basedOn\":[{\"reference\":\"ServiceRequest/servreq-g0180-1\"}],\"participant\":[{\"actor\":{\"reference\":\"Patient/pat015\"},\"required\":\"required\",\"status\":\"accepted\"},{\"type\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\"code\":\"ATND\"}]}],\"actor\":{\"reference\":\"Practitioner/pra1234\"},\"required\":\"required\",\"status\":\"accepted\"},{\"actor\":{\"reference\":\"Location/us-core-client-tests-location\",\"display\":\"South Wing, second floor\"},\"required\":\"required\",\"status\":\"accepted\"}],\"requestedPeriod\":[{\"start\":\"2020-11-01\",\"end\":\"2020-12-15\"}],\"meta\":{\"source\":\"http://hl7.org/fhir/us/davinci-crd/scenario-unresolvable-uri\"}}}]}},{\"userId\":\"Practitioner/pra1234\",\"patientId\":\"pat015\",\"encounterId\":\"pat015-rad-encounter\",\"appointments\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"total\":1,\"entry\":[{\"resource\":{\"resourceType\":\"Appointment\",\"id\":\"124\",\"status\":\"proposed\",\"serviceCategory\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-category\",\"code\":\"17\",\"display\":\"General Practice\"}]}],\"serviceType\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-type\",\"code\":\"124\",\"display\":\"General Practice\"}]}],\"specialty\":[{\"coding\":[{\"system\":\"http://snomed.info/sct\",\"code\":\"394814009\",\"display\":\"General practice (specialty)\"}]}],\"appointmentType\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0276\",\"code\":\"FOLLOWUP\",\"display\":\"A follow up visit from a previous appointment\"}]},\"reasonReference\":[{\"reference\":\"Condition/cond015a\",\"display\":\"Heart problem\"}],\"priority\":5,\"description\":\"Discussion on the results of your recent MRI\",\"start\":\"<TIMESTAMP>\",\"end\":\"<TIMESTAMP>\",\"created\":\"2013-10-10\",\"comment\":\"Further expand on the results of the MRI and determine the next actions that may be appropriate.\",\"basedOn\":[{\"reference\":\"ServiceRequest/servreq-g0180-1\"}],\"participant\":[{\"actor\":{\"reference\":\"Patient/pat015\"},\"required\":\"required\",\"status\":\"accepted\"},{\"type\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\"code\":\"ATND\"}]}],\"actor\":{\"reference\":\"Practitioner/pra1234\"},\"required\":\"required\",\"status\":\"accepted\"},{\"actor\":{\"reference\":\"Location/us-core-client-tests-location\",\"display\":\"South Wing, second floor\"},\"required\":\"required\",\"status\":\"accepted\"}],\"requestedPeriod\":[{\"start\":\"2020-11-01\",\"end\":\"2020-12-15\"}],\"meta\":{\"source\":\"http://hl7.org/fhir/us/davinci-crd/scenario-unresolvable-uri\"}}}]}},{\"userId\":\"Practitioner/pra1234\",\"patientId\":\"pat015\",\"encounterId\":\"pat015-rad-encounter\",\"appointments\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"total\":1,\"entry\":[{\"resource\":{\"resourceType\":\"Appointment\",\"id\":\"124\",\"status\":\"proposed\",\"serviceCategory\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-category\",\"code\":\"17\",\"display\":\"General Practice\"}]}],\"serviceType\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-type\",\"code\":\"124\",\"display\":\"General Practice\"}]}],\"specialty\":[{\"coding\":[{\"system\":\"http://snomed.info/sct\",\"code\":\"394814009\",\"display\":\"General practice (specialty)\"}]}],\"appointmentType\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0276\",\"code\":\"FOLLOWUP\",\"display\":\"A follow up visit from a previous appointment\"}]},\"reasonReference\":[{\"reference\":\"Condition/cond015a\",\"display\":\"Heart problem\"}],\"priority\":5,\"description\":\"Discussion on the results of your recent MRI\",\"start\":\"<TIMESTAMP>\",\"end\":\"<TIMESTAMP>\",\"created\":\"2013-10-10\",\"comment\":\"Further expand on the results of the MRI and determine the next actions that may be appropriate.\",\"basedOn\":[{\"reference\":\"ServiceRequest/servreq-g0180-1\"}],\"participant\":[{\"actor\":{\"reference\":\"Patient/pat015\"},\"required\":\"required\",\"status\":\"accepted\"},{\"type\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\"code\":\"ATND\"}]}],\"actor\":{\"reference\":\"Practitioner/pra1234\"},\"required\":\"required\",\"status\":\"accepted\"},{\"actor\":{\"reference\":\"Location/us-core-client-tests-location\",\"display\":\"South Wing, second floor\"},\"required\":\"required\",\"status\":\"accepted\"}],\"requestedPeriod\":[{\"start\":\"2020-11-01\",\"end\":\"2020-12-15\"}],\"meta\":{\"source\":\"http://hl7.org/fhir/us/davinci-crd/scenario-unresolvable-uri\"}}}]},\"<RANDOM_KEY_PAIR>\"},{\"userId\":\"Practitioner/pra1234\",\"patientId\":\"pat015\",\"encounterId\":\"pat015-rad-encounter\",\"appointments\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"total\":1,\"entry\":[{\"resource\":{\"resourceType\":\"Appointment\",\"id\":\"124\",\"status\":\"proposed\",\"serviceCategory\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-category\",\"code\":\"17\",\"display\":\"General Practice\"}]}],\"serviceType\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/service-type\",\"code\":\"124\",\"display\":\"General Practice\"}]}],\"specialty\":[{\"coding\":[{\"system\":\"http://snomed.info/sct\",\"code\":\"394814009\",\"display\":\"General practice (specialty)\"}]}],\"appointmentType\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0276\",\"code\":\"FOLLOWUP\",\"display\":\"A follow up visit from a previous appointment\"}]},\"reasonReference\":[{\"reference\":\"Condition/cond015a\",\"display\":\"Heart problem\"}],\"priority\":5,\"description\":\"Discussion on the results of your recent MRI\",\"start\":\"<TIMESTAMP>\",\"end\":\"<TIMESTAMP>\",\"created\":\"2013-10-10\",\"comment\":\"Further expand on the results of the MRI and determine the next actions that may be appropriate.\",\"basedOn\":[{\"reference\":\"ServiceRequest/servreq-g0180-1\"}],\"participant\":[{\"actor\":{\"reference\":\"Patient/pat015\"},\"required\":\"required\",\"status\":\"accepted\"},{\"type\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\"code\":\"ATND\"}]}],\"actor\":{\"reference\":\"Practitioner/pra1234\"},\"required\":\"required\",\"status\":\"accepted\"},{\"actor\":{\"reference\":\"Location/us-core-client-tests-location\",\"display\":\"South Wing, second floor\"},\"required\":\"required\",\"status\":\"accepted\"}],\"requestedPeriod\":[{\"start\":\"2020-11-01\",\"end\":\"2020-12-15\"}],\"meta\":{\"source\":\"http://hl7.org/fhir/us/davinci-crd/scenario-unresolvable-uri\"}}}]}}]"
+      },
+      {
+        "name": "prefetches",
+        "value": "[{\"patient\":{\"resourceType\":\"Patient\",\"id\":\"pat015\",\"gender\":\"male\",\"birthDate\":\"2015-02-23\",\"address\":[{\"use\":\"home\",\"type\":\"both\",\"state\":\"NY\",\"city\":\"Buffalo\",\"postalCode\":\"14210\",\"line\":[\"202 Burlington Road\"]}],\"name\":[{\"use\":\"official\",\"family\":\"Oster\",\"given\":[\"William\",\"Hale\",\"Oster\"]}],\"telecom\":[{\"system\":\"phone\",\"value\":\"(781) 555-5555\",\"use\":\"home\",\"rank\":1},{\"system\":\"phone\",\"value\":\"(781) 555 5613\",\"use\":\"work\",\"rank\":2},{\"system\":\"phone\",\"value\":\"(781) 555 8834\",\"use\":\"old\",\"period\":{\"end\":\"2014\"}}],\"identifier\":[{\"use\":\"usual\",\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0203\",\"code\":\"MR\"}],\"text\":\"Medical Record Number\"},\"system\":\"http://hl7.org/fhir/sid/us-medicare\",\"value\":\"0M34355006FW\"}]},\"coverage\":{\"resourceType\":\"Bundle\",\"type\":\"searchset\",\"total\":1,\"link\":[{\"relation\":\"self\",\"url\":\"https://inferno.healthit.gov/reference-server/r4/Coverage?patient=pat015\"}],\"entry\":[{\"resource\":{\"resourceType\":\"Coverage\",\"id\":\"cov015\",\"subscriberId\":\"10A3D58WH456\",\"beneficiary\":{\"reference\":\"Patient/pat015\"},\"status\":\"active\",\"class\":[{\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/coverage-class\",\"code\":\"plan\"}]},\"value\":\"Medicare Part A\"}],\"payor\":[{\"reference\":\"Organization/org1234\"}]},\"search\":{\"mode\":\"match\"}}]}},{\"patient\":{\"resourceType\":\"Patient\",\"id\":\"pat015\",\"gender\":\"male\",\"birthDate\":\"2015-02-23\",\"address\":[{\"use\":\"home\",\"type\":\"both\",\"state\":\"NY\",\"city\":\"Buffalo\",\"postalCode\":\"14210\",\"line\":[\"202 Burlington Road\"]}],\"name\":[{\"use\":\"official\",\"family\":\"Oster\",\"given\":[\"William\",\"Hale\",\"Oster\"]}],\"telecom\":[{\"system\":\"phone\",\"value\":\"(781) 555-5555\",\"use\":\"home\",\"rank\":1},{\"system\":\"phone\",\"value\":\"(781) 555 5613\",\"use\":\"work\",\"rank\":2},{\"system\":\"phone\",\"value\":\"(781) 555 8834\",\"use\":\"old\",\"period\":{\"end\":\"2014\"}}],\"identifier\":[{\"use\":\"usual\",\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0203\",\"code\":\"MR\"}],\"text\":\"Medical Record Number\"},\"system\":\"http://hl7.org/fhir/sid/us-medicare\",\"value\":\"0M34355006FW\"}]},\"coverage\":{\"resourceType\":\"Bundle\",\"type\":\"searchset\",\"total\":1,\"link\":[{\"relation\":\"self\",\"url\":\"https://inferno.healthit.gov/reference-server/r4/Coverage?patient=pat015\"}],\"entry\":[{\"resource\":{\"resourceType\":\"Coverage\",\"id\":\"cov015\",\"subscriberId\":\"10A3D58WH456\",\"beneficiary\":{\"reference\":\"Patient/pat015\"},\"status\":\"active\",\"class\":[{\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/coverage-class\",\"code\":\"plan\"}]},\"value\":\"Medicare Part A\"}],\"payor\":[{\"reference\":\"Organization/org1234\"}]},\"search\":{\"mode\":\"match\"}}]}},{\"patient\":{\"resourceType\":\"Patient\",\"id\":\"pat015\",\"gender\":\"male\",\"birthDate\":\"2015-02-23\",\"address\":[{\"use\":\"home\",\"type\":\"both\",\"state\":\"NY\",\"city\":\"Buffalo\",\"postalCode\":\"14210\",\"line\":[\"202 Burlington Road\"]}],\"name\":[{\"use\":\"official\",\"family\":\"Oster\",\"given\":[\"William\",\"Hale\",\"Oster\"]}],\"telecom\":[{\"system\":\"phone\",\"value\":\"(781) 555-5555\",\"use\":\"home\",\"rank\":1},{\"system\":\"phone\",\"value\":\"(781) 555 5613\",\"use\":\"work\",\"rank\":2},{\"system\":\"phone\",\"value\":\"(781) 555 8834\",\"use\":\"old\",\"period\":{\"end\":\"2014\"}}],\"identifier\":[{\"use\":\"usual\",\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0203\",\"code\":\"MR\"}],\"text\":\"Medical Record Number\"},\"system\":\"http://hl7.org/fhir/sid/us-medicare\",\"value\":\"0M34355006FW\"}]},\"coverage\":{\"resourceType\":\"Bundle\",\"type\":\"searchset\",\"total\":1,\"link\":[{\"relation\":\"self\",\"url\":\"https://inferno.healthit.gov/reference-server/r4/Coverage?patient=pat015\"}],\"entry\":[{\"resource\":{\"resourceType\":\"Coverage\",\"id\":\"cov015\",\"subscriberId\":\"10A3D58WH456\",\"beneficiary\":{\"reference\":\"Patient/pat015\"},\"status\":\"active\",\"class\":[{\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/coverage-class\",\"code\":\"plan\"}]},\"value\":\"Medicare Part A\"}],\"payor\":[{\"reference\":\"Organization/org1234\"}]},\"search\":{\"mode\":\"match\"}}]}},{\"patient\":{\"resourceType\":\"Patient\",\"id\":\"pat015\",\"gender\":\"male\",\"birthDate\":\"2015-02-23\",\"address\":[{\"use\":\"home\",\"type\":\"both\",\"state\":\"NY\",\"city\":\"Buffalo\",\"postalCode\":\"14210\",\"line\":[\"202 Burlington Road\"]}],\"name\":[{\"use\":\"official\",\"family\":\"Oster\",\"given\":[\"William\",\"Hale\",\"Oster\"]}],\"telecom\":[{\"system\":\"phone\",\"value\":\"(781) 555-5555\",\"use\":\"home\",\"rank\":1},{\"system\":\"phone\",\"value\":\"(781) 555 5613\",\"use\":\"work\",\"rank\":2},{\"system\":\"phone\",\"value\":\"(781) 555 8834\",\"use\":\"old\",\"period\":{\"end\":\"2014\"}}],\"identifier\":[{\"use\":\"usual\",\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0203\",\"code\":\"MR\"}],\"text\":\"Medical Record Number\"},\"system\":\"http://hl7.org/fhir/sid/us-medicare\",\"value\":\"0M34355006FW\"}]},\"coverage\":{\"resourceType\":\"Bundle\",\"type\":\"searchset\",\"total\":1,\"link\":[{\"relation\":\"self\",\"url\":\"https://inferno.healthit.gov/reference-server/r4/Coverage?patient=pat015\"}],\"entry\":[{\"resource\":{\"resourceType\":\"Coverage\",\"id\":\"cov015\",\"subscriberId\":\"10A3D58WH456\",\"beneficiary\":{\"reference\":\"Patient/pat015\"},\"status\":\"active\",\"class\":[{\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/coverage-class\",\"code\":\"plan\"}]},\"value\":\"Medicare Part A\"}],\"payor\":[{\"reference\":\"Organization/org1234\"}]},\"search\":{\"mode\":\"match\"}}]}}]"
+      }
+    ],
+    "messages": [
+      {
+        "type": "warning",
+        "message": "Coverage/cov015: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Coverage/cov015: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Coverage/cov015: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Coverage/cov015: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Patient/pat015: Patient: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Patient/pat015: Patient: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Patient/pat015: Patient: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Patient/pat015: Patient: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book-Group03-crd_v201_hook_request_fetched_data",
+    "result": "fail",
+    "result_message": "Inferno could not fetch some required data during the hook invocations.",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      }
+    ],
+    "messages": [
+      {
+        "type": "error",
+        "message": "Failed to read reference `Encounter/pat015-rad-encounter` for hook instance `<UUID>`."
+      },
+      {
+        "type": "error",
+        "message": "Failed to read reference `Encounter/pat015-rad-encounter` for hook instance `<UUID>`."
+      },
+      {
+        "type": "error",
+        "message": "Failed to read reference `Encounter/pat015-rad-encounter` for hook instance `<UUID>`."
+      },
+      {
+        "type": "error",
+        "message": "Failed to read reference `Encounter/pat015-rad-encounter` for hook instance `<UUID>`."
+      },
+      {
+        "type": "error",
+        "message": "Failed to read reference `Location/us-core-client-tests-location` for hook instance `<UUID>`."
+      },
+      {
+        "type": "error",
+        "message": "Failed to read reference `Location/us-core-client-tests-location` for hook instance `<UUID>`."
+      },
+      {
+        "type": "error",
+        "message": "Failed to read reference `Location/us-core-client-tests-location` for hook instance `<UUID>`."
+      },
+      {
+        "type": "error",
+        "message": "Failed to read reference `Location/us-core-client-tests-location` for hook instance `<UUID>`."
+      },
+      {
+        "type": "error",
+        "message": "Failed to read reference `Practitioner/pra1234` for hook instance `<UUID>`."
+      },
+      {
+        "type": "error",
+        "message": "Failed to read reference `Practitioner/pra1234` for hook instance `<UUID>`."
+      },
+      {
+        "type": "error",
+        "message": "Failed to read reference `Practitioner/pra1234` for hook instance `<UUID>`."
+      },
+      {
+        "type": "error",
+        "message": "Failed to read reference `Practitioner/pra1234` for hook instance `<UUID>`."
+      },
+      {
+        "type": "error",
+        "message": "Failed to read reference `ServiceRequest/servreq-g0180-1` for hook instance `<UUID>`."
+      },
+      {
+        "type": "error",
+        "message": "Failed to read reference `ServiceRequest/servreq-g0180-1` for hook instance `<UUID>`."
+      },
+      {
+        "type": "error",
+        "message": "Failed to read reference `ServiceRequest/servreq-g0180-1` for hook instance `<UUID>`."
+      },
+      {
+        "type": "error",
+        "message": "Failed to read reference `ServiceRequest/servreq-g0180-1` for hook instance `<UUID>`."
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Encounter/pat015-rad-encounter",
+        "status": 404
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Encounter/pat015-rad-encounter",
+        "status": 404
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Encounter/pat015-rad-encounter",
+        "status": 404
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Encounter/pat015-rad-encounter",
+        "status": 404
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Location/us-core-client-tests-location",
+        "status": 404
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Location/us-core-client-tests-location",
+        "status": 404
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Location/us-core-client-tests-location",
+        "status": 404
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Location/us-core-client-tests-location",
+        "status": 404
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Practitioner/pra1234",
+        "status": 404
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Practitioner/pra1234",
+        "status": 404
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Practitioner/pra1234",
+        "status": 404
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Practitioner/pra1234",
+        "status": 404
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/ServiceRequest/servreq-g0180-1",
+        "status": 404
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/ServiceRequest/servreq-g0180-1",
+        "status": 404
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/ServiceRequest/servreq-g0180-1",
+        "status": 404
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/ServiceRequest/servreq-g0180-1",
+        "status": 404
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book-Group03-crd_v201_hook_request_prefetch_equals_queried",
+    "result": "fail",
+    "result_message": "Prefetched data does not match the requested queries.",
+    "inputs": [
+      {
+        "name": "appointment_book_client_access_token",
+        "value": "<JWT>"
+      },
+      {
+        "name": "appointment_book_client_fhir_server",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server/fhir"
+      },
+      {
+        "name": "appointment_book_override_access_token"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      }
+    ],
+    "messages": [
+      {
+        "type": "error",
+        "message": "Request 1: Prefetched data `coverage` was different than data returned from requested query `Coverage?patient=pat015&status=active`."
+      },
+      {
+        "type": "error",
+        "message": "Request 1: Prefetched data `patient` was different than data returned from requested query `Patient/pat015`."
+      },
+      {
+        "type": "error",
+        "message": "Request 2: Prefetched data `coverage` was different than data returned from requested query `Coverage?patient=pat015&status=active`."
+      },
+      {
+        "type": "error",
+        "message": "Request 2: Prefetched data `patient` was different than data returned from requested query `Patient/pat015`."
+      },
+      {
+        "type": "error",
+        "message": "Request 3: Prefetched data `coverage` was different than data returned from requested query `Coverage?patient=pat015&status=active`."
+      },
+      {
+        "type": "error",
+        "message": "Request 3: Prefetched data `patient` was different than data returned from requested query `Patient/pat015`."
+      },
+      {
+        "type": "error",
+        "message": "Request 4: Prefetched data `coverage` was different than data returned from requested query `Coverage?patient=pat015&status=active`."
+      },
+      {
+        "type": "error",
+        "message": "Request 4: Prefetched data `patient` was different than data returned from requested query `Patient/pat015`."
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Coverage?patient=pat015&status=active",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Coverage?patient=pat015&status=active",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Coverage?patient=pat015&status=active",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Coverage?patient=pat015&status=active",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Patient/pat015",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Patient/pat015",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Patient/pat015",
+        "status": 500
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/fhir/Patient/pat015",
+        "status": 500
+      }
+    ]
+  },
+  {
+    "test_group_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book-Group04",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwk_set",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server/jwks.json"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book-Group04-crd_v201_decode_auth_token",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "appointment_book_auth_token_headers_json",
+        "value": "[\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server/jwks.json\\\"}\"]"
+      },
+      {
+        "name": "appointment_book_auth_token_payloads_json",
+        "value": "[\"{\\\"iss\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server\\\",\\\"aud\\\":\\\"<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service\\\",\\\"exp\\\":<EXP>,\\\"iat\\\":<IAT>,\\\"jti\\\":\\\"<RANDOM_64_CHAR_HEX>\\\"}\",\"{\\\"iss\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server\\\",\\\"aud\\\":\\\"<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service\\\",\\\"exp\\\":<EXP>,\\\"iat\\\":<IAT>,\\\"jti\\\":\\\"<RANDOM_64_CHAR_HEX>\\\"}\",\"{\\\"iss\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server\\\",\\\"aud\\\":\\\"<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service\\\",\\\"exp\\\":<EXP>,\\\"iat\\\":<IAT>,\\\"jti\\\":\\\"<RANDOM_64_CHAR_HEX>\\\"}\",\"{\\\"iss\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server\\\",\\\"aud\\\":\\\"<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service\\\",\\\"exp\\\":<EXP>,\\\"iat\\\":<IAT>,\\\"jti\\\":\\\"<RANDOM_64_CHAR_HEX>\\\"}\"]"
+      },
+      {
+        "name": "appointment_book_auth_tokens",
+        "value": "[\"<JWT>\",\"<JWT>\",\"<JWT>\",\"<JWT>\"]"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book-Group04-crd_v201_retrieve_jwks",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "appointment_book_auth_token_headers_json",
+        "value": "[\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server/jwks.json\\\"}\"]"
+      },
+      {
+        "name": "cds_jwk_set",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server/jwks.json"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "appointment_book_crd_jwks_json",
+        "value": "[\"{\\n  \\\"keys\\\": [\\n    {\\n      \\\"kty\\\": \\\"EC\\\",\\n      \\\"crv\\\": \\\"P-384\\\",\\n      \\\"x\\\": \\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\n      \\\"y\\\": \\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\n      \\\"use\\\": \\\"sig\\\",\\n      \\\"key_ops\\\": [\\n        \\\"verify\\\"\\n      ],\\n      \\\"ext\\\": true,\\n      \\\"kid\\\": \\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\n      \\\"alg\\\": \\\"ES384\\\"\\n    },\\n    {\\n      \\\"kty\\\": \\\"RSA\\\",\\n      \\\"alg\\\": \\\"RS384\\\",\\n      \\\"n\\\": \\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\n      \\\"e\\\": \\\"AQAB\\\",\\n      \\\"use\\\": \\\"sig\\\",\\n      \\\"key_ops\\\": [\\n        \\\"verify\\\"\\n      ],\\n      \\\"ext\\\": true,\\n      \\\"kid\\\": \\\"b41528b6f37a9500edb8a905a595bdd7\\\"\\n    }\\n  ]\\n}\",\"{\\n  \\\"keys\\\": [\\n    {\\n      \\\"kty\\\": \\\"EC\\\",\\n      \\\"crv\\\": \\\"P-384\\\",\\n      \\\"x\\\": \\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\n      \\\"y\\\": \\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\n      \\\"use\\\": \\\"sig\\\",\\n      \\\"key_ops\\\": [\\n        \\\"verify\\\"\\n      ],\\n      \\\"ext\\\": true,\\n      \\\"kid\\\": \\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\n      \\\"alg\\\": \\\"ES384\\\"\\n    },\\n    {\\n      \\\"kty\\\": \\\"RSA\\\",\\n      \\\"alg\\\": \\\"RS384\\\",\\n      \\\"n\\\": \\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\n      \\\"e\\\": \\\"AQAB\\\",\\n      \\\"use\\\": \\\"sig\\\",\\n      \\\"key_ops\\\": [\\n        \\\"verify\\\"\\n      ],\\n      \\\"ext\\\": true,\\n      \\\"kid\\\": \\\"b41528b6f37a9500edb8a905a595bdd7\\\"\\n    }\\n  ]\\n}\",\"{\\n  \\\"keys\\\": [\\n    {\\n      \\\"kty\\\": \\\"EC\\\",\\n      \\\"crv\\\": \\\"P-384\\\",\\n      \\\"x\\\": \\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\n      \\\"y\\\": \\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\n      \\\"use\\\": \\\"sig\\\",\\n      \\\"key_ops\\\": [\\n        \\\"verify\\\"\\n      ],\\n      \\\"ext\\\": true,\\n      \\\"kid\\\": \\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\n      \\\"alg\\\": \\\"ES384\\\"\\n    },\\n    {\\n      \\\"kty\\\": \\\"RSA\\\",\\n      \\\"alg\\\": \\\"RS384\\\",\\n      \\\"n\\\": \\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\n      \\\"e\\\": \\\"AQAB\\\",\\n      \\\"use\\\": \\\"sig\\\",\\n      \\\"key_ops\\\": [\\n        \\\"verify\\\"\\n      ],\\n      \\\"ext\\\": true,\\n      \\\"kid\\\": \\\"b41528b6f37a9500edb8a905a595bdd7\\\"\\n    }\\n  ]\\n}\",\"{\\n  \\\"keys\\\": [\\n    {\\n      \\\"kty\\\": \\\"EC\\\",\\n      \\\"crv\\\": \\\"P-384\\\",\\n      \\\"x\\\": \\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\n      \\\"y\\\": \\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\n      \\\"use\\\": \\\"sig\\\",\\n      \\\"key_ops\\\": [\\n        \\\"verify\\\"\\n      ],\\n      \\\"ext\\\": true,\\n      \\\"kid\\\": \\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\n      \\\"alg\\\": \\\"ES384\\\"\\n    },\\n    {\\n      \\\"kty\\\": \\\"RSA\\\",\\n      \\\"alg\\\": \\\"RS384\\\",\\n      \\\"n\\\": \\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\n      \\\"e\\\": \\\"AQAB\\\",\\n      \\\"use\\\": \\\"sig\\\",\\n      \\\"key_ops\\\": [\\n        \\\"verify\\\"\\n      ],\\n      \\\"ext\\\": true,\\n      \\\"kid\\\": \\\"b41528b6f37a9500edb8a905a595bdd7\\\"\\n    }\\n  ]\\n}\"]"
+      },
+      {
+        "name": "appointment_book_crd_jwks_keys_json",
+        "value": "[\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\"]"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/jwks.json",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/jwks.json",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/jwks.json",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server/jwks.json",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book-Group04-crd_v201_token_header",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "appointment_book_auth_token_headers_json",
+        "value": "[\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server/jwks.json\\\"}\"]"
+      },
+      {
+        "name": "appointment_book_crd_jwks_keys_json",
+        "value": "[\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\"]"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "appointment_book_auth_tokens_jwk_json",
+        "value": "[\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\"]"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client-crd_v201_client_hook_invocation-crd_v201_client_hooks-crd_v201_client_appointment_book-Group04-crd_v201_token_payload",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "appointment_book_auth_tokens",
+        "value": "[\"<JWT>\",\"<JWT>\",\"<JWT>\",\"<JWT>\"]"
+      },
+      {
+        "name": "appointment_book_auth_tokens_jwk_json",
+        "value": "[\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\"]"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  }
+]

@@ -79,10 +79,10 @@ module DaVinciCRDTestKit
       end
     end
 
-    # Every read carries the hook instance tag. Only reads made with the access token carry
-    # DATA_FETCH_TAG, since that tag is what shows the token gave access to the CRD client's data.
+    # Every read carries HOOK_DATA_FETCH_TAG and the hook instance tag. Only reads made with the access
+    # token carry DATA_FETCH_TAG, since that tag is what shows the token gave access to the CRD client's data.
     def fetch_tags(additional_tag, with_token:)
-      [(DATA_FETCH_TAG if with_token), hook_instance_data_fetch_tag, additional_tag].compact_blank
+      [(DATA_FETCH_TAG if with_token), HOOK_DATA_FETCH_TAG, hook_instance_data_fetch_tag, additional_tag].compact_blank
     end
 
     def fetched_references
@@ -229,7 +229,7 @@ module DaVinciCRDTestKit
       response = execute_request(query)
       return nil unless response.present?
 
-      persist_query_request(response, [DATA_FETCH_TAG, hook_instance_data_fetch_tag],
+      persist_query_request(response, fetch_tags(nil, with_token: true),
                             url: requested_url(query, fhir_server_connection))
       return nil unless response.status.to_s.starts_with?('2')
 

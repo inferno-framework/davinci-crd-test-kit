@@ -1,0 +1,2473 @@
+[
+  {
+    "test_group_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks",
+    "result": "fail"
+  },
+  {
+    "test_group_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign",
+    "result": "fail",
+    "inputs": [
+      {
+        "name": "cds_jwk_set",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      },
+      {
+        "name": "complete_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-complete-prefetch"
+      },
+      {
+        "name": "order_sign_custom_response_template",
+        "value": "<too large to compare>"
+      },
+      {
+        "name": "order_sign_response_approach",
+        "value": "custom"
+      },
+      {
+        "name": "order_sign_selected_response_types",
+        "value": "[\"external_reference\",\"instructions\",\"coverage_information\",\"request_form_completion\",\"create_update_coverage_info\",\"launch_smart_app\",\"propose_alternate_request\",\"companions_prerequisites\"]"
+      },
+      {
+        "name": "order_types_supported",
+        "value": "[\"CommunicationRequest\",\"DeviceRequest\",\"MedicationRequest\",\"NutritionOrder\",\"ServiceRequest\",\"VisionPrescription\"]"
+      },
+      {
+        "name": "subset_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-subset-prefetch"
+      }
+    ]
+  },
+  {
+    "test_group_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_interaction",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      },
+      {
+        "name": "complete_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-complete-prefetch"
+      },
+      {
+        "name": "order_sign_custom_response_template",
+        "value": "<too large to compare>"
+      },
+      {
+        "name": "order_sign_response_approach",
+        "value": "custom"
+      },
+      {
+        "name": "order_sign_selected_response_types",
+        "value": "[\"external_reference\",\"instructions\",\"coverage_information\",\"request_form_completion\",\"create_update_coverage_info\",\"launch_smart_app\",\"propose_alternate_request\",\"companions_prerequisites\"]"
+      },
+      {
+        "name": "subset_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-subset-prefetch"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_interaction-crd_v221_order_sign_request",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      },
+      {
+        "name": "complete_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-complete-prefetch"
+      },
+      {
+        "name": "order_sign_custom_response_template",
+        "value": "<too large to compare>"
+      },
+      {
+        "name": "order_sign_response_approach",
+        "value": "custom"
+      },
+      {
+        "name": "order_sign_selected_response_types",
+        "value": "[\"external_reference\",\"instructions\",\"coverage_information\",\"request_form_completion\",\"create_update_coverage_info\",\"launch_smart_app\",\"propose_alternate_request\",\"companions_prerequisites\"]"
+      },
+      {
+        "name": "subset_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-subset-prefetch"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "continuation_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/resume_pass?token=<INFERNO_BASE_URL>%2Fcustom%2Fcrd_server_v221"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_group_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_responses",
+    "result": "fail",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      },
+      {
+        "name": "order_sign_response_approach",
+        "value": "custom"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_responses-crd_v221_card_display_attest_test",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "attest_false_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/resume_fail?token=<RANDOM_64_CHAR_HEX>"
+      },
+      {
+        "name": "attest_true_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/resume_pass?token=<RANDOM_64_CHAR_HEX>"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_responses-crd_v221_inferno_response_validation",
+    "result": "fail",
+    "result_message": "Invalid Inferno custom built response(s). See Messages for details.",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      },
+      {
+        "name": "order_sign_response_approach",
+        "value": "custom"
+      }
+    ],
+    "messages": [
+      {
+        "type": "error",
+        "message": "Server response 1, card 10 (instructions): CDSHooksResponse.cards[0]: Unrecognized property 'scenarioUnknownElement'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 1, card 11 (instructions): CDSHooksResponse.cards[0].extension: The extension definition http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CDSHookServiceRequestExtensionRequestConfig|2.2.1 defines the contexts of use as element:CDSHooksRequest.extension, which does not match the location of use which is CDSHooksElement.extension,CDSHooksExtensions,CDSHooksResponse.cards.extension"
+      },
+      {
+        "type": "error",
+        "message": "Server response 1, card 2 (launch_smart_app): CDSHooksResponse.cards[0].suggestions[0]: CDSHooksResponse.cards.suggestions.actions: max allowed = 0, but found 1 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDHooksResponse-launchSMART|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 1, card 2 CDSHooksResponse.cards.suggestions: max allowed = 0, but found 1 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDHooksResponse-launchSMART|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 1, card 4 (request_form_completion):  suggestion 1, action 1 - Questionnaire must have an id."
+      },
+      {
+        "type": "error",
+        "message": "Server response 1, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.status: The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/request-status|4.0.1'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 1, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.status: The value provided ('not-a-status') was not found in the value set 'RequestStatus' (http://hl7.org/fhir/ValueSet/request-status|4.0.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/request-status|4.0.1'; The provided code '#not-a-status' was not found in the value set 'http://hl7.org/fhir/ValueSet/request-status|4.0.1')"
+      },
+      {
+        "type": "error",
+        "message": "Server response 1, card 8 (companions_prerequisites): suggestion 1, action 1 - ServiceRequest/scenario-r8-servicerequest: ServiceRequest: ServiceRequest.subject: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-servicerequest|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 1, card 9 (instructions): CDSHooksResponse.cards[0].extension: Unrecognized property 'org.example.scenario-note'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 1, systemAction 2 (create_update_coverage_info): CDSHooksResponse.systemActions[0].extension.davinci-crd.if-none-exist: Error parsing JSON: the primitive value must be a string"
+      },
+      {
+        "type": "error",
+        "message": "Server response 1, systemAction 4 (request_form_completion): Task: Task.status: The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/task-status|4.0.1'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 1, systemAction 4 (request_form_completion): Task: Task.status: The value provided ('not-a-status') was not found in the value set 'TaskStatus' (http://hl7.org/fhir/ValueSet/task-status|4.0.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/task-status|4.0.1'; The provided code '#not-a-status' was not found in the value set 'http://hl7.org/fhir/ValueSet/task-status|4.0.1')"
+      },
+      {
+        "type": "error",
+        "message": "Server response 1, systemAction 4 (request_form_completion): Task: Task.status: Value is 'not-a-status' but is fixed to 'ready' in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1#Task.status"
+      },
+      {
+        "type": "error",
+        "message": "Server response 1, systemAction 6 (coverage_information): ServiceRequest/scenario-q-servicerequest: ServiceRequest.extension[0].extension[0].value.ofType(code): The System URI could not be determined for the code 'not-a-code' in the ValueSet 'http://hl7.org/fhir/us/davinci-crd/ValueSet/coverageInfo|2.2.1'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 1, systemAction 6 (coverage_information): ServiceRequest/scenario-q-servicerequest: ServiceRequest.extension[0].extension[0].value.ofType(code): The value provided ('not-a-code') was not found in the value set 'CRD Coverage Information Covered Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/coverageInfo|2.2.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'not-a-code' in the ValueSet 'http://hl7.org/fhir/us/davinci-crd/ValueSet/coverageInfo|2.2.1'; The provided code '#not-a-code' was not found in the value set 'http://hl7.org/fhir/us/davinci-crd/ValueSet/coverageInfo|2.2.1')"
+      },
+      {
+        "type": "error",
+        "message": "Server response 2, card 10 (instructions): CDSHooksResponse.cards[0]: Unrecognized property 'scenarioUnknownElement'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 2, card 11 (instructions): CDSHooksResponse.cards[0].extension: The extension definition http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CDSHookServiceRequestExtensionRequestConfig|2.2.1 defines the contexts of use as element:CDSHooksRequest.extension, which does not match the location of use which is CDSHooksElement.extension,CDSHooksExtensions,CDSHooksResponse.cards.extension"
+      },
+      {
+        "type": "error",
+        "message": "Server response 2, card 2 (launch_smart_app): CDSHooksResponse.cards[0].suggestions[0]: CDSHooksResponse.cards.suggestions.actions: max allowed = 0, but found 1 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDHooksResponse-launchSMART|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 2, card 2 CDSHooksResponse.cards.suggestions: max allowed = 0, but found 1 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDHooksResponse-launchSMART|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 2, card 4 (request_form_completion):  suggestion 1, action 1 - Questionnaire must have an id."
+      },
+      {
+        "type": "error",
+        "message": "Server response 2, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.status: The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/request-status|4.0.1'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 2, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.status: The value provided ('not-a-status') was not found in the value set 'RequestStatus' (http://hl7.org/fhir/ValueSet/request-status|4.0.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/request-status|4.0.1'; The provided code '#not-a-status' was not found in the value set 'http://hl7.org/fhir/ValueSet/request-status|4.0.1')"
+      },
+      {
+        "type": "error",
+        "message": "Server response 2, card 8 (companions_prerequisites): suggestion 1, action 1 - ServiceRequest/scenario-r8-servicerequest: ServiceRequest: ServiceRequest.subject: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-servicerequest|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 2, card 9 (instructions): CDSHooksResponse.cards[0].extension: Unrecognized property 'org.example.scenario-note'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 2, systemAction 2 (create_update_coverage_info): CDSHooksResponse.systemActions[0].extension.davinci-crd.if-none-exist: Error parsing JSON: the primitive value must be a string"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, card 10 (instructions): CDSHooksResponse.cards[0]: Unrecognized property 'scenarioUnknownElement'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, card 11 (instructions): CDSHooksResponse.cards[0].extension: The extension definition http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CDSHookServiceRequestExtensionRequestConfig|2.2.1 defines the contexts of use as element:CDSHooksRequest.extension, which does not match the location of use which is CDSHooksElement.extension,CDSHooksExtensions,CDSHooksResponse.cards.extension"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, card 2 (launch_smart_app): CDSHooksResponse.cards[0].suggestions[0]: CDSHooksResponse.cards.suggestions.actions: max allowed = 0, but found 1 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDHooksResponse-launchSMART|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, card 2 CDSHooksResponse.cards.suggestions: max allowed = 0, but found 1 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDHooksResponse-launchSMART|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, card 4 (request_form_completion):  suggestion 1, action 1 - Questionnaire must have an id."
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.status: The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/request-status|4.0.1'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.status: The value provided ('not-a-status') was not found in the value set 'RequestStatus' (http://hl7.org/fhir/ValueSet/request-status|4.0.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/request-status|4.0.1'; The provided code '#not-a-status' was not found in the value set 'http://hl7.org/fhir/ValueSet/request-status|4.0.1')"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, card 8 (companions_prerequisites): suggestion 1, action 1 - ServiceRequest/scenario-r8-servicerequest: ServiceRequest: ServiceRequest.subject: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-servicerequest|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, card 9 (instructions): CDSHooksResponse.cards[0].extension: Unrecognized property 'org.example.scenario-note'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, systemAction 2 (create_update_coverage_info): CDSHooksResponse.systemActions[0].extension.davinci-crd.if-none-exist: Error parsing JSON: the primitive value must be a string"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, systemAction 4 (request_form_completion): Task: Task.status: The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/task-status|4.0.1'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, systemAction 4 (request_form_completion): Task: Task.status: The value provided ('not-a-status') was not found in the value set 'TaskStatus' (http://hl7.org/fhir/ValueSet/task-status|4.0.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/task-status|4.0.1'; The provided code '#not-a-status' was not found in the value set 'http://hl7.org/fhir/ValueSet/task-status|4.0.1')"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, systemAction 4 (request_form_completion): Task: Task.status: Value is 'not-a-status' but is fixed to 'ready' in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1#Task.status"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, systemAction 6 (coverage_information): ServiceRequest/scenario-q-servicerequest: ServiceRequest.extension[0].extension[0].value.ofType(code): The System URI could not be determined for the code 'not-a-code' in the ValueSet 'http://hl7.org/fhir/us/davinci-crd/ValueSet/coverageInfo|2.2.1'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, systemAction 6 (coverage_information): ServiceRequest/scenario-q-servicerequest: ServiceRequest.extension[0].extension[0].value.ofType(code): The value provided ('not-a-code') was not found in the value set 'CRD Coverage Information Covered Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/coverageInfo|2.2.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'not-a-code' in the ValueSet 'http://hl7.org/fhir/us/davinci-crd/ValueSet/coverageInfo|2.2.1'; The provided code '#not-a-code' was not found in the value set 'http://hl7.org/fhir/us/davinci-crd/ValueSet/coverageInfo|2.2.1')"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, card 10 (instructions): CDSHooksResponse.cards[0]: Unrecognized property 'scenarioUnknownElement'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, card 11 (instructions): CDSHooksResponse.cards[0].extension: The extension definition http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CDSHookServiceRequestExtensionRequestConfig|2.2.1 defines the contexts of use as element:CDSHooksRequest.extension, which does not match the location of use which is CDSHooksElement.extension,CDSHooksExtensions,CDSHooksResponse.cards.extension"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, card 2 (launch_smart_app): CDSHooksResponse.cards[0].suggestions[0]: CDSHooksResponse.cards.suggestions.actions: max allowed = 0, but found 1 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDHooksResponse-launchSMART|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, card 2 CDSHooksResponse.cards.suggestions: max allowed = 0, but found 1 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDHooksResponse-launchSMART|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, card 4 (request_form_completion):  suggestion 1, action 1 - Questionnaire must have an id."
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.status: The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/request-status|4.0.1'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.status: The value provided ('not-a-status') was not found in the value set 'RequestStatus' (http://hl7.org/fhir/ValueSet/request-status|4.0.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/request-status|4.0.1'; The provided code '#not-a-status' was not found in the value set 'http://hl7.org/fhir/ValueSet/request-status|4.0.1')"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, card 8 (companions_prerequisites): suggestion 1, action 1 - ServiceRequest/scenario-r8-servicerequest: ServiceRequest: ServiceRequest.subject: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-servicerequest|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, card 9 (instructions): CDSHooksResponse.cards[0].extension: Unrecognized property 'org.example.scenario-note'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, systemAction 2 (create_update_coverage_info): CDSHooksResponse.systemActions[0].extension.davinci-crd.if-none-exist: Error parsing JSON: the primitive value must be a string"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, systemAction 4 (request_form_completion): Task: Task.status: The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/task-status|4.0.1'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, systemAction 4 (request_form_completion): Task: Task.status: The value provided ('not-a-status') was not found in the value set 'TaskStatus' (http://hl7.org/fhir/ValueSet/task-status|4.0.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/task-status|4.0.1'; The provided code '#not-a-status' was not found in the value set 'http://hl7.org/fhir/ValueSet/task-status|4.0.1')"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, systemAction 4 (request_form_completion): Task: Task.status: Value is 'not-a-status' but is fixed to 'ready' in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1#Task.status"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, systemAction 6 (coverage_information): ServiceRequest/scenario-q-servicerequest: ServiceRequest.extension[0].extension[0].value.ofType(code): The System URI could not be determined for the code 'not-a-code' in the ValueSet 'http://hl7.org/fhir/us/davinci-crd/ValueSet/coverageInfo|2.2.1'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, systemAction 6 (coverage_information): ServiceRequest/scenario-q-servicerequest: ServiceRequest.extension[0].extension[0].value.ofType(code): The value provided ('not-a-code') was not found in the value set 'CRD Coverage Information Covered Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/coverageInfo|2.2.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'not-a-code' in the ValueSet 'http://hl7.org/fhir/us/davinci-crd/ValueSet/coverageInfo|2.2.1'; The provided code '#not-a-code' was not found in the value set 'http://hl7.org/fhir/us/davinci-crd/ValueSet/coverageInfo|2.2.1')"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, card 10 (instructions): CDSHooksResponse.cards[0]: Unrecognized property 'scenarioUnknownElement'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, card 11 (instructions): CDSHooksResponse.cards[0].extension: The extension definition http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CDSHookServiceRequestExtensionRequestConfig|2.2.1 defines the contexts of use as element:CDSHooksRequest.extension, which does not match the location of use which is CDSHooksElement.extension,CDSHooksExtensions,CDSHooksResponse.cards.extension"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, card 2 (launch_smart_app): CDSHooksResponse.cards[0].suggestions[0]: CDSHooksResponse.cards.suggestions.actions: max allowed = 0, but found 1 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDHooksResponse-launchSMART|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, card 2 CDSHooksResponse.cards.suggestions: max allowed = 0, but found 1 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/CRDHooksResponse-launchSMART|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, card 4 (request_form_completion):  suggestion 1, action 1 - Questionnaire must have an id."
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.status: The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/request-status|4.0.1'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.status: The value provided ('not-a-status') was not found in the value set 'RequestStatus' (http://hl7.org/fhir/ValueSet/request-status|4.0.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/request-status|4.0.1'; The provided code '#not-a-status' was not found in the value set 'http://hl7.org/fhir/ValueSet/request-status|4.0.1')"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, card 8 (companions_prerequisites): suggestion 1, action 1 - ServiceRequest/scenario-r8-servicerequest: ServiceRequest: ServiceRequest.subject: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-servicerequest|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, card 9 (instructions): CDSHooksResponse.cards[0].extension: Unrecognized property 'org.example.scenario-note'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, systemAction 2 (create_update_coverage_info): CDSHooksResponse.systemActions[0].extension.davinci-crd.if-none-exist: Error parsing JSON: the primitive value must be a string"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, systemAction 4 (request_form_completion): Task: Task.status: The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/task-status|4.0.1'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, systemAction 4 (request_form_completion): Task: Task.status: The value provided ('not-a-status') was not found in the value set 'TaskStatus' (http://hl7.org/fhir/ValueSet/task-status|4.0.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'not-a-status' in the ValueSet 'http://hl7.org/fhir/ValueSet/task-status|4.0.1'; The provided code '#not-a-status' was not found in the value set 'http://hl7.org/fhir/ValueSet/task-status|4.0.1')"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, systemAction 4 (request_form_completion): Task: Task.status: Value is 'not-a-status' but is fixed to 'ready' in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1#Task.status"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, systemAction 6 (coverage_information): ServiceRequest/scenario-q-servicerequest: ServiceRequest.extension[0].extension[0].value.ofType(code): The System URI could not be determined for the code 'not-a-code' in the ValueSet 'http://hl7.org/fhir/us/davinci-crd/ValueSet/coverageInfo|2.2.1'"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, systemAction 6 (coverage_information): ServiceRequest/scenario-q-servicerequest: ServiceRequest.extension[0].extension[0].value.ofType(code): The value provided ('not-a-code') was not found in the value set 'CRD Coverage Information Covered Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/coverageInfo|2.2.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'not-a-code' in the ValueSet 'http://hl7.org/fhir/us/davinci-crd/ValueSet/coverageInfo|2.2.1'; The provided code '#not-a-code' was not found in the value set 'http://hl7.org/fhir/us/davinci-crd/ValueSet/coverageInfo|2.2.1')"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, card 3 (request_form_completion):  suggestion 1, action 1 - Questionnaire/XYZ: Questionnaire: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, card 4 (request_form_completion):  suggestion 1, action 1 - Questionnaire: Questionnaire: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, card 5 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, card 5 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, card 5 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, card 6 (propose_alternate_request): CDSHooksResponse.cards[0].suggestions[0]: Constraint failed: crd-respar-1: 'Must have either one update action or one delete and one create action'. In some cases [additional create actions](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/cards.html#propose-alternate-request-response-type) are permitted. Manually check the suggestion to verify whether this is an actual error."
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, card 6 (propose_alternate_request): suggestion 1, action 2 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, card 6 (propose_alternate_request): suggestion 1, action 2 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, card 6 (propose_alternate_request): suggestion 1, action 2 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, card 6 (propose_alternate_request): suggestion 1, action 3 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, card 6 (propose_alternate_request): suggestion 1, action 3 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, card 6 (propose_alternate_request): suggestion 1, action 3 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, card 8 (companions_prerequisites): suggestion 1, action 1 - ServiceRequest/scenario-r8-servicerequest: ServiceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 1 (create_update_coverage_info): Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 2 (create_update_coverage_info): Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 3 (request_form_completion): Task: Task: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource|4.0.1) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 4 (request_form_completion): Task: Task: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource|4.0.1) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 5 (coverage_information): DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 5 (coverage_information): DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 5 (coverage_information): DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 6 (coverage_information): ServiceRequest/scenario-q-servicerequest: ServiceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, card 3 (request_form_completion):  suggestion 1, action 1 - Questionnaire/XYZ: Questionnaire: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, card 4 (request_form_completion):  suggestion 1, action 1 - Questionnaire: Questionnaire: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, card 5 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, card 5 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, card 5 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, card 6 (propose_alternate_request): CDSHooksResponse.cards[0].suggestions[0]: Constraint failed: crd-respar-1: 'Must have either one update action or one delete and one create action'. In some cases [additional create actions](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/cards.html#propose-alternate-request-response-type) are permitted. Manually check the suggestion to verify whether this is an actual error."
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, card 6 (propose_alternate_request): suggestion 1, action 2 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, card 6 (propose_alternate_request): suggestion 1, action 2 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, card 6 (propose_alternate_request): suggestion 1, action 2 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, card 6 (propose_alternate_request): suggestion 1, action 3 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, card 6 (propose_alternate_request): suggestion 1, action 3 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, card 6 (propose_alternate_request): suggestion 1, action 3 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, card 8 (companions_prerequisites): suggestion 1, action 1 - ServiceRequest/scenario-r8-servicerequest: ServiceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, systemAction 1 (create_update_coverage_info): Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 2, systemAction 2 (create_update_coverage_info): Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, card 3 (request_form_completion):  suggestion 1, action 1 - Questionnaire/XYZ: Questionnaire: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, card 4 (request_form_completion):  suggestion 1, action 1 - Questionnaire: Questionnaire: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, card 5 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, card 5 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, card 5 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, card 6 (propose_alternate_request): CDSHooksResponse.cards[0].suggestions[0]: Constraint failed: crd-respar-1: 'Must have either one update action or one delete and one create action'. In some cases [additional create actions](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/cards.html#propose-alternate-request-response-type) are permitted. Manually check the suggestion to verify whether this is an actual error."
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, card 6 (propose_alternate_request): suggestion 1, action 2 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, card 6 (propose_alternate_request): suggestion 1, action 2 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, card 6 (propose_alternate_request): suggestion 1, action 2 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, card 6 (propose_alternate_request): suggestion 1, action 3 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, card 6 (propose_alternate_request): suggestion 1, action 3 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, card 6 (propose_alternate_request): suggestion 1, action 3 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, card 8 (companions_prerequisites): suggestion 1, action 1 - ServiceRequest/scenario-r8-servicerequest: ServiceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 1 (create_update_coverage_info): Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 2 (create_update_coverage_info): Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 3 (request_form_completion): Task: Task: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource|4.0.1) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 4 (request_form_completion): Task: Task: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource|4.0.1) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 5 (coverage_information): DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 5 (coverage_information): DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 5 (coverage_information): DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 6 (coverage_information): ServiceRequest/scenario-q-servicerequest: ServiceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, card 3 (request_form_completion):  suggestion 1, action 1 - Questionnaire/XYZ: Questionnaire: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, card 4 (request_form_completion):  suggestion 1, action 1 - Questionnaire: Questionnaire: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, card 5 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, card 5 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, card 5 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, card 6 (propose_alternate_request): CDSHooksResponse.cards[0].suggestions[0]: Constraint failed: crd-respar-1: 'Must have either one update action or one delete and one create action'. In some cases [additional create actions](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/cards.html#propose-alternate-request-response-type) are permitted. Manually check the suggestion to verify whether this is an actual error."
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, card 6 (propose_alternate_request): suggestion 1, action 2 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, card 6 (propose_alternate_request): suggestion 1, action 2 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, card 6 (propose_alternate_request): suggestion 1, action 2 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, card 6 (propose_alternate_request): suggestion 1, action 3 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, card 6 (propose_alternate_request): suggestion 1, action 3 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, card 6 (propose_alternate_request): suggestion 1, action 3 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, card 8 (companions_prerequisites): suggestion 1, action 1 - ServiceRequest/scenario-r8-servicerequest: ServiceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 1 (create_update_coverage_info): Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 2 (create_update_coverage_info): Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 3 (request_form_completion): Task: Task: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource|4.0.1) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 4 (request_form_completion): Task: Task: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource|4.0.1) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 5 (coverage_information): DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 5 (coverage_information): DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 5 (coverage_information): DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 6 (coverage_information): ServiceRequest/scenario-q-servicerequest: ServiceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, card 3 (request_form_completion):  suggestion 1, action 1 - Questionnaire/XYZ: Questionnaire: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, card 4 (request_form_completion):  suggestion 1, action 1 - Questionnaire: Questionnaire: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, card 5 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, card 5 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, card 5 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, card 6 (propose_alternate_request): CDSHooksResponse.cards[0].suggestions[0]: Constraint failed: crd-respar-1: 'Must have either one update action or one delete and one create action'. In some cases [additional create actions](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/cards.html#propose-alternate-request-response-type) are permitted. Manually check the suggestion to verify whether this is an actual error."
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, card 6 (propose_alternate_request): suggestion 1, action 2 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, card 6 (propose_alternate_request): suggestion 1, action 2 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, card 6 (propose_alternate_request): suggestion 1, action 2 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, card 6 (propose_alternate_request): suggestion 1, action 3 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, card 6 (propose_alternate_request): suggestion 1, action 3 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, card 6 (propose_alternate_request): suggestion 1, action 3 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, card 7 (propose_alternate_request): suggestion 1, action 1 - DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, card 8 (companions_prerequisites): suggestion 1, action 1 - ServiceRequest/scenario-r8-servicerequest: ServiceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 1 (create_update_coverage_info): Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 2 (create_update_coverage_info): Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 3 (request_form_completion): Task: Task: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource|4.0.1) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 4 (request_form_completion): Task: Task: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource|4.0.1) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 5 (coverage_information): DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 5 (coverage_information): DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 5 (coverage_information): DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 6 (coverage_information): ServiceRequest/scenario-q-servicerequest: ServiceRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "info",
+        "message": "Server response 1, card 3 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r3-task*/.input[0].type: Binding for path CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r3-task*/.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 1, card 3 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r3-task*/.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/XYZ'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 1, card 4 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r4-task*/.input[0].type: Binding for path CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r4-task*/.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 1, card 4 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r4-task*/.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/ABC'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 1, systemAction 3 (request_form_completion): Task: Task.input[0].type: Binding for path Task.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 1, systemAction 3 (request_form_completion): Task: Task.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/S4'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 1, systemAction 4 (request_form_completion): Task: Task.input[0].type: Binding for path Task.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 1, systemAction 4 (request_form_completion): Task: Task.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/S5'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 1, systemAction 6 (coverage_information): ServiceRequest/scenario-q-servicerequest: ServiceRequest.instantiatesCanonical[0]: A definition could not be found for Canonical URL 'http://hl7.org/fhir/us/davinci-crd/PlanDefinition/scenario-unresolvable-canonical'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 2, card 3 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r3-task*/.input[0].type: Binding for path CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r3-task*/.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 2, card 3 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r3-task*/.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/XYZ'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 2, card 4 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r4-task*/.input[0].type: Binding for path CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r4-task*/.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 2, card 4 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r4-task*/.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/ABC'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 3, card 3 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r3-task*/.input[0].type: Binding for path CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r3-task*/.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 3, card 3 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r3-task*/.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/XYZ'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 3, card 4 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r4-task*/.input[0].type: Binding for path CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r4-task*/.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 3, card 4 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r4-task*/.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/ABC'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 3, systemAction 3 (request_form_completion): Task: Task.input[0].type: Binding for path Task.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 3, systemAction 3 (request_form_completion): Task: Task.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/S4'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 3, systemAction 4 (request_form_completion): Task: Task.input[0].type: Binding for path Task.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 3, systemAction 4 (request_form_completion): Task: Task.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/S5'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 3, systemAction 6 (coverage_information): ServiceRequest/scenario-q-servicerequest: ServiceRequest.instantiatesCanonical[0]: A definition could not be found for Canonical URL 'http://hl7.org/fhir/us/davinci-crd/PlanDefinition/scenario-unresolvable-canonical'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 4, card 3 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r3-task*/.input[0].type: Binding for path CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r3-task*/.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 4, card 3 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r3-task*/.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/XYZ'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 4, card 4 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r4-task*/.input[0].type: Binding for path CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r4-task*/.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 4, card 4 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r4-task*/.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/ABC'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 4, systemAction 3 (request_form_completion): Task: Task.input[0].type: Binding for path Task.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 4, systemAction 3 (request_form_completion): Task: Task.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/S4'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 4, systemAction 4 (request_form_completion): Task: Task.input[0].type: Binding for path Task.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 4, systemAction 4 (request_form_completion): Task: Task.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/S5'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 4, systemAction 6 (coverage_information): ServiceRequest/scenario-q-servicerequest: ServiceRequest.instantiatesCanonical[0]: A definition could not be found for Canonical URL 'http://hl7.org/fhir/us/davinci-crd/PlanDefinition/scenario-unresolvable-canonical'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 5, card 3 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r3-task*/.input[0].type: Binding for path CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r3-task*/.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 5, card 3 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r3-task*/.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/XYZ'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 5, card 4 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r4-task*/.input[0].type: Binding for path CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r4-task*/.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 5, card 4 (request_form_completion): CDSHooksResponse.cards[0].suggestions[0].actions[1].resource/*Task/scenario-r4-task*/.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/ABC'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 5, systemAction 3 (request_form_completion): Task: Task.input[0].type: Binding for path Task.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 5, systemAction 3 (request_form_completion): Task: Task.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/S4'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 5, systemAction 4 (request_form_completion): Task: Task.input[0].type: Binding for path Task.input[0].type in profile StructureDefinition[http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-taskquestionnaire|2.2.1] has no source, so can't be checked"
+      },
+      {
+        "type": "info",
+        "message": "Server response 5, systemAction 4 (request_form_completion): Task: Task.input[0].value.ofType(canonical): A definition could not be found for Canonical URL 'http://inferno.healthit.gov/davinci-crd-test-kit/forms/S5'"
+      },
+      {
+        "type": "info",
+        "message": "Server response 5, systemAction 6 (coverage_information): ServiceRequest/scenario-q-servicerequest: ServiceRequest.instantiatesCanonical[0]: A definition could not be found for Canonical URL 'http://hl7.org/fhir/us/davinci-crd/PlanDefinition/scenario-unresolvable-canonical'"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_responses-crd_v221_client_hook_response_support_coverage_information",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_group_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_requests",
+    "result": "fail",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      },
+      {
+        "name": "complete_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-complete-prefetch"
+      },
+      {
+        "name": "order_types_supported",
+        "value": "[\"CommunicationRequest\",\"DeviceRequest\",\"MedicationRequest\",\"NutritionOrder\",\"ServiceRequest\",\"VisionPrescription\"]"
+      },
+      {
+        "name": "subset_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-subset-prefetch"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_requests-crd_v221_hook_request_conformance",
+    "result": "fail",
+    "result_message": "Requests 1, 2, 3, 4, and 5: Non-conformant hook request. See Messages for details.",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "smart_auth_info",
+        "value": "{\"access_token\":\"<JWT>\"}"
+      },
+      {
+        "name": "url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir"
+      }
+    ],
+    "messages": [
+      {
+        "type": "error",
+        "message": "(Request 1) CDSHooksRequest.context.draftOrders.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) CDSHooksRequest.context.draftOrders.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) CDSHooksRequest.prefetch[2].value.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) CDSHooksRequest: Unrecognized property 'scenarioUnknownElement'"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.performer: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.requester: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.subject: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.draftOrders - Bundle: Bundle.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.draftOrders - Bundle: Bundle.entry[0]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-request|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.draftOrders - Bundle: Bundle.entry[0]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/.requester: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/.subject: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.draftOrders - Bundle: Bundle.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.draftOrders - Bundle: Bundle.entry[1]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-request|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.draftOrders - Bundle: Bundle.entry[1]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) CDSHooksRequest.context.draftOrders.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) CDSHooksRequest.context.draftOrders.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) CDSHooksRequest.prefetch[2].value.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) CDSHooksRequest: Unrecognized property 'scenarioUnknownElement'"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.performer: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.requester: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.subject: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.draftOrders - Bundle: Bundle.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.draftOrders - Bundle: Bundle.entry[0]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-request|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.draftOrders - Bundle: Bundle.entry[0]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/.requester: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/.subject: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.draftOrders - Bundle: Bundle.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.draftOrders - Bundle: Bundle.entry[1]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-request|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.draftOrders - Bundle: Bundle.entry[1]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) CDSHooksRequest.context.draftOrders.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) CDSHooksRequest.context.draftOrders.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) CDSHooksRequest.prefetch[2].value.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) CDSHooksRequest: Unrecognized property 'scenarioUnknownElement'"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.performer: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.requester: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.subject: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.draftOrders - Bundle: Bundle.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.draftOrders - Bundle: Bundle.entry[0]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-request|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.draftOrders - Bundle: Bundle.entry[0]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/.requester: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/.subject: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.draftOrders - Bundle: Bundle.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.draftOrders - Bundle: Bundle.entry[1]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-request|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.draftOrders - Bundle: Bundle.entry[1]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) CDSHooksRequest.context.draftOrders.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) CDSHooksRequest.context.draftOrders.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) CDSHooksRequest.context: Unrecognized property <RANDOM_KEY>"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) CDSHooksRequest.prefetch[2].value.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) CDSHooksRequest: Unrecognized property 'scenarioUnknownElement'"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.performer: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.requester: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.subject: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.draftOrders - Bundle: Bundle.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.draftOrders - Bundle: Bundle.entry[0]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-request|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.draftOrders - Bundle: Bundle.entry[0]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/.requester: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/.subject: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.draftOrders - Bundle: Bundle.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.draftOrders - Bundle: Bundle.entry[1]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-request|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.draftOrders - Bundle: Bundle.entry[1]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) CDSHooksRequest.context.draftOrders.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) CDSHooksRequest.context.draftOrders.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) CDSHooksRequest.prefetch[2].value.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) CDSHooksRequest: Unrecognized property 'scenarioUnknownElement'"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) CDSHooksRequest: Unrecognized property <RANDOM_KEY>"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.performer: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.requester: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.subject: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.draftOrders - Bundle: Bundle.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.draftOrders - Bundle: Bundle.entry[0]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-request|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.draftOrders - Bundle: Bundle.entry[0]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/.requester: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/.subject: Relative Reference appears inside Bundle whose entry is missing a fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.draftOrders - Bundle: Bundle.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.draftOrders - Bundle: Bundle.entry[1]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-request|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.draftOrders - Bundle: Bundle.entry[1]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.code.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) context.draftOrders - Bundle: Bundle.entry[0].resource/*DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer*/: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "info",
+        "message": "(Request 1) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/.instantiatesCanonical[0]: A definition could not be found for Canonical URL 'http://hl7.org/fhir/us/davinci-crd/PlanDefinition/scenario-unresolvable-canonical'"
+      },
+      {
+        "type": "info",
+        "message": "(Request 2) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/.instantiatesCanonical[0]: A definition could not be found for Canonical URL 'http://hl7.org/fhir/us/davinci-crd/PlanDefinition/scenario-unresolvable-canonical'"
+      },
+      {
+        "type": "info",
+        "message": "(Request 3) `davinci-crd.configuration` property <RANDOM_KEY> is not a configuration option advertised by the invoked service (advertised: `coverage-info`), so it was ignored."
+      },
+      {
+        "type": "info",
+        "message": "(Request 3) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/.instantiatesCanonical[0]: A definition could not be found for Canonical URL 'http://hl7.org/fhir/us/davinci-crd/PlanDefinition/scenario-unresolvable-canonical'"
+      },
+      {
+        "type": "info",
+        "message": "(Request 4) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/.instantiatesCanonical[0]: A definition could not be found for Canonical URL 'http://hl7.org/fhir/us/davinci-crd/PlanDefinition/scenario-unresolvable-canonical'"
+      },
+      {
+        "type": "info",
+        "message": "(Request 5) context.draftOrders - Bundle: Bundle.entry[1].resource/*ServiceRequest/scenario-q-servicerequest*/.instantiatesCanonical[0]: A definition could not be found for Canonical URL 'http://hl7.org/fhir/us/davinci-crd/PlanDefinition/scenario-unresolvable-canonical'"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_requests-crd_v221_hook_request_requested_version",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_requests-crd_v221_hook_request_prefetch_profiles",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "messages": [
+      {
+        "type": "warning",
+        "message": "(Request 1) Prefetch Template 'coverage' Bundle entry 1 validation issue - Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) Prefetch Template 'encounter' validation issue - Encounter/crd221-demo-encounter-no-performer: Encounter: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) Prefetch Template 'patient' validation issue - Patient/crd221-demo-patient: Patient: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) Prefetch Template 'practitioners' Bundle entry 1 validation issue - Practitioner/crd221-demo-practitioner-orderer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) Prefetch Template 'practitioners' Bundle entry 2 validation issue - Practitioner/crd221-demo-practitioner-performer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) Prefetch Template 'coverage' Bundle entry 1 validation issue - Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) Prefetch Template 'encounter' validation issue - Encounter/crd221-demo-encounter-no-performer: Encounter: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) Prefetch Template 'patient' validation issue - Patient/crd221-demo-patient: Patient: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) Prefetch Template 'practitioners' Bundle entry 1 validation issue - Practitioner/crd221-demo-practitioner-orderer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) Prefetch Template 'practitioners' Bundle entry 2 validation issue - Practitioner/crd221-demo-practitioner-performer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) Prefetch Template 'coverage' Bundle entry 1 validation issue - Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) Prefetch Template 'encounter' validation issue - Encounter/crd221-demo-encounter-no-performer: Encounter: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) Prefetch Template 'patient' validation issue - Patient/crd221-demo-patient: Patient: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) Prefetch Template 'practitioners' Bundle entry 1 validation issue - Practitioner/crd221-demo-practitioner-orderer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) Prefetch Template 'practitioners' Bundle entry 2 validation issue - Practitioner/crd221-demo-practitioner-performer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) Prefetch Template 'coverage' Bundle entry 1 validation issue - Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) Prefetch Template 'encounter' validation issue - Encounter/crd221-demo-encounter-no-performer: Encounter: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) Prefetch Template 'patient' validation issue - Patient/crd221-demo-patient: Patient: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) Prefetch Template 'practitioners' Bundle entry 1 validation issue - Practitioner/crd221-demo-practitioner-orderer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) Prefetch Template 'practitioners' Bundle entry 2 validation issue - Practitioner/crd221-demo-practitioner-performer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) Prefetch Template 'coverage' Bundle entry 1 validation issue - Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) Prefetch Template 'encounter' validation issue - Encounter/crd221-demo-encounter-no-performer: Encounter: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) Prefetch Template 'patient' validation issue - Patient/crd221-demo-patient: Patient: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) Prefetch Template 'practitioners' Bundle entry 1 validation issue - Practitioner/crd221-demo-practitioner-orderer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) Prefetch Template 'practitioners' Bundle entry 2 validation issue - Practitioner/crd221-demo-practitioner-performer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_requests-crd_v221_hook_request_prefetch_complete",
+    "result": "fail",
+    "result_message": "Requests 1, 2, 3, 4, and 5: Incomplete or invalid prefetched data. See Messages for details.",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "messages": [
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template organizations - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.performer.resolve().ofType(Organization).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.requester.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.performer.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.requester.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.performer.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template practitioners - prefetched Bundle includes unrequested entries: Practitioner/crd221-demo-practitioner-orderer', 'Practitioner/crd221-demo-practitioner-performer."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template organizations - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.performer.resolve().ofType(Organization).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.requester.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.performer.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.requester.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.performer.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template practitioners - prefetched Bundle includes unrequested entries: Practitioner/crd221-demo-practitioner-orderer', 'Practitioner/crd221-demo-practitioner-performer."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template organizations - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.performer.resolve().ofType(Organization).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.requester.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.performer.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.requester.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.performer.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template practitioners - prefetched Bundle includes unrequested entries: Practitioner/crd221-demo-practitioner-orderer', 'Practitioner/crd221-demo-practitioner-performer."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template organizations - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.performer.resolve().ofType(Organization).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.requester.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.performer.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.requester.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.performer.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template practitioners - prefetched Bundle includes unrequested entries: Practitioner/crd221-demo-practitioner-orderer', 'Practitioner/crd221-demo-practitioner-performer."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template organizations - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.performer.resolve().ofType(Organization).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.requester.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.performer.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.requester.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.draftOrders.entry.resource.performer.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template practitioners - prefetched Bundle includes unrequested entries: Practitioner/crd221-demo-practitioner-orderer', 'Practitioner/crd221-demo-practitioner-performer."
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_requests-crd_v221_hook_request_coverage_verification",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      },
+      {
+        "name": "complete_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-complete-prefetch"
+      },
+      {
+        "name": "subset_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-subset-prefetch"
+      }
+    ],
+    "messages": [
+      {
+        "type": "warning",
+        "message": "(Request 1) Organization/crd221-demo-payer-complete-prefetch: Organization: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) Organization/crd221-demo-payer-complete-prefetch: Organization: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) Organization/crd221-demo-payer-complete-prefetch: Organization: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) Organization/crd221-demo-payer-complete-prefetch: Organization: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) Organization/crd221-demo-payer-complete-prefetch: Organization: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_requests-crd_v221_hook_data_fetch_verification",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_requests-crd_v221_hook_request_granted_scopes",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      },
+      {
+        "name": "order_types_supported",
+        "value": "[\"CommunicationRequest\",\"DeviceRequest\",\"MedicationRequest\",\"NutritionOrder\",\"ServiceRequest\",\"VisionPrescription\"]"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_requests-crd_v221_hook_request_secured_transport",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_group_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_auth",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwk_set",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_auth-crd_v221_decode_auth_token",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "order_sign_auth_token_headers_json",
+        "value": "[\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\"]"
+      },
+      {
+        "name": "order_sign_auth_token_payloads_json",
+        "value": "[\"{\\\"iss\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221\\\",\\\"aud\\\":\\\"<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service\\\",\\\"exp\\\":<EXP>,\\\"iat\\\":<IAT>,\\\"jti\\\":\\\"<RANDOM_64_CHAR_HEX>\\\"}\",\"{\\\"iss\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221\\\",\\\"aud\\\":\\\"<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service\\\",\\\"exp\\\":<EXP>,\\\"iat\\\":<IAT>,\\\"jti\\\":\\\"<RANDOM_64_CHAR_HEX>\\\"}\",\"{\\\"iss\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221\\\",\\\"aud\\\":\\\"<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service\\\",\\\"exp\\\":<EXP>,\\\"iat\\\":<IAT>,\\\"jti\\\":\\\"<RANDOM_64_CHAR_HEX>\\\"}\",\"{\\\"iss\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221\\\",\\\"aud\\\":\\\"<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service\\\",\\\"exp\\\":<EXP>,\\\"iat\\\":<IAT>,\\\"jti\\\":\\\"<RANDOM_64_CHAR_HEX>\\\"}\",\"{\\\"iss\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221\\\",\\\"aud\\\":\\\"<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service\\\",\\\"exp\\\":<EXP>,\\\"iat\\\":<IAT>,\\\"jti\\\":\\\"<RANDOM_64_CHAR_HEX>\\\"}\"]"
+      },
+      {
+        "name": "order_sign_auth_tokens",
+        "value": "[\"<JWT>\",\"<JWT>\",\"<JWT>\",\"<JWT>\",\"<JWT>\"]"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_auth-crd_v221_retrieve_jwks",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwk_set",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      },
+      {
+        "name": "order_sign_auth_token_headers_json",
+        "value": "[\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\"]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "order_sign_crd_jwks_keys_json",
+        "value": "[\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\"]"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_auth-crd_v221_token_header",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      },
+      {
+        "name": "order_sign_auth_token_headers_json",
+        "value": "[\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\"]"
+      },
+      {
+        "name": "order_sign_crd_jwks_keys_json",
+        "value": "[\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\"]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "order_sign_auth_tokens_jwk_json",
+        "value": "[\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\"]"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_order_sign-crd_v221_order_sign_auth-crd_v221_token_payload",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      },
+      {
+        "name": "order_sign_auth_tokens",
+        "value": "[\"<JWT>\",\"<JWT>\",\"<JWT>\",\"<JWT>\",\"<JWT>\"]"
+      },
+      {
+        "name": "order_sign_auth_tokens_jwk_json",
+        "value": "[\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\"]"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
+        "status": 200
+      }
+    ]
+  }
+]

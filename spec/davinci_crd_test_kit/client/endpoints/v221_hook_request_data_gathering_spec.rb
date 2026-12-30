@@ -408,7 +408,8 @@ RSpec.describe DaVinciCRDTestKit::V221HookRequestDataGathering do
       }.as_json
     end
     let(:must_support_fetch_tags) do
-      [DaVinciCRDTestKit::DATA_FETCH_TAG, DaVinciCRDTestKit::TagMethods.hook_instance_data_fetch_tag('instance-1')]
+      [DaVinciCRDTestKit::DATA_FETCH_TAG, DaVinciCRDTestKit::HOOK_DATA_FETCH_TAG,
+       DaVinciCRDTestKit::TagMethods.hook_instance_data_fetch_tag('instance-1')]
     end
 
     let!(:practitioner_role_request) do

@@ -1,0 +1,1152 @@
+[
+  {
+    "test_group_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book",
+    "result": "fail",
+    "inputs": [
+      {
+        "name": "appointment_book_request_bodies",
+        "value": "<too large to compare>"
+      },
+      {
+        "name": "appointment_book_service_ids",
+        "value": "appointment-book-service"
+      },
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "encryption_method",
+        "value": "ES384"
+      },
+      {
+        "name": "jwks_kid"
+      },
+      {
+        "name": "manual_continuation",
+        "value": "no"
+      },
+      {
+        "name": "mock_ehr_bundle",
+        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-complete-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"1234567893\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (complete standard prefetch)\"\n      }\n    },\n    {\n      \"fullUrl\": \"<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Location/crd221-demo-location-building\",\n      \"resource\": {\n        \"resourceType\": \"Location\",\n        \"id\": \"crd221-demo-location-building\",\n        \"status\": \"active\",\n        \"name\": \"Building A\",\n        \"address\": {\n          \"use\": \"work\",\n          \"line\": [\n            \"Galapagosweg 91, Building A\"\n          ],\n          \"city\": \"San Francisco\",\n          \"state\": \"CA\",\n          \"postalCode\": \"94107\",\n          \"country\": \"US\"\n        },\n        \"physicalType\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/location-physical-type\",\n              \"code\": \"bu\",\n              \"display\": \"Building\"\n            }\n          ]\n        },\n        \"managingOrganization\": {\n          \"reference\": \"Organization/crd221-demo-org-performer\"\n        }\n      }\n    }\n  ]\n}"
+      }
+    ]
+  },
+  {
+    "test_group_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group01",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "appointment_book_request_bodies",
+        "value": "<too large to compare>"
+      },
+      {
+        "name": "appointment_book_service_ids",
+        "value": "appointment-book-service"
+      },
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "encryption_method",
+        "value": "ES384"
+      },
+      {
+        "name": "jwks_kid"
+      },
+      {
+        "name": "manual_continuation",
+        "value": "no"
+      },
+      {
+        "name": "mock_ehr_bundle",
+        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-complete-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"1234567893\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (complete standard prefetch)\"\n      }\n    },\n    {\n      \"fullUrl\": \"<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Location/crd221-demo-location-building\",\n      \"resource\": {\n        \"resourceType\": \"Location\",\n        \"id\": \"crd221-demo-location-building\",\n        \"status\": \"active\",\n        \"name\": \"Building A\",\n        \"address\": {\n          \"use\": \"work\",\n          \"line\": [\n            \"Galapagosweg 91, Building A\"\n          ],\n          \"city\": \"San Francisco\",\n          \"state\": \"CA\",\n          \"postalCode\": \"94107\",\n          \"country\": \"US\"\n        },\n        \"physicalType\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/location-physical-type\",\n              \"code\": \"bu\",\n              \"display\": \"Building\"\n            }\n          ]\n        },\n        \"managingOrganization\": {\n          \"reference\": \"Organization/crd221-demo-org-performer\"\n        }\n      }\n    }\n  ]\n}"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group01-crd_v221_server_invoke_hook_test",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "appointment_book_request_bodies",
+        "value": "<too large to compare>"
+      },
+      {
+        "name": "appointment_book_service_ids",
+        "value": "appointment-book-service"
+      },
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "encryption_method",
+        "value": "ES384"
+      },
+      {
+        "name": "jwks_kid"
+      },
+      {
+        "name": "manual_continuation",
+        "value": "no"
+      },
+      {
+        "name": "mock_ehr_bundle",
+        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-complete-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"1234567893\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (complete standard prefetch)\"\n      }\n    },\n    {\n      \"fullUrl\": \"<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Location/crd221-demo-location-building\",\n      \"resource\": {\n        \"resourceType\": \"Location\",\n        \"id\": \"crd221-demo-location-building\",\n        \"status\": \"active\",\n        \"name\": \"Building A\",\n        \"address\": {\n          \"use\": \"work\",\n          \"line\": [\n            \"Galapagosweg 91, Building A\"\n          ],\n          \"city\": \"San Francisco\",\n          \"state\": \"CA\",\n          \"postalCode\": \"94107\",\n          \"country\": \"US\"\n        },\n        \"physicalType\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/location-physical-type\",\n              \"code\": \"bu\",\n              \"display\": \"Building\"\n            }\n          ]\n        },\n        \"managingOrganization\": {\n          \"reference\": \"Organization/crd221-demo-org-performer\"\n        }\n      }\n    }\n  ]\n}"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "continuation_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221/resume_pass?token=<server.session_id>"
+      },
+      {
+        "name": "invoked_hook",
+        "value": "appointment-book"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_group_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group02",
+    "result": "fail",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "invoked_hook",
+        "value": "appointment-book"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group02-crd_v221_service_request_required_fields_validation",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "invoked_hook",
+        "value": "appointment-book"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "appointment_book_contexts",
+        "value": "<too large to compare>"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group02-crd_v221_service_request_context_validation",
+    "result": "fail",
+    "result_message": "Some contexts are not valid.",
+    "inputs": [
+      {
+        "name": "appointment_book_contexts",
+        "value": "<too large to compare>"
+      },
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "invoked_hook",
+        "value": "appointment-book"
+      }
+    ],
+    "messages": [
+      {
+        "type": "error",
+        "message": "Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group02-crd_v221_service_request_optional_fields_validation",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_group_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group03",
+    "result": "fail",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "invoked_hook",
+        "value": "appointment-book"
+      },
+      {
+        "name": "mock_ehr_bundle",
+        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-complete-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"1234567893\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (complete standard prefetch)\"\n      }\n    },\n    {\n      \"fullUrl\": \"<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Location/crd221-demo-location-building\",\n      \"resource\": {\n        \"resourceType\": \"Location\",\n        \"id\": \"crd221-demo-location-building\",\n        \"status\": \"active\",\n        \"name\": \"Building A\",\n        \"address\": {\n          \"use\": \"work\",\n          \"line\": [\n            \"Galapagosweg 91, Building A\"\n          ],\n          \"city\": \"San Francisco\",\n          \"state\": \"CA\",\n          \"postalCode\": \"94107\",\n          \"country\": \"US\"\n        },\n        \"physicalType\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/location-physical-type\",\n              \"code\": \"bu\",\n              \"display\": \"Building\"\n            }\n          ]\n        },\n        \"managingOrganization\": {\n          \"reference\": \"Organization/crd221-demo-org-performer\"\n        }\n      }\n    }\n  ]\n}"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group03-crd_v221_service_response_validation",
+    "result": "fail",
+    "result_message": "Some service responses are not valid. Check messages for issues found.",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "invoked_hook",
+        "value": "appointment-book"
+      }
+    ],
+    "messages": [
+      {
+        "type": "error",
+        "message": "Request 0: CDSHooksResponse.systemActions[3].resource/*Appointment/scenario-a3-participant-missing-status*/.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Appointment|4.0.1)"
+      },
+      {
+        "type": "error",
+        "message": "Request 2: CDSHooksResponse.systemActions[3].resource/*Appointment/scenario-a3-participant-missing-status*/.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Appointment|4.0.1)"
+      },
+      {
+        "type": "error",
+        "message": "Request 3: CDSHooksResponse.systemActions[3].resource/*Appointment/scenario-a3-participant-missing-status*/.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Appointment|4.0.1)"
+      },
+      {
+        "type": "error",
+        "message": "Request 4: CDSHooksResponse.systemActions[3].resource/*Appointment/scenario-a3-participant-missing-status*/.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Appointment|4.0.1)"
+      },
+      {
+        "type": "warning",
+        "message": "Request 0: CDSHooksResponse.systemActions[1].resource/*Appointment/crd221-demo-appointment-with-order*/.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "Request 2: CDSHooksResponse.systemActions[1].resource/*Appointment/crd221-demo-appointment-with-order*/.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "Request 3: CDSHooksResponse.systemActions[1].resource/*Appointment/crd221-demo-appointment-with-order*/.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "Request 4: CDSHooksResponse.systemActions[1].resource/*Appointment/crd221-demo-appointment-with-order*/.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group03-crd_v221_external_reference_card_validation",
+    "result": "skip",
+    "result_message": "appointment-book hook responses do not contain any External Reference cards.",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "invoked_hook",
+        "value": "appointment-book"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group03-crd_v221_launch_smart_app_card_validation",
+    "result": "skip",
+    "result_message": "appointment-book hook responses do not contain any Launch SMART App cards.",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "invoked_hook",
+        "value": "appointment-book"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group03-crd_v221_valid_instructions_card_received",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "invoked_hook",
+        "value": "appointment-book"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group03-crd_v221_coverage_info_system_action_validation",
+    "result": "fail",
+    "result_message": "Not all Coverage Information system actions were valid. See messages for more information.",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "invoked_hook",
+        "value": "appointment-book"
+      },
+      {
+        "name": "mock_ehr_bundle",
+        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-complete-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"1234567893\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (complete standard prefetch)\"\n      }\n    },\n    {\n      \"fullUrl\": \"<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Location/crd221-demo-location-building\",\n      \"resource\": {\n        \"resourceType\": \"Location\",\n        \"id\": \"crd221-demo-location-building\",\n        \"status\": \"active\",\n        \"name\": \"Building A\",\n        \"address\": {\n          \"use\": \"work\",\n          \"line\": [\n            \"Galapagosweg 91, Building A\"\n          ],\n          \"city\": \"San Francisco\",\n          \"state\": \"CA\",\n          \"postalCode\": \"94107\",\n          \"country\": \"US\"\n        },\n        \"physicalType\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/location-physical-type\",\n              \"code\": \"bu\",\n              \"display\": \"Building\"\n            }\n          ]\n        },\n        \"managingOrganization\": {\n          \"reference\": \"Organization/crd221-demo-org-performer\"\n        }\n      }\n    }\n  ]\n}"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "coverage_info",
+        "value": "<too large to compare>"
+      }
+    ],
+    "messages": [
+      {
+        "type": "error",
+        "message": "Server response 1, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 1 (coverage_information): Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 1 (coverage_information): Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 2 (coverage_information): Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 2 (coverage_information): Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 1 (coverage_information): Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 1 (coverage_information): Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 2 (coverage_information): Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 2 (coverage_information): Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 1 (coverage_information): Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 1 (coverage_information): Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 2 (coverage_information): Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 2 (coverage_information): Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 1 (coverage_information): Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 1 (coverage_information): Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 2 (coverage_information): Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 2 (coverage_information): Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group03-crd_v221_all_responses_include_coverage_information",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "invoked_hook",
+        "value": "appointment-book"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group03-crd_v221_coverage_information_card_absence",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "mock_ehr_bundle",
+        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-complete-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"1234567893\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (complete standard prefetch)\"\n      }\n    },\n    {\n      \"fullUrl\": \"<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Location/crd221-demo-location-building\",\n      \"resource\": {\n        \"resourceType\": \"Location\",\n        \"id\": \"crd221-demo-location-building\",\n        \"status\": \"active\",\n        \"name\": \"Building A\",\n        \"address\": {\n          \"use\": \"work\",\n          \"line\": [\n            \"Galapagosweg 91, Building A\"\n          ],\n          \"city\": \"San Francisco\",\n          \"state\": \"CA\",\n          \"postalCode\": \"94107\",\n          \"country\": \"US\"\n        },\n        \"physicalType\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/location-physical-type\",\n              \"code\": \"bu\",\n              \"display\": \"Building\"\n            }\n          ]\n        },\n        \"managingOrganization\": {\n          \"reference\": \"Organization/crd221-demo-org-performer\"\n        }\n      }\n    }\n  ]\n}"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group03-crd_v221_request_form_completion_response_validation",
+    "result": "skip",
+    "result_message": "appointment-book hook responses do not contain any Request Form Completion cards or system actions.",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "invoked_hook",
+        "value": "appointment-book"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group03-crd_v221_create_or_update_coverage_info_response_validation",
+    "result": "skip",
+    "result_message": "appointment-book hook responses do not contain any Update Coverage Records cards or system actions.",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "invoked_hook",
+        "value": "appointment-book"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group03-crd_v221_coverage_info_configuration",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group03-crd_v221_unknown_configuration",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group03-crd_v221_unknown_context",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_hooks-crd_v221_server_appointment_book-Group03-crd_v221_unknown_cds_hooks_elements",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  }
+]

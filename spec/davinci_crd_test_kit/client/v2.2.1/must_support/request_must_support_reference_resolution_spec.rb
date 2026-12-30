@@ -36,7 +36,7 @@ RSpec.describe DaVinciCRDTestKit::V221::RequestMustSupportReferenceResolution, :
              prefetch: { patient:, others: bundle_of(prefetched) } }
     hook_request = repo_create(:request, test_session_id: test_session.id, request_body: body.to_json,
                                          result: receiving_result, tags: [DaVinciCRDTestKit::CROSS_HOOK_ANALYSIS_TAG])
-    fetch_tags = [DaVinciCRDTestKit::DATA_FETCH_TAG,
+    fetch_tags = [DaVinciCRDTestKit::DATA_FETCH_TAG, DaVinciCRDTestKit::HOOK_DATA_FETCH_TAG,
                   DaVinciCRDTestKit::TagMethods.hook_instance_data_fetch_tag(hook_instance)]
     read.each { |resource| create_read(resource, 200, fetch_tags) }
     failed_reads.each { |resource| create_read(resource, 404, fetch_tags) }

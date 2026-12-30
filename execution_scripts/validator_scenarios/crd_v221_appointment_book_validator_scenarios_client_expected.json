@@ -1,0 +1,2265 @@
+[
+  {
+    "test_group_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks",
+    "result": "fail"
+  },
+  {
+    "test_group_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book",
+    "result": "fail",
+    "inputs": [
+      {
+        "name": "appointment_book_custom_response_template",
+        "value": "{\n  \"cards\": [\n    {\n      \"uuid\": \"<UUID>\",\n      \"summary\": \"Scenario: instructions card for the appointment-book scenarios\",\n      \"detail\": \"An instructions card returned for each appointment-book scenario request.\",\n      \"indicator\": \"info\",\n      \"source\": {\n        \"label\": \"Inferno\",\n        \"topic\": {\n          \"system\": \"http://terminology.hl7.org/CodeSystem/cdshooks-card-type\",\n          \"code\": \"guideline\",\n          \"display\": \"Guideline\"\n        }\n      }\n    }\n  ],\n  \"systemActions\": [\n    {\n      \"type\": \"update\",\n      \"description\": \"Scenario A4: coverage information on each Appointment\",\n      \"resource\": {\n        \"extension\": [\n          {\n            \"url\": \"http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-coverage-information\",\n            \"extension\": [\n              {\n                \"url\": \"covered\",\n                \"valueCode\": \"covered\"\n              },\n              {\n                \"url\": \"pa-needed\",\n                \"valueCode\": \"no-auth\"\n              }\n            ]\n          }\n        ]\n      },\n      \"extension\": {\n        \"com.inferno.resourceSelectionCriteria\": \"context.appointments.entry.resource.ofType(Appointment)\"\n      }\n    }\n  ]\n}\n"
+      },
+      {
+        "name": "appointment_book_response_approach",
+        "value": "custom"
+      },
+      {
+        "name": "appointment_book_selected_response_types",
+        "value": "[\"external_reference\",\"instructions\",\"coverage_information\",\"request_form_completion\",\"create_update_coverage_info\",\"launch_smart_app\"]"
+      },
+      {
+        "name": "cds_jwk_set",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      },
+      {
+        "name": "complete_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-complete-prefetch"
+      },
+      {
+        "name": "order_types_supported",
+        "value": "[\"CommunicationRequest\",\"DeviceRequest\",\"MedicationRequest\",\"NutritionOrder\",\"ServiceRequest\",\"VisionPrescription\"]"
+      },
+      {
+        "name": "subset_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-subset-prefetch"
+      }
+    ]
+  },
+  {
+    "test_group_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_interaction",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "appointment_book_custom_response_template",
+        "value": "{\n  \"cards\": [\n    {\n      \"uuid\": \"<UUID>\",\n      \"summary\": \"Scenario: instructions card for the appointment-book scenarios\",\n      \"detail\": \"An instructions card returned for each appointment-book scenario request.\",\n      \"indicator\": \"info\",\n      \"source\": {\n        \"label\": \"Inferno\",\n        \"topic\": {\n          \"system\": \"http://terminology.hl7.org/CodeSystem/cdshooks-card-type\",\n          \"code\": \"guideline\",\n          \"display\": \"Guideline\"\n        }\n      }\n    }\n  ],\n  \"systemActions\": [\n    {\n      \"type\": \"update\",\n      \"description\": \"Scenario A4: coverage information on each Appointment\",\n      \"resource\": {\n        \"extension\": [\n          {\n            \"url\": \"http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-coverage-information\",\n            \"extension\": [\n              {\n                \"url\": \"covered\",\n                \"valueCode\": \"covered\"\n              },\n              {\n                \"url\": \"pa-needed\",\n                \"valueCode\": \"no-auth\"\n              }\n            ]\n          }\n        ]\n      },\n      \"extension\": {\n        \"com.inferno.resourceSelectionCriteria\": \"context.appointments.entry.resource.ofType(Appointment)\"\n      }\n    }\n  ]\n}\n"
+      },
+      {
+        "name": "appointment_book_response_approach",
+        "value": "custom"
+      },
+      {
+        "name": "appointment_book_selected_response_types",
+        "value": "[\"external_reference\",\"instructions\",\"coverage_information\",\"request_form_completion\",\"create_update_coverage_info\",\"launch_smart_app\"]"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      },
+      {
+        "name": "complete_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-complete-prefetch"
+      },
+      {
+        "name": "subset_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-subset-prefetch"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_interaction-crd_v221_appointment_book_request",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "appointment_book_custom_response_template",
+        "value": "{\n  \"cards\": [\n    {\n      \"uuid\": \"<UUID>\",\n      \"summary\": \"Scenario: instructions card for the appointment-book scenarios\",\n      \"detail\": \"An instructions card returned for each appointment-book scenario request.\",\n      \"indicator\": \"info\",\n      \"source\": {\n        \"label\": \"Inferno\",\n        \"topic\": {\n          \"system\": \"http://terminology.hl7.org/CodeSystem/cdshooks-card-type\",\n          \"code\": \"guideline\",\n          \"display\": \"Guideline\"\n        }\n      }\n    }\n  ],\n  \"systemActions\": [\n    {\n      \"type\": \"update\",\n      \"description\": \"Scenario A4: coverage information on each Appointment\",\n      \"resource\": {\n        \"extension\": [\n          {\n            \"url\": \"http://hl7.org/fhir/us/davinci-crd/StructureDefinition/ext-coverage-information\",\n            \"extension\": [\n              {\n                \"url\": \"covered\",\n                \"valueCode\": \"covered\"\n              },\n              {\n                \"url\": \"pa-needed\",\n                \"valueCode\": \"no-auth\"\n              }\n            ]\n          }\n        ]\n      },\n      \"extension\": {\n        \"com.inferno.resourceSelectionCriteria\": \"context.appointments.entry.resource.ofType(Appointment)\"\n      }\n    }\n  ]\n}\n"
+      },
+      {
+        "name": "appointment_book_response_approach",
+        "value": "custom"
+      },
+      {
+        "name": "appointment_book_selected_response_types",
+        "value": "[\"external_reference\",\"instructions\",\"coverage_information\",\"request_form_completion\",\"create_update_coverage_info\",\"launch_smart_app\"]"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      },
+      {
+        "name": "complete_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-complete-prefetch"
+      },
+      {
+        "name": "subset_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-subset-prefetch"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "continuation_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/resume_pass?token=<INFERNO_BASE_URL>%2Fcustom%2Fcrd_server_v221"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_group_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_responses",
+    "result": "fail",
+    "inputs": [
+      {
+        "name": "appointment_book_response_approach",
+        "value": "custom"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_responses-crd_v221_card_display_attest_test",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "attest_false_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/resume_fail?token=<RANDOM_64_CHAR_HEX>"
+      },
+      {
+        "name": "attest_true_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/resume_pass?token=<RANDOM_64_CHAR_HEX>"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_responses-crd_v221_inferno_response_validation",
+    "result": "fail",
+    "result_message": "Invalid Inferno custom built response(s). See Messages for details.",
+    "inputs": [
+      {
+        "name": "appointment_book_response_approach",
+        "value": "custom"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "messages": [
+      {
+        "type": "error",
+        "message": "Server response 1, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:Patient': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "Server response 1, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:PrimaryPerformer': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "Server response 1, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:Patient': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:PrimaryPerformer': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "Server response 3, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:Patient': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:PrimaryPerformer': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "Server response 4, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:Patient': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:PrimaryPerformer': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "Server response 5, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 1 (coverage_information): Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 1 (coverage_information): Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 2 (coverage_information): Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 2 (coverage_information): Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 1, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 1 (coverage_information): Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 1 (coverage_information): Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 2 (coverage_information): Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 2 (coverage_information): Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 3, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 1 (coverage_information): Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 1 (coverage_information): Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 2 (coverage_information): Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 2 (coverage_information): Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 4, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 1 (coverage_information): Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 1 (coverage_information): Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 2 (coverage_information): Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 2 (coverage_information): Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "Server response 5, systemAction 4 (coverage_information): Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "info",
+        "message": "Server response 1, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment.participant[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      {
+        "type": "info",
+        "message": "Server response 1, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment.participant[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      {
+        "type": "info",
+        "message": "Server response 3, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment.participant[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      {
+        "type": "info",
+        "message": "Server response 3, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment.participant[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      {
+        "type": "info",
+        "message": "Server response 4, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment.participant[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      {
+        "type": "info",
+        "message": "Server response 4, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment.participant[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      {
+        "type": "info",
+        "message": "Server response 5, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment.participant[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      {
+        "type": "info",
+        "message": "Server response 5, systemAction 3 (coverage_information): Appointment/scenario-a2-unresolved-participants: Appointment.participant[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_responses-crd_v221_client_hook_response_support_coverage_information",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_group_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_requests",
+    "result": "fail",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      },
+      {
+        "name": "complete_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-complete-prefetch"
+      },
+      {
+        "name": "order_types_supported",
+        "value": "[\"CommunicationRequest\",\"DeviceRequest\",\"MedicationRequest\",\"NutritionOrder\",\"ServiceRequest\",\"VisionPrescription\"]"
+      },
+      {
+        "name": "subset_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-subset-prefetch"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_requests-crd_v221_hook_request_conformance",
+    "result": "fail",
+    "result_message": "Requests 1, 2, 3, 4, and 5: Non-conformant hook request. See Messages for details.",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "smart_auth_info",
+        "value": "{\"access_token\":\"<JWT>\"}"
+      },
+      {
+        "name": "url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir"
+      }
+    ],
+    "messages": [
+      {
+        "type": "error",
+        "message": "(Request 1) CDSHooksRequest.context.appointments.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) CDSHooksRequest.context.appointments.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) CDSHooksRequest.context.appointments.entry[2]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) CDSHooksRequest.context.appointments.entry[3]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) CDSHooksRequest.prefetch[2].value.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) CDSHooksRequest.prefetch[5].value.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.appointments - Bundle: Bundle.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.appointments - Bundle: Bundle.entry[0]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.appointments - Bundle: Bundle.entry[0]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.appointments - Bundle: Bundle.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.appointments - Bundle: Bundle.entry[1]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.appointments - Bundle: Bundle.entry[1]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.appointments - Bundle: Bundle.entry[2]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.appointments - Bundle: Bundle.entry[2]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.appointments - Bundle: Bundle.entry[2]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.appointments - Bundle: Bundle.entry[3]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.appointments - Bundle: Bundle.entry[3]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.appointments - Bundle: Bundle.entry[3]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.appointments - Bundle: Bundle: Bundle.total: max allowed = 0, but found 1 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.appointments - Bundle: Bundle: Constraint failed: bdl-1: 'total only when a search or history' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:Patient': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:PrimaryPerformer': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) context.appointments entry 4 - Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) CDSHooksRequest.context.appointments.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) CDSHooksRequest.context.appointments.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) CDSHooksRequest.context.appointments.entry[2]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) CDSHooksRequest.context.appointments.entry[3]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) CDSHooksRequest.prefetch[2].value.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) CDSHooksRequest.prefetch[5].value.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.appointments - Bundle: Bundle.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.appointments - Bundle: Bundle.entry[0]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.appointments - Bundle: Bundle.entry[0]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.appointments - Bundle: Bundle.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.appointments - Bundle: Bundle.entry[1]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.appointments - Bundle: Bundle.entry[1]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.appointments - Bundle: Bundle.entry[2]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.appointments - Bundle: Bundle.entry[2]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.appointments - Bundle: Bundle.entry[2]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.appointments - Bundle: Bundle.entry[3]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.appointments - Bundle: Bundle.entry[3]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.appointments - Bundle: Bundle.entry[3]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.appointments - Bundle: Bundle: Bundle.total: max allowed = 0, but found 1 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.appointments - Bundle: Bundle: Constraint failed: bdl-1: 'total only when a search or history' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:Patient': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:PrimaryPerformer': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) context.appointments entry 4 - Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) CDSHooksRequest.context.appointments.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) CDSHooksRequest.context.appointments.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) CDSHooksRequest.context.appointments.entry[2]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) CDSHooksRequest.context.appointments.entry[3]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) CDSHooksRequest.prefetch[2].value.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) CDSHooksRequest.prefetch[5].value.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.appointments - Bundle: Bundle.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.appointments - Bundle: Bundle.entry[0]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.appointments - Bundle: Bundle.entry[0]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.appointments - Bundle: Bundle.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.appointments - Bundle: Bundle.entry[1]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.appointments - Bundle: Bundle.entry[1]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.appointments - Bundle: Bundle.entry[2]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.appointments - Bundle: Bundle.entry[2]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.appointments - Bundle: Bundle.entry[2]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.appointments - Bundle: Bundle.entry[3]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.appointments - Bundle: Bundle.entry[3]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.appointments - Bundle: Bundle.entry[3]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.appointments - Bundle: Bundle: Bundle.total: max allowed = 0, but found 1 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.appointments - Bundle: Bundle: Constraint failed: bdl-1: 'total only when a search or history' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:Patient': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:PrimaryPerformer': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) context.appointments entry 4 - Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) CDSHooksRequest.context.appointments.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) CDSHooksRequest.context.appointments.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) CDSHooksRequest.context.appointments.entry[2]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) CDSHooksRequest.context.appointments.entry[3]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) CDSHooksRequest.context: Unrecognized property <RANDOM_KEY>"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) CDSHooksRequest.prefetch[2].value.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) CDSHooksRequest.prefetch[5].value.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.appointments - Bundle: Bundle.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.appointments - Bundle: Bundle.entry[0]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.appointments - Bundle: Bundle.entry[0]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.appointments - Bundle: Bundle.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.appointments - Bundle: Bundle.entry[1]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.appointments - Bundle: Bundle.entry[1]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.appointments - Bundle: Bundle.entry[2]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.appointments - Bundle: Bundle.entry[2]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.appointments - Bundle: Bundle.entry[2]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.appointments - Bundle: Bundle.entry[3]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.appointments - Bundle: Bundle.entry[3]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.appointments - Bundle: Bundle.entry[3]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.appointments - Bundle: Bundle: Bundle.total: max allowed = 0, but found 1 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.appointments - Bundle: Bundle: Constraint failed: bdl-1: 'total only when a search or history' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:Patient': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:PrimaryPerformer': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) context.appointments entry 4 - Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) CDSHooksRequest.context.appointments.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) CDSHooksRequest.context.appointments.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) CDSHooksRequest.context.appointments.entry[2]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) CDSHooksRequest.context.appointments.entry[3]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) CDSHooksRequest.prefetch[2].value.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) CDSHooksRequest.prefetch[5].value.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) CDSHooksRequest: Unrecognized property <RANDOM_KEY>"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.appointments - Bundle: Bundle.entry[0]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.appointments - Bundle: Bundle.entry[0]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.appointments - Bundle: Bundle.entry[0]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.appointments - Bundle: Bundle.entry[1]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.appointments - Bundle: Bundle.entry[1]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.appointments - Bundle: Bundle.entry[1]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.appointments - Bundle: Bundle.entry[2]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.appointments - Bundle: Bundle.entry[2]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.appointments - Bundle: Bundle.entry[2]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.appointments - Bundle: Bundle.entry[3]: Bundle entry missing fullUrl"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.appointments - Bundle: Bundle.entry[3]: Bundle.entry.fullUrl: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.appointments - Bundle: Bundle.entry[3]: Except for transactions and batches, each entry in a Bundle must have a fullUrl which is the identity of the resource in the entry"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.appointments - Bundle: Bundle: Bundle.total: max allowed = 0, but found 1 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-bundle-base|2.2.1)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.appointments - Bundle: Bundle: Constraint failed: bdl-1: 'total only when a search or history' (defined in http://hl7.org/fhir/StructureDefinition/Bundle)"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:Patient': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment: Slice 'Appointment.participant:PrimaryPerformer': a matching slice is required, but not found (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1). Note that other slices are allowed in addition to this required slice"
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) context.appointments entry 4 - Appointment/scenario-a3-participant-missing-status: Appointment.participant[1]: Appointment.participant.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) context.appointments entry 1 - Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) context.appointments entry 1 - Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) context.appointments entry 2 - Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) context.appointments entry 2 - Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) context.appointments entry 4 - Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) context.appointments entry 4 - Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) context.appointments entry 1 - Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) context.appointments entry 1 - Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) context.appointments entry 2 - Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) context.appointments entry 2 - Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) context.appointments entry 4 - Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) context.appointments entry 4 - Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) context.appointments entry 1 - Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) context.appointments entry 1 - Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) context.appointments entry 2 - Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) context.appointments entry 2 - Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) context.appointments entry 4 - Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) context.appointments entry 4 - Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) context.appointments entry 1 - Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) context.appointments entry 1 - Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) context.appointments entry 2 - Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) context.appointments entry 2 - Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) context.appointments entry 4 - Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) context.appointments entry 4 - Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) context.appointments entry 1 - Appointment/crd221-demo-appointment-no-order: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) context.appointments entry 1 - Appointment/crd221-demo-appointment-no-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) context.appointments entry 2 - Appointment/crd221-demo-appointment-with-order: Appointment.basedOn[0]: A Reference without an actual reference or identifier should have a display"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) context.appointments entry 2 - Appointment/crd221-demo-appointment-with-order: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) context.appointments entry 4 - Appointment/scenario-a3-participant-missing-status: Appointment.serviceType[0]: None of the codings provided are in the value set 'CRD Service Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/serviceRequestCodes|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/service-type#183)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) context.appointments entry 4 - Appointment/scenario-a3-participant-missing-status: Appointment: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "info",
+        "message": "(Request 1) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment.participant[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      {
+        "type": "info",
+        "message": "(Request 1) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment.participant[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      {
+        "type": "info",
+        "message": "(Request 2) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment.participant[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      {
+        "type": "info",
+        "message": "(Request 2) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment.participant[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      {
+        "type": "info",
+        "message": "(Request 3) `davinci-crd.configuration` property <RANDOM_KEY> is not a configuration option advertised by the invoked service (advertised: `coverage-info`), so it was ignored."
+      },
+      {
+        "type": "info",
+        "message": "(Request 3) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment.participant[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      {
+        "type": "info",
+        "message": "(Request 3) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment.participant[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      {
+        "type": "info",
+        "message": "(Request 4) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment.participant[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      {
+        "type": "info",
+        "message": "(Request 4) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment.participant[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      {
+        "type": "info",
+        "message": "(Request 5) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment.participant[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      {
+        "type": "info",
+        "message": "(Request 5) context.appointments entry 3 - Appointment/scenario-a2-unresolved-participants: Appointment.participant[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/davinci-crd/StructureDefinition/profile-appointment-no-order|2.2.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_requests-crd_v221_hook_request_requested_version",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_requests-crd_v221_hook_request_prefetch_profiles",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "messages": [
+      {
+        "type": "warning",
+        "message": "(Request 1) Prefetch Template 'coverage' Bundle entry 1 validation issue - Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) Prefetch Template 'encounter' validation issue - Encounter/crd221-demo-encounter-no-performer: Encounter: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) Prefetch Template 'medicationRequests' Bundle entry 1 validation issue - MedicationRequest/crd221-demo-medicationrequest: MedicationRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) Prefetch Template 'patient' validation issue - Patient/crd221-demo-patient: Patient: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) Prefetch Template 'practitioners' Bundle entry 1 validation issue - Practitioner/crd221-demo-practitioner-orderer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 1) Prefetch Template 'practitioners' Bundle entry 2 validation issue - Practitioner/crd221-demo-practitioner-performer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) Prefetch Template 'coverage' Bundle entry 1 validation issue - Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) Prefetch Template 'encounter' validation issue - Encounter/crd221-demo-encounter-no-performer: Encounter: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) Prefetch Template 'medicationRequests' Bundle entry 1 validation issue - MedicationRequest/crd221-demo-medicationrequest: MedicationRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) Prefetch Template 'patient' validation issue - Patient/crd221-demo-patient: Patient: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) Prefetch Template 'practitioners' Bundle entry 1 validation issue - Practitioner/crd221-demo-practitioner-orderer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) Prefetch Template 'practitioners' Bundle entry 2 validation issue - Practitioner/crd221-demo-practitioner-performer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) Prefetch Template 'coverage' Bundle entry 1 validation issue - Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) Prefetch Template 'encounter' validation issue - Encounter/crd221-demo-encounter-no-performer: Encounter: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) Prefetch Template 'medicationRequests' Bundle entry 1 validation issue - MedicationRequest/crd221-demo-medicationrequest: MedicationRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) Prefetch Template 'patient' validation issue - Patient/crd221-demo-patient: Patient: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) Prefetch Template 'practitioners' Bundle entry 1 validation issue - Practitioner/crd221-demo-practitioner-orderer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) Prefetch Template 'practitioners' Bundle entry 2 validation issue - Practitioner/crd221-demo-practitioner-performer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) Prefetch Template 'coverage' Bundle entry 1 validation issue - Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) Prefetch Template 'encounter' validation issue - Encounter/crd221-demo-encounter-no-performer: Encounter: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) Prefetch Template 'medicationRequests' Bundle entry 1 validation issue - MedicationRequest/crd221-demo-medicationrequest: MedicationRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) Prefetch Template 'patient' validation issue - Patient/crd221-demo-patient: Patient: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) Prefetch Template 'practitioners' Bundle entry 1 validation issue - Practitioner/crd221-demo-practitioner-orderer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) Prefetch Template 'practitioners' Bundle entry 2 validation issue - Practitioner/crd221-demo-practitioner-performer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) Prefetch Template 'coverage' Bundle entry 1 validation issue - Coverage/crd221-demo-coverage-complete-prefetch: Coverage: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) Prefetch Template 'encounter' validation issue - Encounter/crd221-demo-encounter-no-performer: Encounter: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) Prefetch Template 'medicationRequests' Bundle entry 1 validation issue - MedicationRequest/crd221-demo-medicationrequest: MedicationRequest: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) Prefetch Template 'patient' validation issue - Patient/crd221-demo-patient: Patient: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) Prefetch Template 'practitioners' Bundle entry 1 validation issue - Practitioner/crd221-demo-practitioner-orderer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) Prefetch Template 'practitioners' Bundle entry 2 validation issue - Practitioner/crd221-demo-practitioner-performer: Practitioner: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "info",
+        "message": "(Request 1) Prefetch Template 'medicationRequests' Bundle entry 1 validation issue - MedicationRequest/crd221-demo-medicationrequest: MedicationRequest.reasonCode[0]: This CodeableConcept has the codes http://hl7.org/fhir/sid/icd-10-cm#M17.11 and http://snomed.info/sct#57676002, but the ConceptMap https://fhir-terminology.ohdsi.org/ConceptMap/44819098-maps-to-44819097|20260829 maps http://hl7.org/fhir/sid/icd-10-cm#M17.11 to 239873007. Check that these codes belong together"
+      },
+      {
+        "type": "info",
+        "message": "(Request 2) Prefetch Template 'medicationRequests' Bundle entry 1 validation issue - MedicationRequest/crd221-demo-medicationrequest: MedicationRequest.reasonCode[0]: This CodeableConcept has the codes http://hl7.org/fhir/sid/icd-10-cm#M17.11 and http://snomed.info/sct#57676002, but the ConceptMap https://fhir-terminology.ohdsi.org/ConceptMap/44819098-maps-to-44819097|20260829 maps http://hl7.org/fhir/sid/icd-10-cm#M17.11 to 239873007. Check that these codes belong together"
+      },
+      {
+        "type": "info",
+        "message": "(Request 3) Prefetch Template 'medicationRequests' Bundle entry 1 validation issue - MedicationRequest/crd221-demo-medicationrequest: MedicationRequest.reasonCode[0]: This CodeableConcept has the codes http://hl7.org/fhir/sid/icd-10-cm#M17.11 and http://snomed.info/sct#57676002, but the ConceptMap https://fhir-terminology.ohdsi.org/ConceptMap/44819098-maps-to-44819097|20260829 maps http://hl7.org/fhir/sid/icd-10-cm#M17.11 to 239873007. Check that these codes belong together"
+      },
+      {
+        "type": "info",
+        "message": "(Request 4) Prefetch Template 'medicationRequests' Bundle entry 1 validation issue - MedicationRequest/crd221-demo-medicationrequest: MedicationRequest.reasonCode[0]: This CodeableConcept has the codes http://hl7.org/fhir/sid/icd-10-cm#M17.11 and http://snomed.info/sct#57676002, but the ConceptMap https://fhir-terminology.ohdsi.org/ConceptMap/44819098-maps-to-44819097|20260829 maps http://hl7.org/fhir/sid/icd-10-cm#M17.11 to 239873007. Check that these codes belong together"
+      },
+      {
+        "type": "info",
+        "message": "(Request 5) Prefetch Template 'medicationRequests' Bundle entry 1 validation issue - MedicationRequest/crd221-demo-medicationrequest: MedicationRequest.reasonCode[0]: This CodeableConcept has the codes http://hl7.org/fhir/sid/icd-10-cm#M17.11 and http://snomed.info/sct#57676002, but the ConceptMap https://fhir-terminology.ohdsi.org/ConceptMap/44819098-maps-to-44819097|20260829 maps http://hl7.org/fhir/sid/icd-10-cm#M17.11 to 239873007. Check that these codes belong together"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_requests-crd_v221_hook_request_prefetch_complete",
+    "result": "fail",
+    "result_message": "Requests 1, 2, 3, 4, and 5: Incomplete or invalid prefetched data. See Messages for details.",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "messages": [
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template deviceRequests - 'MedicationRequest/crd221-demo-medicationrequest' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.basedOn.extension('http://hl7.org/fhir/StructureDefinition/alternate-reference').value.resolve().ofType(DeviceRequest).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template locations - 'Patient/crd221-demo-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Location).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template locations - 'Patient/scenario-other-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Location).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template locations - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Location).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template medicationRequests - 'MedicationRequest/crd221-demo-medicationrequest' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.basedOn.extension('http://hl7.org/fhir/StructureDefinition/alternate-reference').value.resolve().ofType(MedicationRequest).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template medicationRequests - prefetched Bundle includes unrequested entries: MedicationRequest/crd221-demo-medicationrequest."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template practitionerRoles - 'Patient/crd221-demo-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template practitionerRoles - 'Patient/scenario-other-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating '%medicationRequests.entry.resource.requester.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template practitioners - 'Patient/crd221-demo-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template practitioners - 'Patient/scenario-other-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating '%medicationRequests.entry.resource.requester.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 1) Prefetch Template practitioners - prefetched Bundle includes unrequested entries: Practitioner/crd221-demo-practitioner-orderer', 'Practitioner/crd221-demo-practitioner-performer."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template deviceRequests - 'MedicationRequest/crd221-demo-medicationrequest' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.basedOn.extension('http://hl7.org/fhir/StructureDefinition/alternate-reference').value.resolve().ofType(DeviceRequest).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template locations - 'Patient/crd221-demo-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Location).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template locations - 'Patient/scenario-other-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Location).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template locations - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Location).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template medicationRequests - 'MedicationRequest/crd221-demo-medicationrequest' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.basedOn.extension('http://hl7.org/fhir/StructureDefinition/alternate-reference').value.resolve().ofType(MedicationRequest).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template medicationRequests - prefetched Bundle includes unrequested entries: MedicationRequest/crd221-demo-medicationrequest."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template practitionerRoles - 'Patient/crd221-demo-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template practitionerRoles - 'Patient/scenario-other-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating '%medicationRequests.entry.resource.requester.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template practitioners - 'Patient/crd221-demo-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template practitioners - 'Patient/scenario-other-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating '%medicationRequests.entry.resource.requester.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 2) Prefetch Template practitioners - prefetched Bundle includes unrequested entries: Practitioner/crd221-demo-practitioner-orderer', 'Practitioner/crd221-demo-practitioner-performer."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template deviceRequests - 'MedicationRequest/crd221-demo-medicationrequest' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.basedOn.extension('http://hl7.org/fhir/StructureDefinition/alternate-reference').value.resolve().ofType(DeviceRequest).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template locations - 'Patient/crd221-demo-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Location).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template locations - 'Patient/scenario-other-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Location).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template locations - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Location).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template medicationRequests - 'MedicationRequest/crd221-demo-medicationrequest' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.basedOn.extension('http://hl7.org/fhir/StructureDefinition/alternate-reference').value.resolve().ofType(MedicationRequest).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template medicationRequests - prefetched Bundle includes unrequested entries: MedicationRequest/crd221-demo-medicationrequest."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template practitionerRoles - 'Patient/crd221-demo-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template practitionerRoles - 'Patient/scenario-other-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating '%medicationRequests.entry.resource.requester.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template practitioners - 'Patient/crd221-demo-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template practitioners - 'Patient/scenario-other-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating '%medicationRequests.entry.resource.requester.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 3) Prefetch Template practitioners - prefetched Bundle includes unrequested entries: Practitioner/crd221-demo-practitioner-orderer', 'Practitioner/crd221-demo-practitioner-performer."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template deviceRequests - 'MedicationRequest/crd221-demo-medicationrequest' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.basedOn.extension('http://hl7.org/fhir/StructureDefinition/alternate-reference').value.resolve().ofType(DeviceRequest).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template locations - 'Patient/crd221-demo-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Location).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template locations - 'Patient/scenario-other-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Location).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template locations - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Location).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template medicationRequests - 'MedicationRequest/crd221-demo-medicationrequest' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.basedOn.extension('http://hl7.org/fhir/StructureDefinition/alternate-reference').value.resolve().ofType(MedicationRequest).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template medicationRequests - prefetched Bundle includes unrequested entries: MedicationRequest/crd221-demo-medicationrequest."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template practitionerRoles - 'Patient/crd221-demo-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template practitionerRoles - 'Patient/scenario-other-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating '%medicationRequests.entry.resource.requester.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template practitioners - 'Patient/crd221-demo-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template practitioners - 'Patient/scenario-other-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating '%medicationRequests.entry.resource.requester.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 4) Prefetch Template practitioners - prefetched Bundle includes unrequested entries: Practitioner/crd221-demo-practitioner-orderer', 'Practitioner/crd221-demo-practitioner-performer."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template deviceRequests - 'MedicationRequest/crd221-demo-medicationrequest' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.basedOn.extension('http://hl7.org/fhir/StructureDefinition/alternate-reference').value.resolve().ofType(DeviceRequest).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template locations - 'Patient/crd221-demo-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Location).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template locations - 'Patient/scenario-other-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Location).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template locations - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Location).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template medicationRequests - 'MedicationRequest/crd221-demo-medicationrequest' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.basedOn.extension('http://hl7.org/fhir/StructureDefinition/alternate-reference').value.resolve().ofType(MedicationRequest).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template medicationRequests - prefetched Bundle includes unrequested entries: MedicationRequest/crd221-demo-medicationrequest."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template practitionerRoles - 'Patient/crd221-demo-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template practitionerRoles - 'Patient/scenario-other-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating '%medicationRequests.entry.resource.requester.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template practitionerRoles - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(PractitionerRole).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template practitioners - 'Patient/crd221-demo-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template practitioners - 'Patient/scenario-other-patient' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-orderer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating '%medicationRequests.entry.resource.requester.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template practitioners - 'Practitioner/crd221-demo-practitioner-performer' needed to instantiate the query is a relative reference, but the base FHIR server is not known when evaluating 'context.appointments.entry.resource.participant.actor.resolve().ofType(Practitioner).id': the resource holding it is not identified by a RESTful URL."
+      },
+      {
+        "type": "error",
+        "message": "(Request 5) Prefetch Template practitioners - prefetched Bundle includes unrequested entries: Practitioner/crd221-demo-practitioner-orderer', 'Practitioner/crd221-demo-practitioner-performer."
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_requests-crd_v221_hook_request_coverage_verification",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      },
+      {
+        "name": "complete_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-complete-prefetch"
+      },
+      {
+        "name": "subset_prefetch_service_organization_id",
+        "value": "crd221-demo-payer-subset-prefetch"
+      }
+    ],
+    "messages": [
+      {
+        "type": "warning",
+        "message": "(Request 1) Organization/crd221-demo-payer-complete-prefetch: Organization: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 2) Organization/crd221-demo-payer-complete-prefetch: Organization: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 3) Organization/crd221-demo-payer-complete-prefetch: Organization: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 4) Organization/crd221-demo-payer-complete-prefetch: Organization: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      },
+      {
+        "type": "warning",
+        "message": "(Request 5) Organization/crd221-demo-payer-complete-prefetch: Organization: Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_requests-crd_v221_hook_data_fetch_verification",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_requests-crd_v221_hook_request_granted_scopes",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      },
+      {
+        "name": "order_types_supported",
+        "value": "[\"CommunicationRequest\",\"DeviceRequest\",\"MedicationRequest\",\"NutritionOrder\",\"ServiceRequest\",\"VisionPrescription\"]"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_requests-crd_v221_hook_request_secured_transport",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_group_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_auth",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwk_set",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_auth-crd_v221_decode_auth_token",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "appointment_book_auth_token_headers_json",
+        "value": "[\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\"]"
+      },
+      {
+        "name": "appointment_book_auth_token_payloads_json",
+        "value": "[\"{\\\"iss\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221\\\",\\\"aud\\\":\\\"<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service\\\",\\\"exp\\\":<EXP>,\\\"iat\\\":<IAT>,\\\"jti\\\":\\\"<RANDOM_64_CHAR_HEX>\\\"}\",\"{\\\"iss\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221\\\",\\\"aud\\\":\\\"<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service\\\",\\\"exp\\\":<EXP>,\\\"iat\\\":<IAT>,\\\"jti\\\":\\\"<RANDOM_64_CHAR_HEX>\\\"}\",\"{\\\"iss\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221\\\",\\\"aud\\\":\\\"<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service\\\",\\\"exp\\\":<EXP>,\\\"iat\\\":<IAT>,\\\"jti\\\":\\\"<RANDOM_64_CHAR_HEX>\\\"}\",\"{\\\"iss\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221\\\",\\\"aud\\\":\\\"<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service\\\",\\\"exp\\\":<EXP>,\\\"iat\\\":<IAT>,\\\"jti\\\":\\\"<RANDOM_64_CHAR_HEX>\\\"}\",\"{\\\"iss\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221\\\",\\\"aud\\\":\\\"<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service\\\",\\\"exp\\\":<EXP>,\\\"iat\\\":<IAT>,\\\"jti\\\":\\\"<RANDOM_64_CHAR_HEX>\\\"}\"]"
+      },
+      {
+        "name": "appointment_book_auth_tokens",
+        "value": "[\"<JWT>\",\"<JWT>\",\"<JWT>\",\"<JWT>\",\"<JWT>\"]"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_auth-crd_v221_retrieve_jwks",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "appointment_book_auth_token_headers_json",
+        "value": "[\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\"]"
+      },
+      {
+        "name": "cds_jwk_set",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "appointment_book_crd_jwks_keys_json",
+        "value": "[\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\"]"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_auth-crd_v221_token_header",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "appointment_book_auth_token_headers_json",
+        "value": "[\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\",\"{\\\"alg\\\":\\\"ES384\\\",\\\"typ\\\":\\\"JWT\\\",\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"jku\\\":\\\"<INFERNO_BASE_URL>/custom/crd_server_v221/jwks.json\\\"}\"]"
+      },
+      {
+        "name": "appointment_book_crd_jwks_keys_json",
+        "value": "[\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\",\"[{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"},{\\\"kty\\\":\\\"RSA\\\",\\\"alg\\\":\\\"RS384\\\",\\\"n\\\":\\\"vjbIzTqiY8K8zApeNng5ekNNIxJfXAue9BjoMrZ9Qy9m7yIA-tf6muEupEXWhq70tC7vIGLqJJ4O8m7yiH8H2qklX2mCAMg3xG3nbykY2X7JXtW9P8VIdG0sAMt5aZQnUGCgSS3n0qaooGn2LUlTGIR88Qi-4Nrao9_3Ki3UCiICeCiAE224jGCg0OlQU6qj2gEB3o-DWJFlG_dz1y-Mxo5ivaeM0vWuodjDrp-aiabJcSF_dx26sdC9dZdBKXFDq0t19I9S9AyGpGDJwzGRtWHY6LsskNHLvo8Zb5AsJ9eRZKpnh30SYBZI9WHtzU85M9WQqdScR69Vyp-6Uhfbvw\\\",\\\"e\\\":\\\"AQAB\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"b41528b6f37a9500edb8a905a595bdd7\\\"}]\"]"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "appointment_book_auth_tokens_jwk_json",
+        "value": "[\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\"]"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_client_v221-crd_v221_client_hook_invocation-crd_v221_client_hooks-crd_v221_client_appointment_book-crd_v221_appointment_book_auth-crd_v221_token_payload",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "appointment_book_auth_tokens",
+        "value": "[\"<JWT>\",\"<JWT>\",\"<JWT>\",\"<JWT>\",\"<JWT>\"]"
+      },
+      {
+        "name": "appointment_book_auth_tokens_jwk_json",
+        "value": "[\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\",\"{\\\"kty\\\":\\\"EC\\\",\\\"crv\\\":\\\"P-384\\\",\\\"x\\\":\\\"JQKTsV6PT5Szf4QtDA1qrs0EJ1pbimQmM2SKvzOlIAqlph3h1OHmZ2i7MXahIF2C\\\",\\\"y\\\":\\\"bRWWQRJBgDa6CTgwofYrHjVGcO-A7WNEnu4oJA5OUJPPPpczgx1g2NsfinK-D2Rw\\\",\\\"use\\\":\\\"sig\\\",\\\"key_ops\\\":[\\\"verify\\\"],\\\"ext\\\":true,\\\"kid\\\":\\\"4b49a739d1eb115b3225f4cf9beb6d1b\\\",\\\"alg\\\":\\\"ES384\\\"}\"]"
+      },
+      {
+        "name": "cds_jwt_iss",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      },
+      {
+        "direction": "incoming",
+        "verb": "POST",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/appointment-book-service",
+        "status": 200
+      }
+    ]
+  }
+]
