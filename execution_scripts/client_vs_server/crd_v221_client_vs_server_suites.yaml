@@ -56,79 +56,79 @@ comparison_config:
 
   sessions:
     client:
-      expected_results_file: crd_v221_client_vs_server_suites_with_commands_client_expected.json
+      expected_results_file: crd_v221_client_vs_server_suites_client_expected.json
       alternate_expected_files:
-        - file: crd_v221_client_vs_server_suites_with_commands_client_no_ssl_expected.json
+        - file: crd_v221_client_vs_server_suites_client_no_ssl_expected.json
           when:
             - field: inferno_base_url
               not_matches: https
     server-full:
-      expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-full_expected.json
+      expected_results_file: crd_v221_client_vs_server_suites_server-full_expected.json
       alternate_expected_files:
-        - file: crd_v221_client_vs_server_suites_with_commands_server-full_no_ssl_expected.json
+        - file: crd_v221_client_vs_server_suites_server-full_no_ssl_expected.json
           when:
             - field: inferno_base_url
               not_matches: https
     server-full-additional:
-      expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-full-additional_expected.json
+      expected_results_file: crd_v221_client_vs_server_suites_server-full-additional_expected.json
       alternate_expected_files:
-        - file: crd_v221_client_vs_server_suites_with_commands_server-full-additional_no_ssl_expected.json
+        - file: crd_v221_client_vs_server_suites_server-full-additional_no_ssl_expected.json
           when:
             - field: inferno_base_url
               not_matches: https
     server-long-running:
-      expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-long-running_expected.json
+      expected_results_file: crd_v221_client_vs_server_suites_server-long-running_expected.json
       alternate_expected_files:
-        - file: crd_v221_client_vs_server_suites_with_commands_server-long-running_no_ssl_expected.json
+        - file: crd_v221_client_vs_server_suites_server-long-running_no_ssl_expected.json
           when:
             - field: inferno_base_url
               not_matches: https
     server-multiple-payers-cov-info:
-      expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-multiple-payers-cov-info_expected.json
+      expected_results_file: crd_v221_client_vs_server_suites_server-multiple-payers-cov-info_expected.json
       alternate_expected_files:
-        - file: crd_v221_client_vs_server_suites_with_commands_server-multiple-payers-cov-info_no_ssl_expected.json
+        - file: crd_v221_client_vs_server_suites_server-multiple-payers-cov-info_no_ssl_expected.json
           when:
             - field: inferno_base_url
               not_matches: https
     server-multiple-payers-no-cov-info:
-      expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-multiple-payers-no-cov-info_expected.json
+      expected_results_file: crd_v221_client_vs_server_suites_server-multiple-payers-no-cov-info_expected.json
       alternate_expected_files:
-        - file: crd_v221_client_vs_server_suites_with_commands_server-multiple-payers-no-cov-info_no_ssl_expected.json
+        - file: crd_v221_client_vs_server_suites_server-multiple-payers-no-cov-info_no_ssl_expected.json
           when:
             - field: inferno_base_url
               not_matches: https
     server-subset:
-      expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-subset_expected.json
+      expected_results_file: crd_v221_client_vs_server_suites_server-subset_expected.json
       alternate_expected_files:
-        - file: crd_v221_client_vs_server_suites_with_commands_server-subset_no_ssl_expected.json
+        - file: crd_v221_client_vs_server_suites_server-subset_no_ssl_expected.json
           when:
             - field: inferno_base_url
               not_matches: https
     server-subset-additional:
-      expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-subset-additional_expected.json
+      expected_results_file: crd_v221_client_vs_server_suites_server-subset-additional_expected.json
       alternate_expected_files:
-        - file: crd_v221_client_vs_server_suites_with_commands_server-subset-additional_no_ssl_expected.json
+        - file: crd_v221_client_vs_server_suites_server-subset-additional_no_ssl_expected.json
           when:
             - field: inferno_base_url
               not_matches: https
     server-unknown-content:
-      expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-unknown-content_expected.json
+      expected_results_file: crd_v221_client_vs_server_suites_server-unknown-content_expected.json
       alternate_expected_files:
-        - file: crd_v221_client_vs_server_suites_with_commands_server-unknown-content_no_ssl_expected.json
+        - file: crd_v221_client_vs_server_suites_server-unknown-content_no_ssl_expected.json
           when:
             - field: inferno_base_url
               not_matches: https
     server-user-access-full:
-      expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-user-access-full_expected.json
+      expected_results_file: crd_v221_client_vs_server_suites_server-user-access-full_expected.json
       alternate_expected_files:
-        - file: crd_v221_client_vs_server_suites_with_commands_server-user-access-full_no_ssl_expected.json
+        - file: crd_v221_client_vs_server_suites_server-user-access-full_no_ssl_expected.json
           when:
             - field: inferno_base_url
               not_matches: https
     server-user-access-limited:
-      expected_results_file: crd_v221_client_vs_server_suites_with_commands_server-user-access-limited_expected.json
+      expected_results_file: crd_v221_client_vs_server_suites_server-user-access-limited_expected.json
       alternate_expected_files:
-        - file: crd_v221_client_vs_server_suites_with_commands_server-user-access-limited_no_ssl_expected.json
+        - file: crd_v221_client_vs_server_suites_server-user-access-limited_no_ssl_expected.json
           when:
             - field: inferno_base_url
               not_matches: https
