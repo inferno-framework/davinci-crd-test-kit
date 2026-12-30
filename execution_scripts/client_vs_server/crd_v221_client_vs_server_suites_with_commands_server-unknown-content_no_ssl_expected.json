@@ -1,42 +1,66 @@
 [
   {
+    "test_group_id": "crd_server_v221-crd_v221_server_discovery_group",
+    "result": "fail",
+    "inputs": [
+      {
+        "name": "authentication_required",
+        "value": "no"
+      },
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "crd_discovery_service_ignore_list"
+      },
+      {
+        "name": "encryption_method",
+        "value": "ES384"
+      },
+      {
+        "name": "jwks_kid"
+      }
+    ]
+  },
+  {
     "test_id": "crd_server_v221-crd_v221_server_discovery_group-crd_v221_server_tls_version_stu2",
     "result": "fail",
     "result_message": "Server did not support any allowed TLS versions.",
     "inputs": [
       {
         "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221"
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
       },
       {
         "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221"
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
       }
     ],
     "messages": [
       {
         "type": "info",
-        "message": "<inferno_base_url>/custom/crd_client_v221 correctly denied SSL 2.0 connection as required."
+        "message": "<INFERNO_BASE_URL>/custom/crd_client_v221 correctly denied SSL 2.0 connection as required."
       },
       {
         "type": "info",
-        "message": "<inferno_base_url>/custom/crd_client_v221 correctly denied SSL 3.0 connection as required."
+        "message": "<INFERNO_BASE_URL>/custom/crd_client_v221 correctly denied SSL 3.0 connection as required."
       },
       {
         "type": "info",
-        "message": "<inferno_base_url>/custom/crd_client_v221 correctly denied TLS 1.0 connection as required."
+        "message": "<INFERNO_BASE_URL>/custom/crd_client_v221 correctly denied TLS 1.0 connection as required."
       },
       {
         "type": "info",
-        "message": "<inferno_base_url>/custom/crd_client_v221 correctly denied TLS 1.1 connection as required."
+        "message": "<INFERNO_BASE_URL>/custom/crd_client_v221 correctly denied TLS 1.1 connection as required."
       },
       {
         "type": "info",
-        "message": "<inferno_base_url>/custom/crd_client_v221 denied TLS 1.2 connection."
+        "message": "<INFERNO_BASE_URL>/custom/crd_client_v221 denied TLS 1.2 connection."
       },
       {
         "type": "info",
-        "message": "<inferno_base_url>/custom/crd_client_v221 denied TLS 1.3 connection."
+        "message": "<INFERNO_BASE_URL>/custom/crd_client_v221 denied TLS 1.3 connection."
       }
     ]
   },
@@ -45,12 +69,12 @@
     "result": "pass",
     "inputs": [
       {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221"
-      },
-      {
         "name": "authentication_required",
         "value": "no"
+      },
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
       },
       {
         "name": "encryption_method",
@@ -70,7 +94,7 @@
       {
         "direction": "outgoing",
         "verb": "get",
-        "url": "<inferno_base_url>/custom/crd_client_v221/cds-services",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services",
         "status": 200
       }
     ]
@@ -80,15 +104,15 @@
     "result": "pass",
     "inputs": [
       {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
         "name": "cds_services",
         "value": "<too large to compare>"
       },
       {
         "name": "crd_discovery_service_ignore_list"
-      },
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221"
       }
     ],
     "outputs": [
@@ -97,12 +121,12 @@
         "value": "appointment-book-service"
       },
       {
-        "name": "encounter_start_service_ids",
-        "value": "encounter-start-service"
-      },
-      {
         "name": "encounter_discharge_service_ids",
         "value": "encounter-discharge-service"
+      },
+      {
+        "name": "encounter_start_service_ids",
+        "value": "encounter-start-service"
       },
       {
         "name": "order_dispatch_service_ids",
@@ -123,15 +147,15 @@
     "result": "pass",
     "inputs": [
       {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
         "name": "cds_services",
         "value": "<too large to compare>"
       },
       {
         "name": "crd_discovery_service_ignore_list"
-      },
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221"
       }
     ]
   },
@@ -140,15 +164,15 @@
     "result": "pass",
     "inputs": [
       {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
         "name": "cds_services",
         "value": "<too large to compare>"
       },
       {
         "name": "crd_discovery_service_ignore_list"
-      },
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221"
       }
     ]
   },
@@ -157,58 +181,34 @@
     "result": "pass",
     "inputs": [
       {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
         "name": "cds_services",
         "value": "<too large to compare>"
       },
       {
         "name": "crd_discovery_service_ignore_list"
-      },
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221"
       }
     ]
   },
   {
-    "test_group_id": "crd_server_v221-crd_v221_server_discovery_group",
+    "test_group_id": "crd_server_v221-crd_v221_server_demonstrate_hook_response",
     "result": "fail",
     "inputs": [
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221"
-      },
-      {
-        "name": "authentication_required",
-        "value": "no"
-      },
-      {
-        "name": "encryption_method",
-        "value": "ES384"
-      },
-      {
-        "name": "jwks_kid"
-      },
-      {
-        "name": "crd_discovery_service_ignore_list"
-      }
-    ]
-  },
-  {
-    "test_id": "crd_server_v221-crd_v221_server_demonstrate_hook_response-Group01-crd_v221_server_invoke_hook_single_request_test",
-    "result": "pass",
-    "inputs": [
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221"
-      },
-      {
-        "name": "any_hook_service_ids"
-      },
       {
         "name": "any_hook_request_body",
         "value": "<too large to compare>"
       },
       {
+        "name": "any_hook_service_ids"
+      },
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
         "name": "encryption_method",
         "value": "ES384"
       },
@@ -216,36 +216,12 @@
         "name": "jwks_kid"
       },
       {
-        "name": "mock_ehr_bundle",
-        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-complete-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"1234567893\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (complete standard prefetch)\"\n      }\n    },\n    {\n      \"fullUrl\": \"<inferno_base_url>/custom/crd_server_v221/fhir/Location/crd221-demo-location-building\",\n      \"resource\": {\n        \"resourceType\": \"Location\",\n        \"id\": \"crd221-demo-location-building\",\n        \"status\": \"active\",\n        \"name\": \"Building A\",\n        \"address\": {\n          \"use\": \"work\",\n          \"line\": [\n            \"Galapagosweg 91, Building A\"\n          ],\n          \"city\": \"San Francisco\",\n          \"state\": \"CA\",\n          \"postalCode\": \"94107\",\n          \"country\": \"US\"\n        },\n        \"physicalType\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/location-physical-type\",\n              \"code\": \"bu\",\n              \"display\": \"Building\"\n            }\n          ]\n        },\n        \"managingOrganization\": {\n          \"reference\": \"Organization/crd221-demo-org-performer\"\n        }\n      }\n    }\n  ]\n}"
-      },
-      {
         "name": "manual_continuation",
         "value": "no"
-      }
-    ],
-    "outputs": [
-      {
-        "name": "invoked_hook",
-        "value": "order-sign"
       },
       {
-        "name": "continuation_url",
-        "value": "<inferno_base_url>/custom/crd_server_v221/resume_pass?token=<server-unknown-content.session_id>"
-      }
-    ],
-    "requests": [
-      {
-        "direction": "outgoing",
-        "verb": "get",
-        "url": "<inferno_base_url>/custom/crd_client_v221/cds-services",
-        "status": 200
-      },
-      {
-        "direction": "incoming",
-        "verb": "GET",
-        "url": "<inferno_base_url>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
-        "status": 200
+        "name": "mock_ehr_bundle",
+        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-complete-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"1234567893\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (complete standard prefetch)\"\n      }\n    },\n    {\n      \"fullUrl\": \"<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Location/crd221-demo-location-building\",\n      \"resource\": {\n        \"resourceType\": \"Location\",\n        \"id\": \"crd221-demo-location-building\",\n        \"status\": \"active\",\n        \"name\": \"Building A\",\n        \"address\": {\n          \"use\": \"work\",\n          \"line\": [\n            \"Galapagosweg 91, Building A\"\n          ],\n          \"city\": \"San Francisco\",\n          \"state\": \"CA\",\n          \"postalCode\": \"94107\",\n          \"country\": \"US\"\n        },\n        \"physicalType\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/location-physical-type\",\n              \"code\": \"bu\",\n              \"display\": \"Building\"\n            }\n          ]\n        },\n        \"managingOrganization\": {\n          \"reference\": \"Organization/crd221-demo-org-performer\"\n        }\n      }\n    }\n  ]\n}"
       }
     ]
   },
@@ -254,8 +230,15 @@
     "result": "pass",
     "inputs": [
       {
+        "name": "any_hook_request_body",
+        "value": "<too large to compare>"
+      },
+      {
+        "name": "any_hook_service_ids"
+      },
+      {
         "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221"
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
       },
       {
         "name": "encryption_method",
@@ -265,19 +248,82 @@
         "name": "jwks_kid"
       },
       {
-        "name": "any_hook_service_ids"
+        "name": "manual_continuation",
+        "value": "no"
       },
+      {
+        "name": "mock_ehr_bundle",
+        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-complete-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"1234567893\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (complete standard prefetch)\"\n      }\n    },\n    {\n      \"fullUrl\": \"<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Location/crd221-demo-location-building\",\n      \"resource\": {\n        \"resourceType\": \"Location\",\n        \"id\": \"crd221-demo-location-building\",\n        \"status\": \"active\",\n        \"name\": \"Building A\",\n        \"address\": {\n          \"use\": \"work\",\n          \"line\": [\n            \"Galapagosweg 91, Building A\"\n          ],\n          \"city\": \"San Francisco\",\n          \"state\": \"CA\",\n          \"postalCode\": \"94107\",\n          \"country\": \"US\"\n        },\n        \"physicalType\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/location-physical-type\",\n              \"code\": \"bu\",\n              \"display\": \"Building\"\n            }\n          ]\n        },\n        \"managingOrganization\": {\n          \"reference\": \"Organization/crd221-demo-org-performer\"\n        }\n      }\n    }\n  ]\n}"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_demonstrate_hook_response-Group01-crd_v221_server_invoke_hook_single_request_test",
+    "result": "pass",
+    "inputs": [
       {
         "name": "any_hook_request_body",
         "value": "<too large to compare>"
       },
       {
-        "name": "mock_ehr_bundle",
-        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-complete-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"1234567893\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (complete standard prefetch)\"\n      }\n    },\n    {\n      \"fullUrl\": \"<inferno_base_url>/custom/crd_server_v221/fhir/Location/crd221-demo-location-building\",\n      \"resource\": {\n        \"resourceType\": \"Location\",\n        \"id\": \"crd221-demo-location-building\",\n        \"status\": \"active\",\n        \"name\": \"Building A\",\n        \"address\": {\n          \"use\": \"work\",\n          \"line\": [\n            \"Galapagosweg 91, Building A\"\n          ],\n          \"city\": \"San Francisco\",\n          \"state\": \"CA\",\n          \"postalCode\": \"94107\",\n          \"country\": \"US\"\n        },\n        \"physicalType\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/location-physical-type\",\n              \"code\": \"bu\",\n              \"display\": \"Building\"\n            }\n          ]\n        },\n        \"managingOrganization\": {\n          \"reference\": \"Organization/crd221-demo-org-performer\"\n        }\n      }\n    }\n  ]\n}"
+        "name": "any_hook_service_ids"
+      },
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "encryption_method",
+        "value": "ES384"
+      },
+      {
+        "name": "jwks_kid"
       },
       {
         "name": "manual_continuation",
         "value": "no"
+      },
+      {
+        "name": "mock_ehr_bundle",
+        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-complete-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"1234567893\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (complete standard prefetch)\"\n      }\n    },\n    {\n      \"fullUrl\": \"<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Location/crd221-demo-location-building\",\n      \"resource\": {\n        \"resourceType\": \"Location\",\n        \"id\": \"crd221-demo-location-building\",\n        \"status\": \"active\",\n        \"name\": \"Building A\",\n        \"address\": {\n          \"use\": \"work\",\n          \"line\": [\n            \"Galapagosweg 91, Building A\"\n          ],\n          \"city\": \"San Francisco\",\n          \"state\": \"CA\",\n          \"postalCode\": \"94107\",\n          \"country\": \"US\"\n        },\n        \"physicalType\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/location-physical-type\",\n              \"code\": \"bu\",\n              \"display\": \"Building\"\n            }\n          ]\n        },\n        \"managingOrganization\": {\n          \"reference\": \"Organization/crd221-demo-org-performer\"\n        }\n      }\n    }\n  ]\n}"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "continuation_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221/resume_pass?token=<server-unknown-content.session_id>"
+      },
+      {
+        "name": "invoked_hook",
+        "value": "order-sign"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-complete-prefetch",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_group_id": "crd_server_v221-crd_v221_server_demonstrate_hook_response-Group02",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
+      {
+        "name": "invoked_hook",
+        "value": "order-sign"
       }
     ]
   },
@@ -286,25 +332,25 @@
     "result": "pass",
     "inputs": [
       {
-        "name": "invoked_hook",
-        "value": "order-sign"
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
       },
       {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221"
+        "name": "invoked_hook",
+        "value": "order-sign"
       }
     ],
     "outputs": [
       {
         "name": "any_hook_contexts",
-        "value": "[{\"userId\":\"Practitioner/crd221-demo-practitioner-orderer\",\"patientId\":\"crd221-demo-patient\",\"encounterId\":\"crd221-demo-encounter-no-performer\",\"draftOrders\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"entry\":[{\"fullUrl\":\"<inferno_base_url>/custom/crd_server_v221/fhir/DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer\",\"resource\":{\"resourceType\":\"DeviceRequest\",\"id\":\"crd221-demo-devicerequest-different-orderer-vs-performer\",\"identifier\":[{\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0203\",\"code\":\"PLAC\"}]},\"value\":\"<UUID>\"}],\"status\":\"draft\",\"intent\":\"original-order\",\"codeCodeableConcept\":{\"coding\":[{\"system\":\"https://bluebutton.cms.gov/resources/codesystem/hcpcs\",\"code\":\"E0250\",\"display\":\"Hospital bed fixed height with any type of side rails, mattress\"}]},\"authoredOn\":\"2026-05-14\",\"subject\":{\"reference\":\"Patient/crd221-demo-patient\"},\"requester\":{\"reference\":\"Practitioner/crd221-demo-practitioner-orderer\"},\"performer\":{\"reference\":\"Practitioner/crd221-demo-practitioner-performer\"}}}]}}]"
+        "value": "[{\"userId\":\"Practitioner/crd221-demo-practitioner-orderer\",\"patientId\":\"crd221-demo-patient\",\"encounterId\":\"crd221-demo-encounter-no-performer\",\"draftOrders\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"entry\":[{\"fullUrl\":\"<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer\",\"resource\":{\"resourceType\":\"DeviceRequest\",\"id\":\"crd221-demo-devicerequest-different-orderer-vs-performer\",\"identifier\":[{\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0203\",\"code\":\"PLAC\"}]},\"value\":\"<UUID>\"}],\"status\":\"draft\",\"intent\":\"original-order\",\"codeCodeableConcept\":{\"coding\":[{\"system\":\"https://bluebutton.cms.gov/resources/codesystem/hcpcs\",\"code\":\"E0250\",\"display\":\"Hospital bed fixed height with any type of side rails, mattress\"}]},\"authoredOn\":\"2026-05-14\",\"subject\":{\"reference\":\"Patient/crd221-demo-patient\"},\"requester\":{\"reference\":\"Practitioner/crd221-demo-practitioner-orderer\"},\"performer\":{\"reference\":\"Practitioner/crd221-demo-practitioner-performer\"}}}]}}]"
       }
     ],
     "requests": [
       {
         "direction": "outgoing",
         "verb": "POST",
-        "url": "<inferno_base_url>/custom/crd_client_v221/cds-services/order-sign-service",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
         "status": 200
       }
     ]
@@ -315,15 +361,15 @@
     "inputs": [
       {
         "name": "any_hook_contexts",
-        "value": "[{\"userId\":\"Practitioner/crd221-demo-practitioner-orderer\",\"patientId\":\"crd221-demo-patient\",\"encounterId\":\"crd221-demo-encounter-no-performer\",\"draftOrders\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"entry\":[{\"fullUrl\":\"<inferno_base_url>/custom/crd_server_v221/fhir/DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer\",\"resource\":{\"resourceType\":\"DeviceRequest\",\"id\":\"crd221-demo-devicerequest-different-orderer-vs-performer\",\"identifier\":[{\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0203\",\"code\":\"PLAC\"}]},\"value\":\"<UUID>\"}],\"status\":\"draft\",\"intent\":\"original-order\",\"codeCodeableConcept\":{\"coding\":[{\"system\":\"https://bluebutton.cms.gov/resources/codesystem/hcpcs\",\"code\":\"E0250\",\"display\":\"Hospital bed fixed height with any type of side rails, mattress\"}]},\"authoredOn\":\"2026-05-14\",\"subject\":{\"reference\":\"Patient/crd221-demo-patient\"},\"requester\":{\"reference\":\"Practitioner/crd221-demo-practitioner-orderer\"},\"performer\":{\"reference\":\"Practitioner/crd221-demo-practitioner-performer\"}}}]}}]"
+        "value": "[{\"userId\":\"Practitioner/crd221-demo-practitioner-orderer\",\"patientId\":\"crd221-demo-patient\",\"encounterId\":\"crd221-demo-encounter-no-performer\",\"draftOrders\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"entry\":[{\"fullUrl\":\"<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer\",\"resource\":{\"resourceType\":\"DeviceRequest\",\"id\":\"crd221-demo-devicerequest-different-orderer-vs-performer\",\"identifier\":[{\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0203\",\"code\":\"PLAC\"}]},\"value\":\"<UUID>\"}],\"status\":\"draft\",\"intent\":\"original-order\",\"codeCodeableConcept\":{\"coding\":[{\"system\":\"https://bluebutton.cms.gov/resources/codesystem/hcpcs\",\"code\":\"E0250\",\"display\":\"Hospital bed fixed height with any type of side rails, mattress\"}]},\"authoredOn\":\"2026-05-14\",\"subject\":{\"reference\":\"Patient/crd221-demo-patient\"},\"requester\":{\"reference\":\"Practitioner/crd221-demo-practitioner-orderer\"},\"performer\":{\"reference\":\"Practitioner/crd221-demo-practitioner-performer\"}}}]}}]"
+      },
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
       },
       {
         "name": "invoked_hook",
         "value": "order-sign"
-      },
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221"
       }
     ],
     "messages": [
@@ -333,11 +379,7 @@
       },
       {
         "type": "warning",
-        "message": "DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0]: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
-      },
-      {
-        "type": "warning",
-        "message": "DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding should come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+        "message": "DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
       },
       {
         "type": "warning",
@@ -346,16 +388,16 @@
     ]
   },
   {
-    "test_group_id": "crd_server_v221-crd_v221_server_demonstrate_hook_response-Group02",
-    "result": "pass",
+    "test_group_id": "crd_server_v221-crd_v221_server_demonstrate_hook_response-Group03",
+    "result": "fail",
     "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
+      },
       {
         "name": "invoked_hook",
         "value": "order-sign"
-      },
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221"
       }
     ]
   },
@@ -365,12 +407,12 @@
     "result_message": "Some service responses are not valid. Check messages for issues found.",
     "inputs": [
       {
-        "name": "invoked_hook",
-        "value": "order-sign"
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221"
       },
       {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221"
+        "name": "invoked_hook",
+        "value": "order-sign"
       }
     ],
     "messages": [
@@ -391,54 +433,8 @@
       {
         "direction": "outgoing",
         "verb": "POST",
-        "url": "<inferno_base_url>/custom/crd_client_v221/cds-services/order-sign-service",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/cds-services/order-sign-service",
         "status": 200
-      }
-    ]
-  },
-  {
-    "test_group_id": "crd_server_v221-crd_v221_server_demonstrate_hook_response-Group03",
-    "result": "fail",
-    "inputs": [
-      {
-        "name": "invoked_hook",
-        "value": "order-sign"
-      },
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221"
-      }
-    ]
-  },
-  {
-    "test_group_id": "crd_server_v221-crd_v221_server_demonstrate_hook_response",
-    "result": "fail",
-    "inputs": [
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221"
-      },
-      {
-        "name": "encryption_method",
-        "value": "ES384"
-      },
-      {
-        "name": "jwks_kid"
-      },
-      {
-        "name": "any_hook_service_ids"
-      },
-      {
-        "name": "any_hook_request_body",
-        "value": "<too large to compare>"
-      },
-      {
-        "name": "mock_ehr_bundle",
-        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-complete-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"1234567893\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (complete standard prefetch)\"\n      }\n    },\n    {\n      \"fullUrl\": \"<inferno_base_url>/custom/crd_server_v221/fhir/Location/crd221-demo-location-building\",\n      \"resource\": {\n        \"resourceType\": \"Location\",\n        \"id\": \"crd221-demo-location-building\",\n        \"status\": \"active\",\n        \"name\": \"Building A\",\n        \"address\": {\n          \"use\": \"work\",\n          \"line\": [\n            \"Galapagosweg 91, Building A\"\n          ],\n          \"city\": \"San Francisco\",\n          \"state\": \"CA\",\n          \"postalCode\": \"94107\",\n          \"country\": \"US\"\n        },\n        \"physicalType\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/location-physical-type\",\n              \"code\": \"bu\",\n              \"display\": \"Building\"\n            }\n          ]\n        },\n        \"managingOrganization\": {\n          \"reference\": \"Organization/crd221-demo-org-performer\"\n        }\n      }\n    }\n  ]\n}"
-      },
-      {
-        "name": "manual_continuation",
-        "value": "no"
       }
     ]
   }

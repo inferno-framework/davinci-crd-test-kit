@@ -1,42 +1,66 @@
 [
   {
+    "test_group_id": "crd_server_v221-crd_v221_server_discovery_group",
+    "result": "fail",
+    "inputs": [
+      {
+        "name": "authentication_required",
+        "value": "no"
+      },
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset"
+      },
+      {
+        "name": "crd_discovery_service_ignore_list"
+      },
+      {
+        "name": "encryption_method",
+        "value": "ES384"
+      },
+      {
+        "name": "jwks_kid"
+      }
+    ]
+  },
+  {
     "test_id": "crd_server_v221-crd_v221_server_discovery_group-crd_v221_server_tls_version_stu2",
     "result": "fail",
     "result_message": "Server did not support any allowed TLS versions.",
     "inputs": [
       {
         "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset"
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset"
       },
       {
         "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset"
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset"
       }
     ],
     "messages": [
       {
         "type": "info",
-        "message": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset correctly denied SSL 2.0 connection as required."
+        "message": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset correctly denied SSL 2.0 connection as required."
       },
       {
         "type": "info",
-        "message": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset correctly denied SSL 3.0 connection as required."
+        "message": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset correctly denied SSL 3.0 connection as required."
       },
       {
         "type": "info",
-        "message": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset correctly denied TLS 1.0 connection as required."
+        "message": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset correctly denied TLS 1.0 connection as required."
       },
       {
         "type": "info",
-        "message": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset correctly denied TLS 1.1 connection as required."
+        "message": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset correctly denied TLS 1.1 connection as required."
       },
       {
         "type": "info",
-        "message": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset denied TLS 1.2 connection."
+        "message": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset denied TLS 1.2 connection."
       },
       {
         "type": "info",
-        "message": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset denied TLS 1.3 connection."
+        "message": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset denied TLS 1.3 connection."
       }
     ]
   },
@@ -45,12 +69,12 @@
     "result": "pass",
     "inputs": [
       {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset"
-      },
-      {
         "name": "authentication_required",
         "value": "no"
+      },
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset"
       },
       {
         "name": "encryption_method",
@@ -70,7 +94,7 @@
       {
         "direction": "outgoing",
         "verb": "get",
-        "url": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset/cds-services",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset/cds-services",
         "status": 200
       }
     ]
@@ -80,15 +104,15 @@
     "result": "pass",
     "inputs": [
       {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset"
+      },
+      {
         "name": "cds_services",
         "value": "<too large to compare>"
       },
       {
         "name": "crd_discovery_service_ignore_list"
-      },
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset"
       }
     ],
     "outputs": [
@@ -97,12 +121,12 @@
         "value": "appointment-book-subset"
       },
       {
-        "name": "encounter_start_service_ids",
-        "value": "encounter-start-subset"
-      },
-      {
         "name": "encounter_discharge_service_ids",
         "value": "encounter-discharge-subset"
+      },
+      {
+        "name": "encounter_start_service_ids",
+        "value": "encounter-start-subset"
       },
       {
         "name": "order_dispatch_service_ids",
@@ -123,15 +147,15 @@
     "result": "pass",
     "inputs": [
       {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset"
+      },
+      {
         "name": "cds_services",
         "value": "<too large to compare>"
       },
       {
         "name": "crd_discovery_service_ignore_list"
-      },
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset"
       }
     ]
   },
@@ -140,15 +164,15 @@
     "result": "pass",
     "inputs": [
       {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset"
+      },
+      {
         "name": "cds_services",
         "value": "<too large to compare>"
       },
       {
         "name": "crd_discovery_service_ignore_list"
-      },
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset"
       }
     ]
   },
@@ -157,21 +181,21 @@
     "result": "pass",
     "inputs": [
       {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset"
+      },
+      {
         "name": "cds_services",
         "value": "<too large to compare>"
       },
       {
         "name": "crd_discovery_service_ignore_list"
-      },
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset"
       }
     ],
     "messages": [
       {
         "type": "warning",
-        "message": "Service `appointment-book-subset` advertises prefetch expression `PractitionerRole?_id={{%devReqs.entry.resource.performer.resolve().ofType(PractitionerRole).id|%medReqs.entry.resource.performer.resolve().ofType(PractitionerRole).id|%servReqs.entry.resource.performer.resolve().ofType(PractitionerRole).id}}` for hook `appointment-book` in prefetch field `roles`, which does not match one of the standard CRD prefetch expressions for that hook."
+        "message": "Service `appointment-book-subset` advertises prefetch expression `Location?_id={{%roles.entry.resource.location.resolve().id|%enc.location.location.resolve().id|%servReqs.entry.resource.locationReference.resolve().ofType(Location).id}}` for hook `appointment-book` in prefetch field `locs`, which does not match one of the standard CRD prefetch expressions for that hook."
       },
       {
         "type": "warning",
@@ -179,39 +203,11 @@
       },
       {
         "type": "warning",
-        "message": "Service `appointment-book-subset` advertises prefetch expression `Location?_id={{%roles.entry.resource.location.resolve().id|%enc.location.location.resolve().id|%servReqs.entry.resource.locationReference.resolve().ofType(Location).id}}` for hook `appointment-book` in prefetch field `locs`, which does not match one of the standard CRD prefetch expressions for that hook."
+        "message": "Service `appointment-book-subset` advertises prefetch expression `PractitionerRole?_id={{%devReqs.entry.resource.performer.resolve().ofType(PractitionerRole).id|%medReqs.entry.resource.performer.resolve().ofType(PractitionerRole).id|%servReqs.entry.resource.performer.resolve().ofType(PractitionerRole).id}}` for hook `appointment-book` in prefetch field `roles`, which does not match one of the standard CRD prefetch expressions for that hook."
       },
       {
         "type": "warning",
-        "message": "Service `encounter-start-subset` advertises prefetch expression `Organization?_id={{%roles.entry.resource.organization.resolve().id}}` for hook `encounter-start` in prefetch field `orgs`, which does not match one of the standard CRD prefetch expressions for that hook."
-      },
-      {
-        "type": "warning",
-        "message": "Service `encounter-start-subset` advertises prefetch expression `Location?_id={{%roles.entry.resource.location.resolve().id}}` for hook `encounter-start` in prefetch field `locs`, which does not match one of the standard CRD prefetch expressions for that hook."
-      },
-      {
-        "type": "warning",
-        "message": "Service `order-select-subset` advertises prefetch expression `PractitionerRole?_id={{context.draftOrders.entry.resource.sender.resolve().ofType(PractitionerRole).id|context.draftOrders.entry.resource.recipient.resolve().ofType(PractitionerRole).id|context.draftOrders.entry.resource.performer.resolve().ofType(PractitionerRole).id}}` for hook `order-select` in prefetch field `roles`, which does not match one of the standard CRD prefetch expressions for that hook."
-      },
-      {
-        "type": "warning",
-        "message": "Service `order-select-subset` advertises prefetch expression `Practitioner?_id={{%roles.entry.resource.practitioner.resolve().id|context.draftOrders.entry.resource.sender.resolve().ofType(Practitioner).id|context.draftOrders.entry.resource.recipient.resolve().ofType(Practitioner).id|context.draftOrders.entry.resource.performer.resolve().ofType(Practitioner).id}}` for hook `order-select` in prefetch field `pracs`, which does not match one of the standard CRD prefetch expressions for that hook."
-      },
-      {
-        "type": "warning",
-        "message": "Service `order-sign-subset` advertises prefetch expression `PractitionerRole?_id={{context.draftOrders.entry.resource.sender.resolve().ofType(PractitionerRole).id|context.draftOrders.entry.resource.recipient.resolve().ofType(PractitionerRole).id|context.draftOrders.entry.resource.performer.resolve().ofType(PractitionerRole).id}}` for hook `order-sign` in prefetch field `roles`, which does not match one of the standard CRD prefetch expressions for that hook."
-      },
-      {
-        "type": "warning",
-        "message": "Service `order-sign-subset` advertises prefetch expression `Practitioner?_id={{%roles.entry.resource.practitioner.resolve().id|context.draftOrders.entry.resource.sender.resolve().ofType(Practitioner).id|context.draftOrders.entry.resource.recipient.resolve().ofType(Practitioner).id|context.draftOrders.entry.resource.performer.resolve().ofType(Practitioner).id}}` for hook `order-sign` in prefetch field `pracs`, which does not match one of the standard CRD prefetch expressions for that hook."
-      },
-      {
-        "type": "warning",
-        "message": "Service `order-dispatch-subset` advertises prefetch expression `PractitionerRole?_id={{%comReqs.entry.resource.sender.resolve().ofType(PractitionerRole).id|%comReqs.entry.resource.recipient.resolve().ofType(PractitionerRole).id|%devReqs.entry.resource.performer.resolve().ofType(PractitionerRole).id|%medReqs.entry.resource.performer.resolve().ofType(PractitionerRole).id|%servReqs.entry.resource.performer.resolve().ofType(PractitionerRole).id}}` for hook `order-dispatch` in prefetch field `roles`, which does not match one of the standard CRD prefetch expressions for that hook."
-      },
-      {
-        "type": "warning",
-        "message": "Service `order-dispatch-subset` advertises prefetch expression `Practitioner?_id={{%roles.entry.resource.practitioner.resolve().id|%comReqs.entry.resource.sender.resolve().ofType(Practitioner).id|%comReqs.entry.resource.recipient.resolve().ofType(Practitioner).id|%devReqs.entry.resource.performer.resolve().ofType(Practitioner).id|%medReqs.entry.resource.performer.resolve().ofType(Practitioner).id|%servReqs.entry.resource.performer.resolve().ofType(Practitioner).id}}` for hook `order-dispatch` in prefetch field `pracs`, which does not match one of the standard CRD prefetch expressions for that hook."
+        "message": "Service `encounter-discharge-subset` advertises prefetch expression `Location?_id={{%roles.entry.resource.location.resolve().id}}` for hook `encounter-discharge` in prefetch field `locs`, which does not match one of the standard CRD prefetch expressions for that hook."
       },
       {
         "type": "warning",
@@ -219,50 +215,54 @@
       },
       {
         "type": "warning",
-        "message": "Service `encounter-discharge-subset` advertises prefetch expression `Location?_id={{%roles.entry.resource.location.resolve().id}}` for hook `encounter-discharge` in prefetch field `locs`, which does not match one of the standard CRD prefetch expressions for that hook."
+        "message": "Service `encounter-start-subset` advertises prefetch expression `Location?_id={{%roles.entry.resource.location.resolve().id}}` for hook `encounter-start` in prefetch field `locs`, which does not match one of the standard CRD prefetch expressions for that hook."
+      },
+      {
+        "type": "warning",
+        "message": "Service `encounter-start-subset` advertises prefetch expression `Organization?_id={{%roles.entry.resource.organization.resolve().id}}` for hook `encounter-start` in prefetch field `orgs`, which does not match one of the standard CRD prefetch expressions for that hook."
+      },
+      {
+        "type": "warning",
+        "message": "Service `order-dispatch-subset` advertises prefetch expression `Practitioner?_id={{%roles.entry.resource.practitioner.resolve().id|%comReqs.entry.resource.sender.resolve().ofType(Practitioner).id|%comReqs.entry.resource.recipient.resolve().ofType(Practitioner).id|%devReqs.entry.resource.performer.resolve().ofType(Practitioner).id|%medReqs.entry.resource.performer.resolve().ofType(Practitioner).id|%servReqs.entry.resource.performer.resolve().ofType(Practitioner).id}}` for hook `order-dispatch` in prefetch field `pracs`, which does not match one of the standard CRD prefetch expressions for that hook."
+      },
+      {
+        "type": "warning",
+        "message": "Service `order-dispatch-subset` advertises prefetch expression `PractitionerRole?_id={{%comReqs.entry.resource.sender.resolve().ofType(PractitionerRole).id|%comReqs.entry.resource.recipient.resolve().ofType(PractitionerRole).id|%devReqs.entry.resource.performer.resolve().ofType(PractitionerRole).id|%medReqs.entry.resource.performer.resolve().ofType(PractitionerRole).id|%servReqs.entry.resource.performer.resolve().ofType(PractitionerRole).id}}` for hook `order-dispatch` in prefetch field `roles`, which does not match one of the standard CRD prefetch expressions for that hook."
+      },
+      {
+        "type": "warning",
+        "message": "Service `order-select-subset` advertises prefetch expression `Practitioner?_id={{%roles.entry.resource.practitioner.resolve().id|context.draftOrders.entry.resource.sender.resolve().ofType(Practitioner).id|context.draftOrders.entry.resource.recipient.resolve().ofType(Practitioner).id|context.draftOrders.entry.resource.performer.resolve().ofType(Practitioner).id}}` for hook `order-select` in prefetch field `pracs`, which does not match one of the standard CRD prefetch expressions for that hook."
+      },
+      {
+        "type": "warning",
+        "message": "Service `order-select-subset` advertises prefetch expression `PractitionerRole?_id={{context.draftOrders.entry.resource.sender.resolve().ofType(PractitionerRole).id|context.draftOrders.entry.resource.recipient.resolve().ofType(PractitionerRole).id|context.draftOrders.entry.resource.performer.resolve().ofType(PractitionerRole).id}}` for hook `order-select` in prefetch field `roles`, which does not match one of the standard CRD prefetch expressions for that hook."
+      },
+      {
+        "type": "warning",
+        "message": "Service `order-sign-subset` advertises prefetch expression `Practitioner?_id={{%roles.entry.resource.practitioner.resolve().id|context.draftOrders.entry.resource.sender.resolve().ofType(Practitioner).id|context.draftOrders.entry.resource.recipient.resolve().ofType(Practitioner).id|context.draftOrders.entry.resource.performer.resolve().ofType(Practitioner).id}}` for hook `order-sign` in prefetch field `pracs`, which does not match one of the standard CRD prefetch expressions for that hook."
+      },
+      {
+        "type": "warning",
+        "message": "Service `order-sign-subset` advertises prefetch expression `PractitionerRole?_id={{context.draftOrders.entry.resource.sender.resolve().ofType(PractitionerRole).id|context.draftOrders.entry.resource.recipient.resolve().ofType(PractitionerRole).id|context.draftOrders.entry.resource.performer.resolve().ofType(PractitionerRole).id}}` for hook `order-sign` in prefetch field `roles`, which does not match one of the standard CRD prefetch expressions for that hook."
       }
     ]
   },
   {
-    "test_group_id": "crd_server_v221-crd_v221_server_discovery_group",
-    "result": "fail",
-    "inputs": [
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset"
-      },
-      {
-        "name": "authentication_required",
-        "value": "no"
-      },
-      {
-        "name": "encryption_method",
-        "value": "ES384"
-      },
-      {
-        "name": "jwks_kid"
-      },
-      {
-        "name": "crd_discovery_service_ignore_list"
-      }
-    ]
-  },
-  {
-    "test_id": "crd_server_v221-crd_v221_server_demonstrate_hook_response-Group01-crd_v221_server_invoke_hook_single_request_test",
+    "test_group_id": "crd_server_v221-crd_v221_server_demonstrate_hook_response",
     "result": "pass",
     "inputs": [
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset"
-      },
-      {
-        "name": "any_hook_service_ids"
-      },
       {
         "name": "any_hook_request_body",
         "value": "<too large to compare>"
       },
       {
+        "name": "any_hook_service_ids"
+      },
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset"
+      },
+      {
         "name": "encryption_method",
         "value": "ES384"
       },
@@ -270,36 +270,12 @@
         "name": "jwks_kid"
       },
       {
-        "name": "mock_ehr_bundle",
-        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-subset-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"2234567891\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (subset standard prefetch)\"\n      }\n    }\n  ]\n}"
-      },
-      {
         "name": "manual_continuation",
         "value": "no"
-      }
-    ],
-    "outputs": [
-      {
-        "name": "invoked_hook",
-        "value": "order-sign"
       },
       {
-        "name": "continuation_url",
-        "value": "<inferno_base_url>/custom/crd_server_v221/resume_pass?token=<server-multiple-payers-no-cov-info.session_id>"
-      }
-    ],
-    "requests": [
-      {
-        "direction": "outgoing",
-        "verb": "get",
-        "url": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset/cds-services",
-        "status": 200
-      },
-      {
-        "direction": "incoming",
-        "verb": "GET",
-        "url": "<inferno_base_url>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-subset-prefetch",
-        "status": 200
+        "name": "mock_ehr_bundle",
+        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-subset-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"2234567891\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (subset standard prefetch)\"\n      }\n    }\n  ]\n}"
       }
     ]
   },
@@ -308,8 +284,15 @@
     "result": "pass",
     "inputs": [
       {
+        "name": "any_hook_request_body",
+        "value": "<too large to compare>"
+      },
+      {
+        "name": "any_hook_service_ids"
+      },
+      {
         "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset"
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset"
       },
       {
         "name": "encryption_method",
@@ -319,19 +302,82 @@
         "name": "jwks_kid"
       },
       {
-        "name": "any_hook_service_ids"
+        "name": "manual_continuation",
+        "value": "no"
       },
+      {
+        "name": "mock_ehr_bundle",
+        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-subset-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"2234567891\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (subset standard prefetch)\"\n      }\n    }\n  ]\n}"
+      }
+    ]
+  },
+  {
+    "test_id": "crd_server_v221-crd_v221_server_demonstrate_hook_response-Group01-crd_v221_server_invoke_hook_single_request_test",
+    "result": "pass",
+    "inputs": [
       {
         "name": "any_hook_request_body",
         "value": "<too large to compare>"
       },
       {
-        "name": "mock_ehr_bundle",
-        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-subset-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"2234567891\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (subset standard prefetch)\"\n      }\n    }\n  ]\n}"
+        "name": "any_hook_service_ids"
+      },
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset"
+      },
+      {
+        "name": "encryption_method",
+        "value": "ES384"
+      },
+      {
+        "name": "jwks_kid"
       },
       {
         "name": "manual_continuation",
         "value": "no"
+      },
+      {
+        "name": "mock_ehr_bundle",
+        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-subset-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"2234567891\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (subset standard prefetch)\"\n      }\n    }\n  ]\n}"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "continuation_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_server_v221/resume_pass?token=<server-multiple-payers-no-cov-info.session_id>"
+      },
+      {
+        "name": "invoked_hook",
+        "value": "order-sign"
+      }
+    ],
+    "requests": [
+      {
+        "direction": "incoming",
+        "verb": "GET",
+        "url": "<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/Organization/crd221-demo-payer-subset-prefetch",
+        "status": 200
+      },
+      {
+        "direction": "outgoing",
+        "verb": "get",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset/cds-services",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "test_group_id": "crd_server_v221-crd_v221_server_demonstrate_hook_response-Group02",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset"
+      },
+      {
+        "name": "invoked_hook",
+        "value": "order-sign"
       }
     ]
   },
@@ -340,25 +386,25 @@
     "result": "pass",
     "inputs": [
       {
-        "name": "invoked_hook",
-        "value": "order-sign"
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset"
       },
       {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset"
+        "name": "invoked_hook",
+        "value": "order-sign"
       }
     ],
     "outputs": [
       {
         "name": "any_hook_contexts",
-        "value": "[{\"userId\":\"Practitioner/crd221-demo-practitioner-orderer\",\"patientId\":\"crd221-demo-patient\",\"encounterId\":\"crd221-demo-encounter-no-performer\",\"draftOrders\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"entry\":[{\"fullUrl\":\"<inferno_base_url>/custom/crd_server_v221/fhir/DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer\",\"resource\":{\"resourceType\":\"DeviceRequest\",\"id\":\"crd221-demo-devicerequest-different-orderer-vs-performer\",\"identifier\":[{\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0203\",\"code\":\"PLAC\"}]},\"value\":\"<UUID>\"}],\"status\":\"draft\",\"intent\":\"original-order\",\"codeCodeableConcept\":{\"coding\":[{\"system\":\"https://bluebutton.cms.gov/resources/codesystem/hcpcs\",\"code\":\"E0250\",\"display\":\"Hospital bed fixed height with any type of side rails, mattress\"}]},\"authoredOn\":\"2026-05-14\",\"subject\":{\"reference\":\"Patient/crd221-demo-patient\"},\"requester\":{\"reference\":\"Practitioner/crd221-demo-practitioner-orderer\"},\"performer\":{\"reference\":\"Practitioner/crd221-demo-practitioner-performer\"}}}]}}]"
+        "value": "[{\"userId\":\"Practitioner/crd221-demo-practitioner-orderer\",\"patientId\":\"crd221-demo-patient\",\"encounterId\":\"crd221-demo-encounter-no-performer\",\"draftOrders\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"entry\":[{\"fullUrl\":\"<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer\",\"resource\":{\"resourceType\":\"DeviceRequest\",\"id\":\"crd221-demo-devicerequest-different-orderer-vs-performer\",\"identifier\":[{\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0203\",\"code\":\"PLAC\"}]},\"value\":\"<UUID>\"}],\"status\":\"draft\",\"intent\":\"original-order\",\"codeCodeableConcept\":{\"coding\":[{\"system\":\"https://bluebutton.cms.gov/resources/codesystem/hcpcs\",\"code\":\"E0250\",\"display\":\"Hospital bed fixed height with any type of side rails, mattress\"}]},\"authoredOn\":\"2026-05-14\",\"subject\":{\"reference\":\"Patient/crd221-demo-patient\"},\"requester\":{\"reference\":\"Practitioner/crd221-demo-practitioner-orderer\"},\"performer\":{\"reference\":\"Practitioner/crd221-demo-practitioner-performer\"}}}]}}]"
       }
     ],
     "requests": [
       {
         "direction": "outgoing",
         "verb": "POST",
-        "url": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset/cds-services/order-sign-subset",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset/cds-services/order-sign-subset",
         "status": 200
       }
     ]
@@ -369,15 +415,15 @@
     "inputs": [
       {
         "name": "any_hook_contexts",
-        "value": "[{\"userId\":\"Practitioner/crd221-demo-practitioner-orderer\",\"patientId\":\"crd221-demo-patient\",\"encounterId\":\"crd221-demo-encounter-no-performer\",\"draftOrders\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"entry\":[{\"fullUrl\":\"<inferno_base_url>/custom/crd_server_v221/fhir/DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer\",\"resource\":{\"resourceType\":\"DeviceRequest\",\"id\":\"crd221-demo-devicerequest-different-orderer-vs-performer\",\"identifier\":[{\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0203\",\"code\":\"PLAC\"}]},\"value\":\"<UUID>\"}],\"status\":\"draft\",\"intent\":\"original-order\",\"codeCodeableConcept\":{\"coding\":[{\"system\":\"https://bluebutton.cms.gov/resources/codesystem/hcpcs\",\"code\":\"E0250\",\"display\":\"Hospital bed fixed height with any type of side rails, mattress\"}]},\"authoredOn\":\"2026-05-14\",\"subject\":{\"reference\":\"Patient/crd221-demo-patient\"},\"requester\":{\"reference\":\"Practitioner/crd221-demo-practitioner-orderer\"},\"performer\":{\"reference\":\"Practitioner/crd221-demo-practitioner-performer\"}}}]}}]"
+        "value": "[{\"userId\":\"Practitioner/crd221-demo-practitioner-orderer\",\"patientId\":\"crd221-demo-patient\",\"encounterId\":\"crd221-demo-encounter-no-performer\",\"draftOrders\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"entry\":[{\"fullUrl\":\"<INFERNO_BASE_URL>/custom/crd_server_v221/fhir/DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer\",\"resource\":{\"resourceType\":\"DeviceRequest\",\"id\":\"crd221-demo-devicerequest-different-orderer-vs-performer\",\"identifier\":[{\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v2-0203\",\"code\":\"PLAC\"}]},\"value\":\"<UUID>\"}],\"status\":\"draft\",\"intent\":\"original-order\",\"codeCodeableConcept\":{\"coding\":[{\"system\":\"https://bluebutton.cms.gov/resources/codesystem/hcpcs\",\"code\":\"E0250\",\"display\":\"Hospital bed fixed height with any type of side rails, mattress\"}]},\"authoredOn\":\"2026-05-14\",\"subject\":{\"reference\":\"Patient/crd221-demo-patient\"},\"requester\":{\"reference\":\"Practitioner/crd221-demo-practitioner-orderer\"},\"performer\":{\"reference\":\"Practitioner/crd221-demo-practitioner-performer\"}}}]}}]"
+      },
+      {
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset"
       },
       {
         "name": "invoked_hook",
         "value": "order-sign"
-      },
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset"
       }
     ],
     "messages": [
@@ -387,11 +433,7 @@
       },
       {
         "type": "warning",
-        "message": "DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept).coding[0]: A definition for CodeSystem 'https://bluebutton.cms.gov/resources/codesystem/hcpcs' could not be found, so the code cannot be validated"
-      },
-      {
-        "type": "warning",
-        "message": "DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding should come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
+        "message": "DeviceRequest/crd221-demo-devicerequest-different-orderer-vs-performer: DeviceRequest.code.ofType(CodeableConcept): None of the codings provided are in the value set 'CRD Device Request Codes Value Set' (http://hl7.org/fhir/us/davinci-crd/ValueSet/deviceRequest|2.2.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = https://bluebutton.cms.gov/resources/codesystem/hcpcs#E0250)"
       },
       {
         "type": "warning",
@@ -400,16 +442,16 @@
     ]
   },
   {
-    "test_group_id": "crd_server_v221-crd_v221_server_demonstrate_hook_response-Group02",
+    "test_group_id": "crd_server_v221-crd_v221_server_demonstrate_hook_response-Group03",
     "result": "pass",
     "inputs": [
       {
-        "name": "invoked_hook",
-        "value": "order-sign"
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset"
       },
       {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset"
+        "name": "invoked_hook",
+        "value": "order-sign"
       }
     ]
   },
@@ -418,66 +460,20 @@
     "result": "pass",
     "inputs": [
       {
-        "name": "invoked_hook",
-        "value": "order-sign"
+        "name": "base_url",
+        "value": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset"
       },
       {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset"
+        "name": "invoked_hook",
+        "value": "order-sign"
       }
     ],
     "requests": [
       {
         "direction": "outgoing",
         "verb": "POST",
-        "url": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset/cds-services/order-sign-subset",
+        "url": "<INFERNO_BASE_URL>/custom/crd_client_v221/prefetch-subset/cds-services/order-sign-subset",
         "status": 200
-      }
-    ]
-  },
-  {
-    "test_group_id": "crd_server_v221-crd_v221_server_demonstrate_hook_response-Group03",
-    "result": "pass",
-    "inputs": [
-      {
-        "name": "invoked_hook",
-        "value": "order-sign"
-      },
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset"
-      }
-    ]
-  },
-  {
-    "test_group_id": "crd_server_v221-crd_v221_server_demonstrate_hook_response",
-    "result": "pass",
-    "inputs": [
-      {
-        "name": "base_url",
-        "value": "<inferno_base_url>/custom/crd_client_v221/prefetch-subset"
-      },
-      {
-        "name": "encryption_method",
-        "value": "ES384"
-      },
-      {
-        "name": "jwks_kid"
-      },
-      {
-        "name": "any_hook_service_ids"
-      },
-      {
-        "name": "any_hook_request_body",
-        "value": "<too large to compare>"
-      },
-      {
-        "name": "mock_ehr_bundle",
-        "value": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Organization\",\n        \"id\": \"crd221-demo-payer-subset-prefetch\",\n        \"identifier\": [\n          {\n            \"system\": \"http://hl7.org/fhir/sid/us-npi\",\n            \"value\": \"2234567891\"\n          }\n        ],\n        \"active\": true,\n        \"name\": \"Inferno Simulated Payer (subset standard prefetch)\"\n      }\n    }\n  ]\n}"
-      },
-      {
-        "name": "manual_continuation",
-        "value": "no"
       }
     ]
   }
